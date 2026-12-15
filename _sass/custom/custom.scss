@@ -1,0 +1,103 @@
+// ---------- Tipografia ----------
+body { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+h1, h2, h3, .site-title { letter-spacing: -0.01em; }
+.site-title { font-weight: 700; color: #183047 !important; }
+.main-content h2 { margin-top: 2.5rem; padding-bottom: .35rem; border-bottom: 2px solid #d8e2e7; }
+
+// ---------- Capa ----------
+.hero {
+  margin: -1rem -1rem 2rem;
+  padding: 3rem 2rem 2.5rem;
+  border-radius: 14px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(255,255,255,.12) 0 90px, transparent 91px),
+    radial-gradient(circle at 92% 75%, rgba(181,121,41,.35) 0 60px, transparent 61px),
+    linear-gradient(135deg, #183047 0%, #176c73 100%);
+  h1 { color: #fff; margin: 0 0 .5rem; font-size: 2.4rem !important; line-height: 1.15; }
+  p { color: rgba(255,255,255,.88); font-size: 1.15rem; margin: 0 0 1.4rem; max-width: 38rem; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: .8rem; font-weight: 600; color: #f0c98a; margin-bottom: .6rem; }
+  .btn { margin: 0 .5rem .5rem 0; }
+  .btn-light { background: #fff; color: #183047; box-shadow: none; }
+  .btn-ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.55); box-shadow: none; }
+  .btn-ghost:hover { background: rgba(255,255,255,.12); }
+}
+
+.prof {
+  display: flex; align-items: center; gap: .9rem;
+  padding: .9rem 1.1rem; margin-bottom: 1rem;
+  background: #f3f7f8; border: 1px solid #d8e2e7; border-radius: 10px;
+  .avatar { flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+            background: #176c73; color: #fff; font-weight: 700; }
+  small { display: block; color: #647685; }
+  strong { color: #183047; }
+}
+
+// ---------- Cartões das unidades ----------
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin: 1rem 0 1.5rem; }
+.card {
+  display: block; padding: 1.1rem 1.2rem 1.2rem; border-radius: 12px;
+  border: 1px solid #d8e2e7; border-top: 5px solid #176c73;
+  background: #fff; color: #263646 !important; text-decoration: none !important;
+  transition: transform .15s ease, box-shadow .15s ease;
+  &:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(24,48,71,.10); }
+  .tag { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #176c73; }
+  .card-title { display: block; font-size: 1.1rem; font-weight: 700; color: #183047; margin: .25rem 0 .4rem; }
+  .card-text { font-size: .9rem; color: #4a5d6c; line-height: 1.45; }
+  &.u2 { border-top-color: #b57929; .tag { color: #b57929; } }
+  &.u3 { border-top-color: #183047; .tag { color: #183047; } }
+}
+
+// ---------- Tabelas (cronograma) ----------
+.table-wrapper { border-radius: 10px; border: 1px solid #d8e2e7; box-shadow: none; }
+.main-content table { border-collapse: collapse; }
+.main-content th {
+  background: #183047; color: #fff; font-weight: 600; border-color: #183047;
+  text-transform: uppercase; font-size: .72rem !important; letter-spacing: .06em;
+}
+.main-content td { border-color: #e6edf0; vertical-align: middle; }
+.main-content tbody tr:nth-child(even) td { background: #f8fbfb; }
+.main-content tbody tr:hover td { background: #eef5f6; }
+
+// coluna "Aula": número em destaque
+.cronograma td:first-child { font-weight: 700; color: #176c73; font-variant-numeric: tabular-nums; }
+// coluna "Data": texto discreto
+.cronograma td:nth-child(2) { color: #8a99a6; font-size: .85em; white-space: nowrap; }
+
+// links de arquivos como pequenos botões
+.main-content td a[href$=".pdf"],
+.main-content td a[href$=".ipynb"],
+.main-content td a[href*="colab.research"] {
+  display: inline-block; padding: .15rem .55rem; margin: .1rem 0; border-radius: 999px;
+  font-size: .8rem; font-weight: 600; text-decoration: none;
+  background: #e9f1f3; color: #176c73;
+  &:hover { background: #176c73; color: #fff; }
+}
+.main-content td a[href$=".pdf"]::before { content: "📄 "; }
+.main-content td a[href$=".ipynb"]::before { content: "💻 "; }
+
+
+// rodapé
+.site-footer { color: #647685; }
+
+// larguras iguais nas três tabelas do cronograma
+.cronograma table { table-layout: fixed; width: 100%; min-width: 560px; }
+.cronograma th:nth-child(1) { width: 9%; }
+.cronograma th:nth-child(2) { width: 14%; }
+.cronograma th:nth-child(3) { width: 45%; }
+.cronograma th:nth-child(4) { width: 32%; }
+
+// realce nos títulos das unidades
+.main-content h2[id^="unidade-1"] { border-bottom-color: #176c73; }
+.main-content h2[id^="unidade-2"] { border-bottom-color: #b57929; }
+.main-content h2[id^="unidade-3"] { border-bottom-color: #183047; }
+
+// celular: esconde a coluna Data para caber Tema e Materiais
+@media (max-width: 600px) {
+  .cronograma table { min-width: 0; }
+  .cronograma th:nth-child(2), .cronograma td:nth-child(2) { display: none; }
+  .cronograma th:nth-child(1) { width: 14%; }
+  .cronograma th:nth-child(3) { width: 50%; }
+  .cronograma th:nth-child(4) { width: 36%; }
+  .hero { margin: 0 0 1.5rem; padding: 2rem 1.3rem; h1 { font-size: 1.8rem !important; } }
+}
