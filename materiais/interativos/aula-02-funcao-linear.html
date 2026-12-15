@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Função do 1º Grau Interativa</title>
+<style>
+  body {
+    font-family: system-ui, sans-serif;
+    background: #f5f7fa;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    margin: 0;
+  }
+  h1 { color: #333; }
+  .equacao {
+    font-size: 1.6em;
+    font-weight: bold;
+    color: #2b6cb0;
+    margin: 10px 0 20px;
+  }
+  .conteudo {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  canvas {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.1);
+    cursor: crosshair;
+  }
+  .tabela-box {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.1);
+    padding: 16px 20px;
+  }
+  .tabela-box h2 {
+    margin: 0 0 12px;
+    font-size: 1.1em;
+    color: #333;
+    text-align: center;
+  }
+  table {
+    border-collapse: collapse;
+    font-size: 1.05em;
+  }
+  th, td {
+    padding: 8px 18px;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  th {
+    background: #2b6cb0;
+    color: white;
+    font-weight: bold;
+  }
+  th:first-child { border-top-left-radius: 8px; }
+  th:last-child  { border-top-right-radius: 8px; }
+  td:first-child { font-weight: bold; color: #2b6cb0; }
+  tr:last-child td { border-bottom: none; }
+  .controles {
+    margin-top: 24px;
+    display: flex;
+    gap: 40px;
+  }
+  .slider-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .slider-box label {
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+  input[type=range] {
+    width: 220px;
+  }
+  .valor {
+    margin-top: 4px;
+    font-size: 1.1em;
+    color: #555;
+  }
+</style>
+</head>
+<body>
+
+<h1>Função do 1º Grau</h1>
+<div class="equacao" id="equacao">f(x) = 2.0x + 10.0</div>
+
+<div class="conteudo">
+  <canvas id="grafico" width="640" height="520"></canvas>
+
+  <div class="tabela-box">
+    <h2>Tabela de valores</h2>
+    <table>
+      <thead>
+        <tr><th>x</th><th>f(x)</th></tr>
+      </thead>
+      <tbody id="tabela-corpo"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="controles">
+  <div class="slider-box">
+    <label for="a">a (inclinação)</label>
+    <input type="range" id="a" min="-3" max="7" step="0.1" value="2">
+    <div class="valor" id="a-val">2.0</div>
+  </div>
+  <div class="slider-box">
+    <label for="b">b (intercepto)</label>
+    <input type="range" id="b" min="-10" max="30" step="0.5" value="10">
+    <div class="valor" id="b-val">10.0</div>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('grafico');
+const ctx = canvas.getContext('2d');
+const W = canvas.width, H = canvas.height;
+
+// Limites do plano cartesiano
+const X_MIN = -10, X_MAX = 10;
+const Y_MIN = -20, Y_MAX = 20;
+
+// Conversões mundo -> pixel
+const xToPx = x => (x - X_MIN) / (X_MAX - X_MIN) * W;
+const yToPx = y => H - (y - Y_MIN) / (Y_MAX - Y_MIN) * H;
+
+// Entradas da tabela / linhas guia
+const X_TABELA = [0, 1, 2, 3, 4];
+
+function desenhar(a, b) {
+  ctx.clearRect(0, 0, W, H);
+
+  // --- Grade ---
+  ctx.strokeStyle = '#e2e8f0';
+  ctx.lineWidth = 1;
+  for (let x = X_MIN; x <= X_MAX; x++) {
+    ctx.beginPath();
+    ctx.moveTo(xToPx(x), 0);
+    ctx.lineTo(xToPx(x), H);
+    ctx.stroke();
+  }
+  for (let y = Y_MIN; y <= Y_MAX; y += 2) {
+    ctx.beginPath();
+    ctx.moveTo(0, yToPx(y));
+    ctx.lineTo(W, yToPx(y));
+    ctx.stroke();
+  }
+
+  // --- Eixos ---
+  ctx.strokeStyle = '#333';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(0, yToPx(0));
+  ctx.lineTo(W, yToPx(0));
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(xToPx(0), 0);
+  ctx.lineTo(xToPx(0), H);
+  ctx.stroke();
+
+  // Rótulos dos eixos
+  ctx.fillStyle = '#333';
+  ctx.font = '14px sans-serif';
+  for (let x = X_MIN; x <= X_MAX; x += 2) {
+    if (x === 0) continue;
+    ctx.fillText(x, xToPx(x) - 6, yToPx(0) + 16);
+  }
+  for (let y = Y_MIN; y <= Y_MAX; y += 4) {
+    if (y === 0) continue;
+    ctx.fillText(y, xToPx(0) + 6, yToPx(y) + 5);
+  }
+
+  // --- Reta da função ---
+  ctx.strokeStyle = '#2b6cb0';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(xToPx(X_MIN), yToPx(a * X_MIN + b));
+  ctx.lineTo(xToPx(X_MAX), yToPx(a * X_MAX + b));
+  ctx.stroke();
+
+  // --- Linhas guia verticais e horizontais (estilo escadinha) ---
+  ctx.save();
+  ctx.strokeStyle = '#94a3b8';   // cinza azulado discreto
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([5, 4]);        // tracejado suave
+
+  for (const x of X_TABELA) {
+    const fx = a * x + b;
+    const px = xToPx(x);
+    const py = yToPx(fx);
+
+    // vertical: do eixo x (y = 0) até o ponto na reta
+    ctx.beginPath();
+    ctx.moveTo(px, yToPx(0));
+    ctx.lineTo(px, py);
+    ctx.stroke();
+
+    // horizontal: do ponto na reta até o eixo y (x = 0)
+    ctx.beginPath();
+    ctx.moveTo(px, py);
+    ctx.lineTo(xToPx(0), py);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  // Atualiza texto da equação
+  document.getElementById('equacao').textContent =
+    `f(x) = ${a.toFixed(1)}x + ${b.toFixed(1)}`;
+}
+
+function atualizarTabela(a, b) {
+  const corpo = document.getElementById('tabela-corpo');
+  let html = '';
+  for (const x of X_TABELA) {
+    const fx = a * x + b;
+    html += `<tr><td>${x}</td><td>${fx.toFixed(1)}</td></tr>`;
+  }
+  corpo.innerHTML = html;
+}
+
+// Eventos dos sliders
+const sliderA = document.getElementById('a');
+const sliderB = document.getElementById('b');
+
+function atualizar() {
+  const a = parseFloat(sliderA.value);
+  const b = parseFloat(sliderB.value);
+  document.getElementById('a-val').textContent = a.toFixed(1);
+  document.getElementById('b-val').textContent = b.toFixed(1);
+  desenhar(a, b);
+  atualizarTabela(a, b);
+}
+
+sliderA.addEventListener('input', atualizar);
+sliderB.addEventListener('input', atualizar);
+
+atualizar();
+</script>
+</body>
+</html>

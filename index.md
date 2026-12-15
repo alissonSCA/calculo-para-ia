@@ -25,11 +25,6 @@ Os temas de IA aparecem desde o início: modelos que fazem previsões, ajuste de
 
 São 40 aulas, organizadas em três unidades, cada uma encerrada por um guia de estudo.
 
-## Avisos
-
-{: .nota }
-> Os avisos da disciplina serão publicados aqui. Fique de olho!
-
 ## Unidades
 
 <div class="cards" markdown="0">

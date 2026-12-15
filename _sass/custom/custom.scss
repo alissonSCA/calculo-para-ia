@@ -67,7 +67,9 @@ h1, h2, h3, .site-title { letter-spacing: -0.01em; }
 // links de arquivos como pequenos botões
 .main-content td a[href$=".pdf"],
 .main-content td a[href$=".ipynb"],
-.main-content td a[href*="colab.research"] {
+.main-content td a[href*="colab.research"],
+.main-content td a[href*="/interativos/"],
+.main-content td a[href^="materiais/interativos/"] {
   display: inline-block; padding: .15rem .55rem; margin: .1rem 0; border-radius: 999px;
   font-size: .8rem; font-weight: 600; text-decoration: none;
   background: #e9f1f3; color: #176c73;
@@ -75,6 +77,7 @@ h1, h2, h3, .site-title { letter-spacing: -0.01em; }
 }
 .main-content td a[href$=".pdf"]::before { content: "📄 "; }
 .main-content td a[href$=".ipynb"]::before { content: "💻 "; }
+.main-content td a[href^="materiais/interativos/"]::before { content: "📈 "; }
 
 
 // rodapé
