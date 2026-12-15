@@ -31,6 +31,9 @@ callouts:
   nota:
     title: Nota
     color: blue
+  pratique:
+    title: Pratique
+    color: blue
   atencao:
     title: Atenção
     color: yellow
@@ -38,7 +41,7 @@ callouts:
     title: Definição
     color: purple
   exemplo:
-    title: Exemplo
+    title: Exemplo resolvido
     color: green
 
 exclude:

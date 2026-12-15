@@ -1,9 +1,9 @@
-<!-- MathJax: escreva fórmulas com $...$ (na linha) ou $$...$$ (em destaque) -->
+<!-- MathJax. No Markdown, escreva fórmulas entre $$...$$ (o kramdown converte para \(...\) ou \[...\]). -->
 <script>
   window.MathJax = {
     tex: {
-      inlineMath: [['$', '$'], ['\\(', '\\)']],
-      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      inlineMath: [['\\(', '\\)']],
+      displayMath: [['\\[', '\\]']],
       processEscapes: true
     },
     options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }

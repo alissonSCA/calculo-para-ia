@@ -7,7 +7,7 @@ nav_order: 1
 # Cálculo para Inteligência Artificial
 {: .fs-9 }
 
-Página da disciplina com cronograma, notas de aula, slides, listas de exercícios e notebooks.
+Página da disciplina com cronograma, as 40 aulas da apostila, exercícios e notebooks.
 {: .fs-6 .fw-300 }
 
 [Ver aulas](aulas/){: .btn .btn-primary .fs-5 .mb-4 .mb-md-0 .mr-2 }
@@ -25,7 +25,7 @@ $$
 \theta_{k+1} = \theta_k - \eta \, \nabla L(\theta_k),
 $$
 
-onde $L$ é a função de perda e $\eta$ é a taxa de aprendizado. Ao final do curso você vai entender cada pedaço dessa expressão.
+onde $$L$$ é a função de perda e $$\eta$$ é a taxa de aprendizado. Ao final do curso você vai entender cada pedaço dessa expressão.
 
 ## Avisos
 
