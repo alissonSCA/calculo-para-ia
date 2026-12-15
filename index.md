@@ -13,7 +13,7 @@ nav_order: 1
 </div>
 
 <div class="prof" markdown="0">
-  <div class="avatar">AA</div>
+  <img class="avatar" src="https://avatars.githubusercontent.com/u/6320301?v=4&s=96" alt="Foto do professor Alisson Sampaio de C. Alencar" width="56" height="56">
   <div><small>Professor</small><strong>Alisson Sampaio de C. Alencar</strong></div>
 </div>
 

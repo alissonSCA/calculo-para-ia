@@ -43,6 +43,7 @@ callouts:
 
 exclude:
   - README.md
+  - COMO-EDITAR.md
   - Gemfile
   - Gemfile.lock
   - vendor
