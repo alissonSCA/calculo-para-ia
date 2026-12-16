@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Domínio e gráfico da função linear</title>
+<style>
+  body {
+    font-family: system-ui, sans-serif;
+    background: #f5f7fa;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    margin: 0;
+    color: #333;
+  }
+  h1 { color: #333; margin-bottom: 4px; text-align: center; }
+  .sub { color: #666; margin: 0 0 14px; text-align: center; }
+  .equacao {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #2b6cb0;
+    margin: 6px 0 16px;
+    text-align: center;
+  }
+  .conteudo {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  canvas {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.1);
+    max-width: 100%;
+    height: auto;
+  }
+  .painel {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.1);
+    padding: 16px 20px;
+    width: 320px;
+    box-sizing: border-box;
+  }
+  .painel h2 { margin: 0 0 10px; font-size: 1.05em; }
+  .painel + .painel { margin-top: 16px; }
+  .slider-box { margin-bottom: 12px; }
+  .slider-box label { font-weight: bold; display: flex; justify-content: space-between; }
+  input[type=range] { width: 100%; }
+  .opcoes label { display: block; margin: 6px 0; cursor: pointer; }
+  .intervalo { margin: 6px 0 0 24px; }
+  .intervalo input { width: 100%; }
+  .teste { display: flex; gap: 8px; align-items: center; }
+  .teste input { width: 90px; font-size: 1.05em; padding: 4px 6px; }
+  .resultado { margin-top: 10px; padding: 10px 12px; border-radius: 8px; line-height: 1.4; }
+  .ok { background: #e6f4ea; border-left: 4px solid #2f9e44; }
+  .fora { background: #fff4e6; border-left: 4px solid #e8590c; }
+  .exemplos { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 18px; max-width: 980px; }
+  .exemplos button {
+    border: 1px solid #2b6cb0; background: white; color: #2b6cb0; border-radius: 999px;
+    padding: 6px 14px; font-size: .95em; cursor: pointer;
+  }
+  .exemplos button:hover { background: #2b6cb0; color: white; }
+  .legenda { font-size: .9em; color: #555; margin-top: 8px; }
+  .legenda span { display: inline-block; margin-right: 14px; }
+</style>
+</head>
+<body>
+
+<h1>Domínio e gráfico da função linear</h1>
+<p class="sub">A mesma expressão <b>ax + b</b> pode ter gráficos diferentes: depende das entradas permitidas.</p>
+<div class="equacao" id="equacao"></div>
+
+<div class="conteudo">
+  <div>
+    <canvas id="grafico" width="640" height="520"></canvas>
+    <div class="legenda">
+      <span>● ponto do gráfico</span>
+      <span style="color:#e8590c">○ conta feita fora do domínio (não é ponto do gráfico)</span>
+    </div>
+  </div>
+
+  <div>
+    <div class="painel">
+      <h2>Parâmetros</h2>
+      <div class="slider-box">
+        <label for="a">a (inclinação) <span id="a-val"></span></label>
+        <input type="range" id="a" min="-4" max="4" step="0.5" value="2">
+      </div>
+      <div class="slider-box">
+        <label for="b">b (intercepto) <span id="b-val"></span></label>
+        <input type="range" id="b" min="-10" max="25" step="0.5" value="10">
+      </div>
+    </div>
+
+    <div class="painel opcoes">
+      <h2>Domínio (entradas permitidas)</h2>
+      <label><input type="radio" name="dom" value="pontos" checked> Só os inteiros de 0 a 4: {0, 1, 2, 3, 4}</label>
+      <label><input type="radio" name="dom" value="intervalo"> Intervalo de números reais [início, fim]</label>
+      <div class="intervalo">
+        <label for="ini">início: <b id="ini-val"></b></label>
+        <input type="range" id="ini" min="-8" max="8" step="0.5" value="0">
+        <label for="fim">fim: <b id="fim-val"></b></label>
+        <input type="range" id="fim" min="-8" max="8" step="0.5" value="4">
+      </div>
+      <label><input type="radio" name="dom" value="reais"> Todos os números reais</label>
+    </div>
+
+    <div class="painel">
+      <h2>Teste uma entrada</h2>
+      <div class="teste">
+        <label for="xteste"><b>x =</b></label>
+        <input type="text" id="xteste" value="1,5" inputmode="decimal">
+      </div>
+      <div class="resultado" id="resultado"></div>
+    </div>
+  </div>
+</div>
+
+<div class="exemplos">
+  <button data-ex="loja">Loja: 2x + 10 em {0,…,4}</button>
+  <button data-ex="lojacont">Loja: 2x + 10 em [0, 4]</button>
+  <button data-ex="temp">Temperatura: 20 − 2t em [0, 4]</button>
+  <button data-ex="const">Constante: 0x + 5 em [0, 4]</button>
+  <button data-ex="g14">2x + 10 em [1, 4]</button>
+</div>
+
+<script>
+const canvas = document.getElementById('grafico');
+const ctx = canvas.getContext('2d');
+const W = canvas.width, H = canvas.height;
+const X_MIN = -10, X_MAX = 10, Y_MIN = -20, Y_MAX = 30;
+const xToPx = x => (x - X_MIN) / (X_MAX - X_MIN) * W;
+const yToPx = y => H - (y - Y_MIN) / (Y_MAX - Y_MIN) * H;
+const AZUL = '#2b6cb0', LARANJA = '#e8590c';
+
+const $ = id => document.getElementById(id);
+const fmt = v => {
+  const r = Math.round(v * 100) / 100;
+  return String(r).replace('.', ',');
+};
+
+function dominio() {
+  return document.querySelector('input[name=dom]:checked').value;
+}
+
+function limites() {
+  let i = parseFloat($('ini').value), f = parseFloat($('fim').value);
+  return i <= f ? [i, f] : [f, i];
+}
+
+function pertence(x) {
+  const d = dominio();
+  if (d === 'reais') return true;
+  if (d === 'pontos') return Number.isInteger(x) && x >= 0 && x <= 4;
+  const [i, f] = limites();
+  return x >= i && x <= f;
+}
+
+function textoDominio() {
+  const d = dominio();
+  if (d === 'reais') return 'x real';
+  if (d === 'pontos') return 'x ∈ {0, 1, 2, 3, 4}';
+  const [i, f] = limites();
+  return `x ∈ [${fmt(i)}, ${fmt(f)}]`;
+}
+
+function lerX() {
+  const t = $('xteste').value.trim().replace(',', '.');
+  if (t === '' || isNaN(Number(t))) return null;
+  return Number(t);
+}
+
+function grade() {
+  ctx.strokeStyle = '#e2e8f0';
+  ctx.lineWidth = 1;
+  for (let x = X_MIN; x <= X_MAX; x++) {
+    ctx.beginPath(); ctx.moveTo(xToPx(x), 0); ctx.lineTo(xToPx(x), H); ctx.stroke();
+  }
+  for (let y = Y_MIN; y <= Y_MAX; y += 2) {
+    ctx.beginPath(); ctx.moveTo(0, yToPx(y)); ctx.lineTo(W, yToPx(y)); ctx.stroke();
+  }
+  ctx.strokeStyle = '#333';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(0, yToPx(0)); ctx.lineTo(W, yToPx(0)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(xToPx(0), 0); ctx.lineTo(xToPx(0), H); ctx.stroke();
+  ctx.fillStyle = '#333';
+  ctx.font = '13px sans-serif';
+  for (let x = X_MIN + 2; x < X_MAX; x += 2) {
+    if (x !== 0) ctx.fillText(x, xToPx(x) - 6, yToPx(0) + 16);
+  }
+  for (let y = Y_MIN + 5; y < Y_MAX; y += 5) {
+    if (y !== 0) ctx.fillText(y, xToPx(0) + 6, yToPx(y) + 5);
+  }
+  ctx.font = 'bold 15px sans-serif';
+  ctx.fillText('x', W - 14, yToPx(0) - 8);
+  ctx.fillText('ŷ', xToPx(0) + 8, 16);
+}
+
+function ponto(x, y, cor, vazado, raio = 6) {
+  ctx.beginPath();
+  ctx.arc(xToPx(x), yToPx(y), raio, 0, 2 * Math.PI);
+  if (vazado) {
+    ctx.fillStyle = 'white'; ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = cor; ctx.stroke();
+  } else {
+    ctx.fillStyle = cor; ctx.fill();
+  }
+}
+
+function desenhar() {
+  const a = parseFloat($('a').value), b = parseFloat($('b').value);
+  const f = x => a * x + b;
+  ctx.clearRect(0, 0, W, H);
+  grade();
+
+  const d = dominio();
+  ctx.strokeStyle = AZUL;
+  ctx.lineWidth = 4;
+  if (d === 'pontos') {
+    for (let x = 0; x <= 4; x++) ponto(x, f(x), AZUL, false);
+  } else {
+    const [i, fim] = d === 'reais' ? [X_MIN, X_MAX] : limites();
+    ctx.beginPath(); ctx.moveTo(xToPx(i), yToPx(f(i))); ctx.lineTo(xToPx(fim), yToPx(f(fim))); ctx.stroke();
+    if (d === 'intervalo') { ponto(i, f(i), AZUL, false, 5); ponto(fim, f(fim), AZUL, false, 5); }
+  }
+
+  // ponto (0, b): só pertence ao gráfico se 0 está no domínio
+  if (!pertence(0)) {
+    ponto(0, b, '#94a3b8', true, 5);
+    ctx.fillStyle = '#64748b';
+    ctx.font = '13px sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('(0, b) fora do gráfico', xToPx(0) - 12, yToPx(b) + 4);
+    ctx.textAlign = 'left';
+  }
+
+  // entrada de teste
+  const x = lerX();
+  const res = $('resultado');
+  if (x === null) {
+    res.className = 'resultado';
+    res.textContent = 'Digite um número (use vírgula ou ponto).';
+  } else {
+    const y = f(x);
+    const conta = `${fmt(a)}·(${fmt(x)}) + ${fmt(b)} = ${fmt(y)}`;
+    if (pertence(x)) {
+      res.className = 'resultado ok';
+      res.innerHTML = `<b>x = ${fmt(x)} está no domínio.</b><br>ŷ(${fmt(x)}) = ${conta}<br>O ponto (${fmt(x)}; ${fmt(y)}) pertence ao gráfico.`;
+      if (x >= X_MIN && x <= X_MAX) {
+        ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(xToPx(x), yToPx(0)); ctx.lineTo(xToPx(x), yToPx(y));
+        ctx.lineTo(xToPx(0), yToPx(y)); ctx.stroke(); ctx.restore();
+        ponto(x, y, '#2f9e44', false, 8);
+      }
+    } else {
+      res.className = 'resultado fora';
+      res.innerHTML = `<b>x = ${fmt(x)} está fora do domínio.</b><br>A conta ${conta} pode ser feita, mas <b>não</b> é uma previsão deste modelo e não acrescenta um ponto ao gráfico.`;
+      if (x >= X_MIN && x <= X_MAX) ponto(x, y, LARANJA, true, 8);
+    }
+  }
+
+  $('a-val').textContent = fmt(a);
+  $('b-val').textContent = fmt(b);
+  const [i, fim] = limites();
+  $('ini-val').textContent = fmt(i);
+  $('fim-val').textContent = fmt(fim);
+  const sinal = b < 0 ? '−' : '+';
+  $('equacao').textContent = `ŷ(x) = ${fmt(a)}x ${sinal} ${fmt(Math.abs(b))},   ${textoDominio()}`;
+}
+
+const EXEMPLOS = {
+  loja:     { a: 2,  b: 10, dom: 'pontos',    x: '1,5' },
+  lojacont: { a: 2,  b: 10, dom: 'intervalo', ini: 0, fim: 4, x: '1,5' },
+  temp:     { a: -2, b: 20, dom: 'intervalo', ini: 0, fim: 4, x: '3' },
+  const:    { a: 0,  b: 5,  dom: 'intervalo', ini: 0, fim: 4, x: '2' },
+  g14:      { a: 2,  b: 10, dom: 'intervalo', ini: 1, fim: 4, x: '0' },
+};
+
+document.querySelectorAll('.exemplos button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const e = EXEMPLOS[btn.dataset.ex];
+    $('a').value = e.a; $('b').value = e.b;
+    document.querySelector(`input[name=dom][value=${e.dom}]`).checked = true;
+    if (e.ini !== undefined) { $('ini').value = e.ini; $('fim').value = e.fim; }
+    $('xteste').value = e.x;
+    desenhar();
+  });
+});
+
+['a', 'b', 'ini', 'fim'].forEach(id => $(id).addEventListener('input', desenhar));
+$('xteste').addEventListener('input', desenhar);
+document.querySelectorAll('input[name=dom]').forEach(r => r.addEventListener('change', desenhar));
+['ini', 'fim'].forEach(id => $(id).addEventListener('input', () => {
+  document.querySelector('input[name=dom][value=intervalo]').checked = true;
+  desenhar();
+}));
+
+desenhar();
+</script>
+</body>
+</html>
