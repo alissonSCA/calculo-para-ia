@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encaixe a reta nos dados</title>
+<style>
+  body {
+    font-family: system-ui, sans-serif;
+    background: #f5f7fa;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    margin: 0;
+    color: #333;
+  }
+  h1 { color: #333; margin-bottom: 4px; text-align: center; }
+  .sub { color: #666; margin: 0 0 14px; text-align: center; max-width: 820px; }
+  .equacao {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #2b6cb0;
+    margin: 6px 0 16px;
+    text-align: center;
+  }
+  .conteudo {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  canvas {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.1);
+    max-width: 100%;
+    height: auto;
+  }
+  .painel {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.1);
+    padding: 16px 20px;
+    width: 340px;
+    box-sizing: border-box;
+  }
+  .painel h2 { margin: 0 0 10px; font-size: 1.05em; }
+  .painel + .painel { margin-top: 16px; }
+  .slider-box { margin-bottom: 12px; }
+  .slider-box label { font-weight: bold; display: flex; justify-content: space-between; }
+  input[type=range] { width: 100%; }
+  table { border-collapse: collapse; width: 100%; font-size: 1em; }
+  th, td { padding: 6px 8px; text-align: center; border-bottom: 1px solid #e2e8f0; }
+  th { background: #2b6cb0; color: white; }
+  th:first-child { border-top-left-radius: 8px; }
+  th:last-child { border-top-right-radius: 8px; }
+  td.pos { color: #c2410c; font-weight: bold; }
+  td.neg { color: #7c3aed; font-weight: bold; }
+  td.zero { color: #2f9e44; font-weight: bold; }
+  .aviso { margin-top: 10px; padding: 10px 12px; border-radius: 8px; line-height: 1.4; background: #eef2f7; }
+  .aviso.ok { background: #e6f4ea; border-left: 4px solid #2f9e44; }
+  .botoes { display: flex; flex-wrap: wrap; gap: 8px; }
+  .botoes button {
+    border: 1px solid #2b6cb0; background: white; color: #2b6cb0; border-radius: 999px;
+    padding: 6px 14px; font-size: .95em; cursor: pointer;
+  }
+  .botoes button:hover { background: #2b6cb0; color: white; }
+  .check { margin-top: 10px; display: block; cursor: pointer; }
+  .legenda { font-size: .9em; color: #555; margin-top: 8px; }
+  .legenda span { display: inline-block; margin-right: 14px; }
+</style>
+</head>
+<body>
+
+<h1>Encaixe a reta nos dados</h1>
+<p class="sub">Os registros observados (quadrados laranja) ficam <b>fixos</b>. Mova <b>a</b> e <b>b</b> para que as previsões da regra ŷ(x) = ax + b coincidam com eles. Cada traço vertical é um resíduo: <b>r = ŷ − y</b>.</p>
+<div class="equacao" id="equacao"></div>
+
+<div class="conteudo">
+  <div>
+    <canvas id="grafico" width="640" height="520"></canvas>
+    <div class="legenda">
+      <span style="color:#e8590c">■ registro observado (y)</span>
+      <span style="color:#2b6cb0">● previsão nas entradas 0, 1, 2, 3, 4 (ŷ)</span>
+      <span>│ resíduo</span>
+    </div>
+  </div>
+
+  <div>
+    <div class="painel">
+      <h2>Parâmetros</h2>
+      <div class="slider-box">
+        <label for="a">a (inclinação) <span id="a-val"></span></label>
+        <input type="range" id="a" min="-2" max="5" step="0.5" value="2">
+      </div>
+      <div class="slider-box">
+        <label for="b">b (intercepto) <span id="b-val"></span></label>
+        <input type="range" id="b" min="0" max="20" step="0.5" value="10">
+      </div>
+      <div class="botoes">
+        <button data-a="2" data-b="10">Regra inicial (2, 10)</button>
+        <button data-a="1" data-b="11">Regra ajustada (1, 11)</button>
+      </div>
+    </div>
+
+    <div class="painel">
+      <h2>Resíduos (previsão − observação)</h2>
+      <table>
+        <thead><tr><th>x</th><th>y observado</th><th>ŷ(x)</th><th>r = ŷ − y</th></tr></thead>
+        <tbody id="tabela"></tbody>
+      </table>
+      <label class="check"><input type="checkbox" id="terceiro"> Incluir o terceiro registro (2, 15)</label>
+      <div class="aviso" id="aviso"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('grafico');
+const ctx = canvas.getContext('2d');
+const W = canvas.width, H = canvas.height;
+const X_MIN = -0.5, X_MAX = 5, Y_MIN = 0, Y_MAX = 24;
+const xToPx = x => 50 + (x - X_MIN) / (X_MAX - X_MIN) * (W - 70);
+const yToPx = y => H - 40 - (y - Y_MIN) / (Y_MAX - Y_MIN) * (H - 60);
+const AZUL = '#2b6cb0', LARANJA = '#e8590c';
+const $ = id => document.getElementById(id);
+const fmt = v => String(Math.round(v * 100) / 100).replace('.', ',');
+const D = [0, 1, 2, 3, 4];
+
+function registros() {
+  const r = [[1, 12], [3, 14]];
+  if ($('terceiro').checked) r.splice(1, 0, [2, 15]);
+  return r;
+}
+
+function eixos() {
+  ctx.strokeStyle = '#e2e8f0';
+  ctx.lineWidth = 1;
+  for (let x = 0; x <= 5; x++) {
+    ctx.beginPath(); ctx.moveTo(xToPx(x), yToPx(Y_MIN)); ctx.lineTo(xToPx(x), yToPx(Y_MAX)); ctx.stroke();
+  }
+  for (let y = 0; y <= Y_MAX; y += 2) {
+    ctx.beginPath(); ctx.moveTo(xToPx(X_MIN), yToPx(y)); ctx.lineTo(xToPx(X_MAX), yToPx(y)); ctx.stroke();
+  }
+  ctx.strokeStyle = '#333';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(xToPx(X_MIN), yToPx(0)); ctx.lineTo(xToPx(X_MAX), yToPx(0)); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(xToPx(0), yToPx(Y_MIN)); ctx.lineTo(xToPx(0), yToPx(Y_MAX)); ctx.stroke();
+  ctx.fillStyle = '#333';
+  ctx.font = '13px sans-serif';
+  ctx.textAlign = 'center';
+  for (let x = 1; x <= 4; x++) ctx.fillText(x, xToPx(x), yToPx(0) + 18);
+  ctx.textAlign = 'right';
+  for (let y = 4; y <= Y_MAX; y += 4) ctx.fillText(y, xToPx(0) - 8, yToPx(y) + 4);
+  ctx.textAlign = 'left';
+  ctx.font = 'bold 14px sans-serif';
+  ctx.fillText('x (centenas de reais)', xToPx(3.2), yToPx(0) + 34);
+  ctx.fillText('pedidos', xToPx(0) + 8, yToPx(Y_MAX) + 14);
+}
+
+function desenhar() {
+  const a = parseFloat($('a').value), b = parseFloat($('b').value);
+  const f = x => a * x + b;
+  ctx.clearRect(0, 0, W, H);
+  eixos();
+
+  // traço auxiliar (a regra só prevê nas entradas de D)
+  ctx.save();
+  ctx.strokeStyle = 'rgba(43,108,176,.35)';
+  ctx.setLineDash([6, 5]);
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(xToPx(0), yToPx(f(0))); ctx.lineTo(xToPx(4), yToPx(f(4))); ctx.stroke();
+  ctx.restore();
+
+  const dados = registros();
+  // resíduos
+  for (const [x, y] of dados) {
+    const r = f(x) - y;
+    ctx.strokeStyle = r === 0 ? '#2f9e44' : (r > 0 ? '#c2410c' : '#7c3aed');
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(xToPx(x), yToPx(y)); ctx.lineTo(xToPx(x), yToPx(f(x))); ctx.stroke();
+    if (r !== 0) {
+      ctx.fillStyle = ctx.strokeStyle;
+      ctx.font = 'bold 14px sans-serif';
+      ctx.fillText(`r = ${fmt(r)}`, xToPx(x) + 10, yToPx((y + f(x)) / 2) + 5);
+    }
+  }
+  // registros
+  for (const [x, y] of dados) {
+    ctx.fillStyle = LARANJA;
+    ctx.fillRect(xToPx(x) - 8, yToPx(y) - 8, 16, 16);
+    ctx.fillStyle = '#7c2d12';
+    ctx.font = '13px sans-serif';
+    ctx.fillText(`(${x}, ${y})`, xToPx(x) - 54, yToPx(y) - 10);
+  }
+
+  // previsões em D
+  for (const x of D) {
+    const y = f(x);
+    if (y < Y_MIN || y > Y_MAX) continue;
+    ctx.beginPath(); ctx.arc(xToPx(x), yToPx(y), 5, 0, 2 * Math.PI);
+    ctx.fillStyle = AZUL; ctx.fill();
+  }
+  // tabela e aviso
+  let html = '', zeros = 0;
+  for (const [x, y] of dados) {
+    const r = f(x) - y;
+    if (r === 0) zeros++;
+    const cls = r === 0 ? 'zero' : (r > 0 ? 'pos' : 'neg');
+    html += `<tr><td>${x}</td><td>${y}</td><td>${fmt(f(x))}</td><td class="${cls}">${fmt(r)}</td></tr>`;
+  }
+  $('tabela').innerHTML = html;
+  const aviso = $('aviso');
+  if (zeros === dados.length) {
+    aviso.className = 'aviso ok';
+    aviso.innerHTML = '<b>Todos os resíduos são zero!</b> As previsões coincidem com os registros. Os registros não mudaram: quem mudou foi a regra.';
+  } else if ($('terceiro').checked) {
+    aviso.className = 'aviso';
+    aviso.innerHTML = `${zeros} de 3 resíduos são zero. Tente zerar os três… é possível? Os três registros estão alinhados?`;
+  } else {
+    aviso.className = 'aviso';
+    aviso.innerHTML = `${zeros} de 2 resíduos são zero. Resíduo positivo: previsão acima do registro. Negativo: abaixo.`;
+  }
+
+  $('a-val').textContent = fmt(a);
+  $('b-val').textContent = fmt(b);
+  const termo = a === 1 ? 'x' : a === -1 ? '−x' : a === 0 ? '0x' : `${fmt(a)}x`;
+  $('equacao').textContent = `ŷ(x) = ${termo} + ${fmt(b)},   x ∈ {0, 1, 2, 3, 4}`;
+}
+
+document.querySelectorAll('.botoes button').forEach(btn => btn.addEventListener('click', () => {
+  $('a').value = btn.dataset.a; $('b').value = btn.dataset.b; desenhar();
+}));
+['a', 'b'].forEach(id => $(id).addEventListener('input', desenhar));
+$('terceiro').addEventListener('change', desenhar);
+desenhar();
+</script>
+</body>
+</html>

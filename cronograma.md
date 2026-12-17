@@ -16,7 +16,7 @@ São 40 aulas, divididas em três unidades. As datas serão definidas ao longo d
 |:----:|:----:|:-----|:----------|
 | 01 | A definir | Números, plano cartesiano e ideia de função | [Apostila](materiais/apostila/aula-01.pdf) |
 | 02 | A definir | Função linear: tabelas, gráficos e previsões | [Apostila](materiais/apostila/aula-02.pdf) [Gráfico interativo](materiais/interativos/aula-02-funcao-linear.html) |
-| 03 | A definir | Ajustando uma reta a observações | [Apostila](materiais/apostila/aula-03.pdf) [Notebook](materiais/notebooks/perda-regressao-linear.ipynb) [Colab](https://colab.research.google.com/github/alissonSCA/calculo-para-ia/blob/main/materiais/notebooks/perda-regressao-linear.ipynb) |
+| 03 | A definir | Ajustando uma reta a observações | [Apostila](materiais/apostila/aula-03.pdf) [Encaixe a reta nos dados](materiais/interativos/aula-03-ajuste.html) [Notebook](materiais/notebooks/perda-regressao-linear.ipynb) [Colab](https://colab.research.google.com/github/alissonSCA/calculo-para-ia/blob/main/materiais/notebooks/perda-regressao-linear.ipynb) |
 | 04 | A definir | Quadráticas e leitura do vértice | [Apostila](materiais/apostila/aula-04.pdf) |
 | 05 | A definir | Funções exponenciais e crescimento | [Apostila](materiais/apostila/aula-05.pdf) |
 | 06 | A definir | Logaritmos: domínio e escala | [Apostila](materiais/apostila/aula-06.pdf) |
