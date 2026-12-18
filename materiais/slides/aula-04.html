@@ -371,6 +371,22 @@
   <svg class="plot" id="p11b" style="left:1270px;top:250px" width="530" height="690"></svg>
 </section>
 
+<!-- o que importa é o parâmetro -->
+<section class="slide" data-cap="O que a gente quer é o a do vértice, não o erro">
+  <h1>O que a gente procura: o a, não o erro</h1>
+  <div class="card mint" style="left:122px;top:250px;width:780px;height:700px;padding:28px 34px">
+    <h3>O que importa no vértice</h3>
+    <p style="font-size:30px">O vértice de E(a) = (a − 2)² é <b class="math">(2, 0)</b>.</p>
+    <p style="font-size:30px">Pra IA, a resposta é o <b class="green">a = 2</b>: o parâmetro que dá o menor erro. O valor do erro em si fica em segundo plano.</p>
+    <p class="frag" style="font-size:30px">Se o menor erro possível fosse <b class="math">1 000 000</b>, aquele a ainda seria o <b>melhor</b>: nenhum outro a erra menos.</p>
+  </div>
+  <div class="frag card ice" style="left:940px;top:250px;width:860px;height:700px;padding:24px 30px">
+    <h3>E o quadrado? Não atrapalha!</h3>
+    <svg class="plot" id="p12q" style="position:static" width="800" height="430"></svg>
+    <p class="frag" style="font-size:28px;margin-top:10px">Com <b class="math">|r|</b> ou com <b class="math">r²</b>, o menor erro está no <b>mesmo a = 2</b>. O quadrado muda a <b>conta</b>, não muda <b class="green">qual a vence</b>.</p>
+  </div>
+</section>
+
 <!-- 12 · checagem -->
 <section class="slide" data-cap="Pausa: r(x) = −(x − 4)² + 6 em [0, 3]">
   <h1>Pausa para pensar</h1>
@@ -384,17 +400,6 @@
     <p class="math">4 ∉ [0, 3]: (4, 6) <b>não</b> está no gráfico. &nbsp;r(3) = −1 + 6 = 5 &nbsp;·&nbsp; r(0) = −16 + 6 = −10</p>
     <p class="math">Máximo <b class="green">5</b>, em x = 3. &nbsp;Respondeu 6? Olhe o domínio antes da concavidade.</p>
   </div>
-</section>
-
-<!-- 13 · vida real -->
-<section class="slide" data-cap="Vida real">
-  <h1>Onde o vértice aparece</h1>
-  <div class="card mint" style="left:122px;top:320px;width:500px;height:440px"><h3 class="green">Altura de uma bola</h3>
-    <p>sobe, para e desce: a altura máxima é o vértice</p></div>
-  <div class="card ice" style="left:652px;top:320px;width:500px;height:440px"><h3 class="green">Preço e lucro</h3>
-    <p>preço baixo demais ou alto demais rende pouco: o melhor preço está no vértice</p></div>
-  <div class="card peach" style="left:1182px;top:320px;width:500px;height:440px"><h3 class="green">Erro de um modelo</h3>
-    <p>o erro ao quadrado tem um mínimo: o melhor parâmetro está no vértice</p></div>
 </section>
 
 <!-- 14 · despedida -->
@@ -559,6 +564,11 @@ function r11(){const a=V(a11),yh=a+10,r=yh-12,E=r*r;document.getElementById('va1
   P11b.draw({clip:P11b.curve(x=>(x-2)**2,0,3,GRAY,3,'8 6'),top:P11b.pt(a,E,c,`(${fmt(a)}; ${fmt(E)})`,false,a>2?-16:16,-16)});
   document.getElementById('m11').innerHTML=`ŷ(1) = ${fmt(a)} + 10 = ${fmt(yh)}<br>resíduo r = ${fmt(yh)} − 12 = <b style="color:${c}">${r===0?'0':sgn(r)}</b><br>erro E = r² = <b>${fmt(E)}</b>`;}
 a11.oninput=r11; r11();
+
+// o quadrado não muda o melhor a
+(()=>{const P=plot(document.getElementById('p12q'),{xr:[-0.3,4.3],yr:[-1,4.4],ticksX:[1,2,3,4],ticksY:[1,2,3,4],title:'erro com |a − 2| e com (a − 2)²',xl:'a',yl:'erro'});
+  P.draw({clip:P.curve(a=>Math.abs(a-2),-0.3,4.3,ORANGE,4,'10 8')+P.curve(a=>(a-2)**2,-0.3,4.3,GREEN,5),
+    top:P.pt(2,0,GREEN,'a = 2 nos dois',false,24,56)+`<text x="${P.X(3.3)}" y="${P.Y(0.85)}" font-size="22" font-weight="700" fill="${ORANGE}">|a − 2|</text><text x="${P.X(2.8)}" y="${P.Y(3.6)}" font-size="22" font-weight="700" fill="${GREEN}">(a − 2)²</text>`});})();
 
 document.querySelectorAll('input').forEach(el=>el.addEventListener('pointerup',()=>el.blur()));
 // ---------- navegação ------------------------------------------------------
