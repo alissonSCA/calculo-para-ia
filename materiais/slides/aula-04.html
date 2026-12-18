@@ -305,15 +305,13 @@
 <!-- 11 · erro de uma previsão -->
 <section class="slide" data-cap="O erro de uma previsão é uma quadrática (interativo)">
   <h1>Uma quadrática que aparece em IA</h1>
-  <div class="card mint" style="left:122px;top:250px;width:560px;height:690px;padding:28px 32px">
-    <h3 class="math">Dia fixo: x = 1, y = 12</h3>
-    <p style="font-size:28px">Modelo <b class="math">ŷ = ax + 10</b>, com a ∈ [0, 3]</p>
-    <div class="ctl" style="position:static">
+  <div class="card mint" style="left:122px;top:250px;width:570px;height:700px;padding:22px 26px">
+    <h3 class="math" style="font-size:24px;margin-bottom:4px">Dia fixo: x = 1, y = 12<br>Modelo: ŷ = ax + 10</h3>
+    <div class="ctl" style="position:static;margin:0">
       <label>a: <span class="math" id="va11"></span></label>
       <input type="range" id="a11" min="0" max="3" step="0.01" value="0">
     </div>
-    <p class="math" id="m11" style="font-size:28px;line-height:1.6;margin-top:10px"></p>
-    <p class="math b" style="font-size:30px">E(a) = (a + 10 − 12)²<br>= (a − 2)²</p>
+    <div class="math" id="m11" style="font-size:23px;line-height:1.3"></div>
   </div>
   <svg class="plot" id="p11a" style="left:710px;top:250px" width="540" height="690"></svg>
   <svg class="plot" id="p11b" style="left:1270px;top:250px" width="530" height="690"></svg>
@@ -508,7 +506,15 @@ function r11(){const a=V(a11),yh=a+10,r=yh-12,E=r*r;document.getElementById('va1
   P11a.draw({clip:P11a.curve(x=>a*x+10,-0.3,2.2,GREEN,4),
     top:(r?`<line x1="${P11a.X(1)}" y1="${P11a.Y(12)}" x2="${P11a.X(1)}" y2="${P11a.Y(yh)}" stroke="${c}" stroke-width="5"/>`:'')+P11a.sq(1,12,'(1, 12)')+P11a.pt(1,yh,GREEN,'',false)});
   P11b.draw({clip:P11b.curve(x=>(x-2)**2,0,3,GRAY,3,'8 6'),top:P11b.pt(a,E,c,`(${fmt(a)}; ${fmt(E)})`,false,a>2?-16:16,-16)});
-  document.getElementById('m11').innerHTML=`ŷ(1) = ${fmt(a)} + 10 = ${fmt(yh)}<br>resíduo r = ${fmt(yh)} − 12 = <b style="color:${c}">${r===0?'0':sgn(r)}</b><br>erro E = r² = <b>${fmt(E)}</b>`;}
+  const caixa=(cor,tit,form,val)=>`<div style="border-left:8px solid ${cor};background:#fff;border-radius:12px;padding:6px 12px;margin:8px 0">
+      <div style="font-family:system-ui,sans-serif;font-size:19px;font-weight:700;color:${cor};text-transform:uppercase">${tit}</div>
+      <div>${form} = <b style="color:${cor}">${val}</b></div></div>`,seta='<div style="text-align:center;color:#718084;line-height:1">↓</div>';
+  document.getElementById('m11').innerHTML=
+    caixa(GREEN,'1 · parâmetro','a',fmt(a))+seta+
+    caixa(NAVY,'2 · previsão do dia','ŷ = a·1 + 10',fmt(yh))+seta+
+    caixa(c,'3 · resíduo (previsão − real)','r = ŷ − 12 = (a + 10) − 12<br>&nbsp;&nbsp;= a − 2',r===0?'0':sgn(r))+seta+
+    caixa(ORANGE,'4 · erro quadrático','E = r² = (a − 2)²',fmt(E))+
+    `<div style="font-size:21px;margin-top:6px;color:#718084">Cada a vira um resíduo, e cada resíduo vira um erro: E(a) = (a − 2)²</div>`;}
 a11.oninput=r11; r11();
 
 // o quadrado não muda o melhor a
