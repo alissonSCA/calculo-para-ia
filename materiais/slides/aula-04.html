@@ -132,6 +132,20 @@
 </section>
 
 <!-- 4a2 · por que o vértice importa -->
+<section class="slide" data-cap="E se o a for zero? (interativo)">
+  <h1>E se o a for zero?</h1>
+  <div class="card mint" style="left:122px;top:270px;width:740px;height:660px;padding:30px 36px">
+    <div class="ctl" style="position:static">
+      <div class="math" style="font-size:34px;font-weight:700;margin-bottom:14px">f(x) = ax² + 2x + 1</div>
+      <div style="font-size:24px;margin-bottom:18px">b = 2 e c = 1 ficam fixos. Só o a muda.</div>
+      <label>a: <span class="math" id="vA6"></span></label>
+      <input type="range" id="A6" min="-2" max="2" step="0.05" value="2">
+      <div class="msg math" id="m6" style="font-size:28px"></div>
+    </div>
+  </div>
+  <svg class="plot" id="p6" style="left:900px;top:270px" width="880" height="660"></svg>
+</section>
+
 <section class="slide" data-cap="Achar o vértice a partir da forma geral">
   <h1>Pra gente, o vértice é o ponto importante</h1>
   <div class="card ice" style="left:122px;top:280px;width:640px;height:640px">
@@ -450,6 +464,21 @@ function plot(svg,{xr=[-3,3],yr=[-1,5],ticksX=[],ticksY=[],title='',xl='x',yl='y
 [['p4a1',1,-4,5,[-0.5,4.5],[-0.5,6],GREEN,[1,2,3,4],[2,4]],['p4a2',-2,-4,3,[-3.2,1.2],[-4,7],RED,[-3,-2,-1,1],[-2,2,4]],['p4a3',0.5,1,-1,[-4.2,2.2],[-2,3],'#2B78C2',[-3,-2,-1,1,2],[-1,1,2]]].forEach(([id,a,b,c,xr,yr,cor,tx,ty])=>{
   const P=plot(document.getElementById(id),{xr,yr,ticksX:tx,ticksY:ty,yl:'f(x)'});const f=x=>a*x*x+b*x+c,h=-b/(2*a);
   P.draw({clip:P.curve(f,xr[0],xr[1],cor),top:P.pt(h,f(h),NAVY,`(${fmt(h)}, ${fmt(f(h))})`,false,a<0?-90:16,a>0?34:-16)});});
+
+// slide a → 0: a parábola abre e vira a reta 2x + 1
+const P6=plot(document.getElementById('p6'),{xr:[-6,6],yr:[-6,8],ticksX:[-4,-2,2,4],ticksY:[-4,-2,2,4,6],title:'f(x) = ax² + 2x + 1   ·   tracejada: a reta 2x + 1',yl:'f(x)'});
+const A6=document.getElementById('A6');
+function r6(){const A=Math.round(+A6.value*100)/100;document.getElementById('vA6').textContent=fmt(A);
+  const reta=P6.curve(x=>2*x+1,-6,6,GRAY,3,'10 8'),m=document.getElementById('m6');
+  if(A===0){P6.draw({clip:P6.curve(x=>2*x+1,-6,6,ORANGE,6)});
+    m.innerHTML=`<span class="red">a = 0: o termo ax² some.<br>Sobra f(x) = 2x + 1:<br>uma reta, a função linear.<br>Não tem vértice. Não é quadrática.</span>`;return;}
+  const h=-2/(2*A),k=A*h*h+2*h+1,dentro=Math.abs(h)<=5.8&&k>=-6&&k<=8,c=A>0?BLUE:RED;
+  P6.draw({clip:reta+P6.curve(x=>A*x*x+2*x+1,-6,6,c),top:dentro?P6.pt(h,k,c,`(${fmt(h)}, ${fmt(k)})`,false,h>2?-16:16,A>0?34:-16):''});
+  m.innerHTML=`f(x) ${fg(A,2,1)}<br>x do vértice = −b ÷ (2a) = ${fmt(h)}<br>`+
+    (dentro?'':`<span class="grayt">o vértice saiu da tela!</span><br>`)+
+    (A>0?`<span style="color:${BLUE}">para cima</span>`:`<span class="red">para baixo</span>`)+
+    (Math.abs(A)<=0.3?`<br><span class="grayt">a pertinho de 0: a curva quase<br>encosta na reta tracejada</span>`:'');}
+A6.oninput=r6; r6();
 
 // slide 5: A, h, k
 const P5=plot(document.getElementById('p5'),{xr:[-6,6],yr:[-7,9],ticksX:[-4,-2,2,4],ticksY:[-6,-4,-2,2,4,6,8],title:'f(x) = a(x − h)² + k',yl:'f(x)'});
