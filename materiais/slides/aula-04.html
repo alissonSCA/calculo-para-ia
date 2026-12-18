@@ -94,21 +94,58 @@
   <svg class="plot" id="p3" style="left:920px;top:280px" width="860" height="630"></svg>
 </section>
 
-<!-- 4a · a forma geral -->
-<section class="slide" data-cap="A forma que vocês conhecem: ax² + bx + c">
-  <h1>A forma que vocês já conhecem</h1>
-  <div style="position:absolute;left:122px;top:280px;width:1560px;height:130px;background:var(--navy);border-radius:26px;color:#fff;
-       font-size:62px;font-weight:700;text-align:center;line-height:130px" class="math">f(x) = ax² + bx + c, &nbsp;a ≠ 0</div>
-  <div class="card mint" style="left:122px;top:450px;width:760px;height:460px;padding:44px 30px">
-    <h3>Exemplos</h3>
-    <p class="math">x² &nbsp;→&nbsp; a = 1, b = 0, c = 0</p>
-    <p class="math frag">x² − 4x + 5 &nbsp;→&nbsp; a = 1, b = −4, c = 5</p>
-    <p class="math frag">−2x² − 4x + 3 &nbsp;→&nbsp; a = −2, b = −4, <span style="white-space:nowrap">c = 3</span></p>
+<!-- 3b · x² e −x² -->
+<section class="slide" data-cap="x² e −x²: a concavidade se inverte">
+  <h1>E se for −x²?</h1>
+  <div class="card mint" style="left:122px;top:260px;width:760px;height:560px;padding:28px 34px">
+    <h3 class="math">q(x) = x²</h3>
+    <svg id="p3b1" width="690" height="420"></svg>
   </div>
-  <div class="card peach frag" style="left:922px;top:450px;width:760px;height:460px">
-    <h3>Onde está o vértice?</h3>
-    <p>Olhando <b class="math">x² − 4x + 5</b> assim, o vértice <b>não aparece</b> direto.</p>
-    <p class="frag">Vamos <b>reescrever</b> a mesma função numa forma mais útil pra gente.</p>
+  <div class="card peach frag" style="left:922px;top:260px;width:760px;height:560px;padding:28px 34px">
+    <h3 class="math">q(x) = −x²</h3>
+    <svg id="p3b2" width="690" height="420"></svg>
+  </div>
+  <p class="frag b" style="position:absolute;left:122px;top:850px;width:1560px;font-size:34px;margin:0">
+    <span style="color:#2B78C2">x²: para cima, mínimo 0</span> &nbsp;·&nbsp; <span class="red">−x²: para baixo, máximo 0</span> <br>o sinal na frente do x² inverte a concavidade</p>
+</section>
+
+<!-- 4a · a forma geral -->
+<section class="slide" data-cap="A forma geral ax² + bx + c, com gráficos">
+  <h1>A forma que vocês já conhecem</h1>
+  <div style="position:absolute;left:122px;top:250px;width:1560px;height:110px;background:var(--navy);border-radius:26px;color:#fff;
+       font-size:56px;font-weight:700;text-align:center;line-height:110px" class="math">f(x) = ax² + bx + c, &nbsp;a ≠ 0</div>
+  <div class="card mint" style="left:122px;top:390px;width:500px;height:540px;padding:26px 28px">
+    <h3 class="math">x² − 4x + 5</h3>
+    <p class="math" style="font-size:28px">a = 1, b = −4, c = 5</p>
+    <svg id="p4a1" width="444" height="360"></svg>
+  </div>
+  <div class="card peach frag" style="left:652px;top:390px;width:500px;height:540px;padding:26px 28px">
+    <h3 class="math">−2x² − 4x + 3</h3>
+    <p class="math" style="font-size:28px">a = −2, b = −4, c = 3</p>
+    <svg id="p4a2" width="444" height="360"></svg>
+  </div>
+  <div class="card ice frag" style="left:1182px;top:390px;width:500px;height:540px;padding:26px 28px">
+    <h3 class="math">0,5x² + x − 1</h3>
+    <p class="math" style="font-size:28px">a = 0,5, b = 1, c = −1</p>
+    <svg id="p4a3" width="444" height="360"></svg>
+  </div>
+</section>
+
+<!-- 4a2 · por que o vértice importa -->
+<section class="slide" data-cap="Achar o vértice a partir da forma geral">
+  <h1>Pra gente, o vértice é o ponto importante</h1>
+  <div class="card ice" style="left:122px;top:280px;width:640px;height:640px">
+    <h3>Por quê?</h3>
+    <p>É onde a função atinge o seu <b>menor</b> (ou <b>maior</b>) valor.</p>
+    <p class="frag">Em IA vamos procurar justamente isso: o parâmetro em que o <b>erro é o menor possível</b>.</p>
+  </div>
+  <div class="card white frag" style="left:802px;top:280px;width:880px;height:640px">
+    <h3 class="green math">Exemplo: f(x) = x² − 4x + 5</h3>
+    <p>Pelo ensino médio: <b class="math">x<sub>v</sub> = −b ÷ (2a)</b></p>
+    <p class="math frag">x<sub>v</sub> = −(−4) ÷ (2·1) = 4 ÷ 2 = 2</p>
+    <p class="math frag">y<sub>v</sub> = f(2) = 2² − 4·2 + 5 = 4 − 8 + 5 = 1</p>
+    <p class="math b green frag big">vértice (2, 1)</p>
+    <p class="frag">De onde vem esse <span class="math">−b ÷ (2a)</span>? Vamos <b>reescrever a função</b> de um jeito que o vértice fique evidente.</p>
   </div>
 </section>
 
@@ -404,6 +441,15 @@ function plot(svg,{xr=[-3,3],yr=[-1,5],ticksX=[],ticksY=[],title='',xl='x',yl='y
   P.draw({clip:P.curve(x=>x*x,-2,2),top:pts.map(x=>P.pt(x,x*x,NAVY)).join('')
     +`<g class="frag gv3">${P.pt(0,0,GREEN,'vértice (0, 0)',false,18,-18)}</g>`
     +`<g class="frag gs3">${P.seg(-1,1,1,1,ORANGE,3,'8 6')}<text x="${P.X(0)}" y="${P.Y(1)-14}" font-size="22" font-weight="700" fill="${ORANGE}" text-anchor="middle">mesma altura 1</text></g>`});})();
+
+// slide 3b: x² e −x²
+[['p3b1',1,'#2B78C2'],['p3b2',-1,RED]].forEach(([id,sg,c])=>{const P=plot(document.getElementById(id),{xr:[-2.6,2.6],yr:sg>0?[-0.8,4.6]:[-4.6,1.4],ticksX:[-2,-1,1,2],ticksY:sg>0?[1,2,3,4]:[-4,-3,-2,-1],yl:'q(x)'});
+  P.draw({clip:P.curve(x=>sg*x*x,-2.4,2.4,c),top:[-2,-1,1,2].map(x=>P.pt(x,sg*x*x,NAVY)).join('')+P.pt(0,0,c,sg>0?'mínimo 0':'máximo 0',false,18,-16)});});
+
+// slide 4a: três exemplos na forma geral (vértice marcado)
+[['p4a1',1,-4,5,[-0.5,4.5],[-0.5,6],GREEN,[1,2,3,4],[2,4]],['p4a2',-2,-4,3,[-3.2,1.2],[-4,7],RED,[-3,-2,-1,1],[-2,2,4]],['p4a3',0.5,1,-1,[-4.2,2.2],[-2,3],'#2B78C2',[-3,-2,-1,1,2],[-1,1,2]]].forEach(([id,a,b,c,xr,yr,cor,tx,ty])=>{
+  const P=plot(document.getElementById(id),{xr,yr,ticksX:tx,ticksY:ty,yl:'f(x)'});const f=x=>a*x*x+b*x+c,h=-b/(2*a);
+  P.draw({clip:P.curve(f,xr[0],xr[1],cor),top:P.pt(h,f(h),NAVY,`(${fmt(h)}, ${fmt(f(h))})`,false,a<0?-90:16,a>0?34:-16)});});
 
 // slide 5: A, h, k
 const P5=plot(document.getElementById('p5'),{xr:[-6,6],yr:[-7,9],ticksX:[-4,-2,2,4],ticksY:[-6,-4,-2,2,4,6,8],title:'f(x) = a(x − h)² + k',yl:'f(x)'});
