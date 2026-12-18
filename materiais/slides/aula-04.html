@@ -94,35 +94,112 @@
   <svg class="plot" id="p3" style="left:920px;top:280px" width="860" height="630"></svg>
 </section>
 
-<!-- 4 · a forma A(x−h)²+k -->
-<section class="slide" data-cap="A forma A(x − h)² + k">
-  <h1>Uma forma que mostra o vértice</h1>
+<!-- 4a · a forma geral -->
+<section class="slide" data-cap="A forma que vocês conhecem: ax² + bx + c">
+  <h1>A forma que vocês já conhecem</h1>
   <div style="position:absolute;left:122px;top:280px;width:1560px;height:130px;background:var(--navy);border-radius:26px;color:#fff;
-       font-size:62px;font-weight:700;text-align:center;line-height:130px" class="math">f(x) = A(x − h)² + k, &nbsp;A ≠ 0</div>
+       font-size:62px;font-weight:700;text-align:center;line-height:130px" class="math">f(x) = ax² + bx + c, &nbsp;a ≠ 0</div>
+  <div class="card mint" style="left:122px;top:450px;width:760px;height:460px;padding:44px 30px">
+    <h3>Exemplos</h3>
+    <p class="math">x² &nbsp;→&nbsp; a = 1, b = 0, c = 0</p>
+    <p class="math frag">x² − 4x + 5 &nbsp;→&nbsp; a = 1, b = −4, c = 5</p>
+    <p class="math frag">−2x² − 4x + 3 &nbsp;→&nbsp; a = −2, b = −4, <span style="white-space:nowrap">c = 3</span></p>
+  </div>
+  <div class="card peach frag" style="left:922px;top:450px;width:760px;height:460px">
+    <h3>Onde está o vértice?</h3>
+    <p>Olhando <b class="math">x² − 4x + 5</b> assim, o vértice <b>não aparece</b> direto.</p>
+    <p class="frag">Vamos <b>reescrever</b> a mesma função numa forma mais útil pra gente.</p>
+  </div>
+</section>
+
+<!-- 4b · produtos notáveis -->
+<section class="slide" data-cap="Os produtos notáveis que vamos usar">
+  <h1>Os produtos notáveis que vamos usar</h1>
+  <div class="card white" style="left:122px;top:290px;width:900px;height:620px">
+    <h3 class="green">Quadrado da diferença</h3>
+    <p class="math big">(x − h)² = (x − h)·(x − h)</p>
+    <p class="math frag">= x·x − x·h − h·x + h·h</p>
+    <p class="math b green frag big">= x² − 2hx + h²</p>
+    <h3 class="green frag" style="margin-top:34px">Quadrado da soma</h3>
+    <p class="math b green frag big">(x + h)² = x² + 2hx + h²</p>
+  </div>
+  <div class="card mint frag" style="left:1062px;top:290px;width:620px;height:620px">
+    <h3>Exemplos</h3>
+    <p class="math">(x − 2)² = x² − 2·2·x + 2²</p>
+    <p class="math b">= x² − 4x + 4</p>
+    <p class="math" style="margin-top:20px">(x + 1)² = x² + 2·1·x + 1²</p>
+    <p class="math b">= x² + 2x + 1</p>
+    <p class="grayt" style="margin-top:20px">O termo do meio é sempre <b class="math">2·h·x</b>.</p>
+  </div>
+</section>
+
+<!-- 4c · reescrevendo -->
+<section class="slide" data-cap="Reescrevendo: completar o quadrado">
+  <h1>Reescrevendo a função</h1>
+  <div class="card white" style="left:122px;top:280px;width:760px;height:640px;padding:34px 40px">
+    <h3 class="math green" style="text-transform:none">x² − 4x + 5</h3>
+    <p class="frag" style="font-size:30px">−4x é o termo do meio de<br><span class="math">(x − 2)² = x² − 4x + 4</span></p>
+    <p class="math frag">= (x² − 4x + 4) + 1</p>
+    <p class="math b green frag big">= (x − 2)² + 1</p>
+    <p class="math frag grayt" style="font-size:30px">confere: x² − 4x + 4 + 1 = x² − 4x + 5 ✓</p>
+  </div>
+  <div class="card mint frag" style="left:922px;top:280px;width:760px;height:640px;padding:34px 40px">
+    <h3 class="math green" style="text-transform:none">−2x² − 4x + 3</h3>
+    <p class="math">= −2(x² + 2x) + 3 &nbsp;<span class="grayt">(põe o a em evidência)</span></p>
+    <p class="math frag">x² + 2x = (x + 1)² − 1</p>
+    <p class="math frag">= −2[(x + 1)² − 1] + 3<br>= −2(x + 1)² + 2 + 3</p>
+    <p class="math b green frag big">= −2(x + 1)² + 5</p>
+  </div>
+</section>
+
+<!-- 4d · vale para toda quadrática -->
+<section class="slide" data-cap="Toda quadrática pode ser escrita assim">
+  <h1>Isso funciona para toda quadrática</h1>
+  <div class="card white" style="left:122px;top:280px;width:1000px;height:640px;padding:34px 40px">
+    <h3 class="green">Abrindo a forma nova</h3>
+    <p class="math">a(x − h)² + k = a(x² − 2hx + h²) + k</p>
+    <p class="math b">= ax² + (−2ah)x + (ah² + k)</p>
+    <p class="math frag">Comparando com ax² + bx + c:</p>
+    <p class="math frag">b = −2ah &nbsp;→&nbsp; <b class="green">h = −b ÷ (2a)</b></p>
+    <p class="math frag">c = ah² + k &nbsp;→&nbsp; <b class="green">k = c − ah²</b> &nbsp;(= f(h))</p>
+    <p class="math frag grayt">x² − 4x + 5: h = 4 ÷ 2 = 2, &nbsp;k = 5 − 4 = 1 ✓</p>
+  </div>
+  <div class="card peach frag" style="left:1162px;top:280px;width:520px;height:640px">
+    <h3>Não é restrição</h3>
+    <p>Para qualquer a ≠ 0, b e c, sempre existem h e k.</p>
+    <p><b>É a mesma função</b>, escrita de um jeito que mostra o vértice.</p>
+  </div>
+</section>
+
+<!-- 4 · a forma a(x−h)²+k -->
+<section class="slide" data-cap="Lendo a forma a(x − h)² + k">
+  <h1>Lendo a forma do vértice</h1>
+  <div style="position:absolute;left:122px;top:280px;width:1560px;height:130px;background:var(--navy);border-radius:26px;color:#fff;
+       font-size:62px;font-weight:700;text-align:center;line-height:130px" class="math">f(x) = a(x − h)² + k, &nbsp;a ≠ 0</div>
   <div class="card white" style="left:122px;top:450px;width:500px;height:460px">
     <h3 class="green">O vértice</h3>
     <p>Em <b class="math">x = h</b> o parêntese zera:</p>
-    <p class="math b">f(h) = A·0² + k = k</p>
+    <p class="math b">f(h) = a·0² + k = k</p>
     <p>Vértice: <b class="math">(h, k)</b>, se h estiver no domínio.</p>
   </div>
   <div class="card mint frag" style="left:652px;top:450px;width:500px;height:460px">
-    <h3 class="green">A &gt; 0</h3>
-    <p class="math">A(x − h)² ≥ 0<br>f(x) ≥ k</p>
+    <h3 class="green math">a &gt; 0</h3>
+    <p class="math">a(x − h)² ≥ 0<br>f(x) ≥ k</p>
     <p><b>k é o mínimo</b>.<br>Concavidade para cima.</p>
   </div>
   <div class="card peach frag" style="left:1182px;top:450px;width:500px;height:460px">
-    <h3 class="green">A &lt; 0</h3>
-    <p class="math">A(x − h)² ≤ 0<br>f(x) ≤ k</p>
+    <h3 class="green math">a &lt; 0</h3>
+    <p class="math">a(x − h)² ≤ 0<br>f(x) ≤ k</p>
     <p><b>k é o máximo</b>.<br>Concavidade para baixo.</p>
   </div>
 </section>
 
 <!-- 5 · interativo A, h, k -->
-<section class="slide" data-cap="Mova A, h e k (interativo)">
-  <h1>Mova A, h e k</h1>
+<section class="slide" data-cap="Mova a, h e k (interativo)">
+  <h1>Mova a, h e k</h1>
   <div class="card mint" style="left:122px;top:270px;width:740px;height:660px;padding:30px 36px">
     <div class="ctl" style="position:static">
-      <label>A: <span class="math" id="vA5"></span></label>
+      <label>a: <span class="math" id="vA5"></span></label>
       <input type="range" id="A5" min="-3" max="3" step="0.5" value="1">
       <label>h: <span class="math" id="vh5"></span></label>
       <input type="range" id="h5" min="-4" max="4" step="0.5" value="0">
@@ -156,7 +233,7 @@
 <section class="slide" data-cap="Exemplo: (x − 2)² + 1 em [0, 4]">
   <h1>Exemplo: f(x) = (x − 2)² + 1, x ∈ [0, 4]</h1>
   <div class="card mint" style="left:122px;top:280px;width:780px;height:640px;padding:34px 40px">
-    <h3 class="math">A = 1, h = 2, k = 1</h3>
+    <h3 class="math">a = 1, h = 2, k = 1 &nbsp;(= x² − 4x + 5)</h3>
     <table class="r math" style="font-size:30px"><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
       <tr class="frag"><th>f(x)</th><td>5</td><td>2</td><td>1</td><td>2</td><td>5</td></tr></table>
     <p class="math frag" style="margin-top:16px">f(0) = (0 − 2)² + 1 = 4 + 1 = 5</p>
@@ -172,10 +249,10 @@
   <div class="card peach" style="left:122px;top:280px;width:780px;height:640px;padding:34px 40px">
     <h3>Pausa: vértice? mínimo ou máximo?</h3>
     <p class="math frag">x + 1 zera em −1 &nbsp;→&nbsp; vértice <b>(−1, 5)</b></p>
-    <p class="math frag">A = −2 &lt; 0 &nbsp;→&nbsp; para baixo, <b class="green">máximo 5</b> em x = −1</p>
+    <p class="math frag">a = −2 &lt; 0 &nbsp;→&nbsp; para baixo, <b class="green">máximo 5</b> em x = −1</p>
     <table class="r math frag" data-with=".gc8" style="font-size:30px"><tr><th>x</th><td>−3</td><td>−2</td><td>−1</td><td>0</td><td>1</td></tr>
       <tr><th>g(x)</th><td>−3</td><td>3</td><td>5</td><td>3</td><td>−3</td></tr></table>
-    <p class="frag" style="margin-top:14px">A negativo <b>não</b> quer dizer saídas todas negativas: g(0) = 3.</p>
+    <p class="frag" style="margin-top:14px">a negativo <b>não</b> quer dizer saídas todas negativas: g(0) = 3.</p>
   </div>
   <svg class="plot" id="p8" style="left:940px;top:280px" width="840" height="640"></svg>
 </section>
@@ -258,8 +335,8 @@
        color:#fff;font-size:37px;font-weight:700;line-height:92px;padding-left:46px;box-sizing:border-box">RECAPITULANDO</div>
   <div style="position:absolute;left:118px;top:420px;width:1664px;height:300px;background:var(--mint);border-radius:40px;
        padding:38px 58px;box-sizing:border-box;font-size:36px;font-weight:700;line-height:78px" class="math">
-    • f(x) = A(x − h)² + k: vértice (h, k), se h estiver no domínio<br>
-    • A &gt; 0: mínimo k · A &lt; 0: máximo k · h é o x que zera o parêntese<br>
+    • Toda ax² + bx + c vira a(x − h)² + k: vértice (h, k), se h estiver no domínio<br>
+    • a &gt; 0: mínimo k · a &lt; 0: máximo k · h é o x que zera o parêntese<br>
     • Vértice fora do domínio: compare as pontas do intervalo</div>
   <div style="position:absolute;left:118px;top:775px;width:1664px;text-align:center;font-size:48px;font-weight:700;color:var(--green)">No Moodle: lista de fixação da aula 04</div>
 </section>
@@ -279,12 +356,16 @@ slides.forEach((s,i)=>{ if(s.classList.contains('cover')) return;
   <div class="num">${i+1}</div>`);});
 const fmt=v=>(Math.round(v*100)/100).toString().replace('.',',').replace('-','−');
 const sgn=v=>(v>0?'+':'')+fmt(v);
-// f(x) = A(x − h)² + k escrita como se lê
+// f(x) = a(x − h)² + k escrita como se lê
 function fq(A,h,k,nome='f(x)'){
   const a=A==1?'':A==-1?'−':fmt(A);
   const q=h==0?'x²':h>0?`(x − ${fmt(h)})²`:`(x + ${fmt(-h)})²`;
   const kk=k==0?'':k>0?` + ${fmt(k)}`:` − ${fmt(-k)}`;
   return `${nome} = ${a}${q}${kk}`;}
+
+// f(x) = ax² + bx + c escrita como se lê
+function fg(a,b,c){const t=(v,s)=>v==0?'':(v>0?' + ':' − ')+(Math.abs(v)==1&&s?'':fmt(Math.abs(v)))+s;
+  let r=(a==1?'':a==-1?'−':fmt(a))+'x²'+t(b,'x')+t(c,'');return '= '+r;}
 
 // ---------- gráfico em SVG -------------------------------------------------
 function plot(svg,{xr=[-3,3],yr=[-1,5],ticksX=[],ticksY=[],title='',xl='x',yl='y'}={}){
@@ -325,15 +406,15 @@ function plot(svg,{xr=[-3,3],yr=[-1,5],ticksX=[],ticksY=[],title='',xl='x',yl='y
     +`<g class="frag gs3">${P.seg(-1,1,1,1,ORANGE,3,'8 6')}<text x="${P.X(0)}" y="${P.Y(1)-14}" font-size="22" font-weight="700" fill="${ORANGE}" text-anchor="middle">mesma altura 1</text></g>`});})();
 
 // slide 5: A, h, k
-const P5=plot(document.getElementById('p5'),{xr:[-6,6],yr:[-7,9],ticksX:[-4,-2,2,4],ticksY:[-6,-4,-2,2,4,6,8],title:'f(x) = A(x − h)² + k',yl:'f(x)'});
+const P5=plot(document.getElementById('p5'),{xr:[-6,6],yr:[-7,9],ticksX:[-4,-2,2,4],ticksY:[-6,-4,-2,2,4,6,8],title:'f(x) = a(x − h)² + k',yl:'f(x)'});
 const A5=document.getElementById('A5'),h5=document.getElementById('h5'),k5=document.getElementById('k5');
 function r5(){let A=+A5.value;const h=+h5.value,k=+k5.value;
   document.getElementById('vA5').textContent=fmt(A);document.getElementById('vh5').textContent=fmt(h);document.getElementById('vk5').textContent=fmt(k);
   if(A===0){P5.draw({clip:P5.curve(x=>k,-6,6,GRAY,4,'10 8')});
-    document.getElementById('m5').innerHTML=`<span class="red">A = 0: sobra f(x) = ${fmt(k)},<br>uma reta. Não é quadrática.</span>`;return;}
+    document.getElementById('m5').innerHTML=`<span class="red">a = 0: sobra f(x) = ${fmt(k)},<br>uma reta. Não é quadrática.</span>`;return;}
   P5.draw({clip:P5.curve(x=>A*(x-h)**2+k,-6,6)+P5.seg(h,0,h,k)+P5.seg(0,k,h,k),
     top:P5.pt(h,k,A>0?BLUE:RED,`(${fmt(h)}, ${fmt(k)})`,false,16,A>0?34:-16)});
-  document.getElementById('m5').innerHTML=`${fq(A,h,k)}<br>vértice (${fmt(h)}, ${fmt(k)})<br>`+
+  document.getElementById('m5').innerHTML=`${fq(A,h,k)}<br><span class="grayt">${fg(A,-2*A*h,A*h*h+k)}</span><br>vértice (${fmt(h)}, ${fmt(k)})<br>`+
     (A>0?`<span style="color:${BLUE}">para cima: mínimo ${fmt(k)} em x = ${fmt(h)}</span>`:`<span class="red">para baixo: máximo ${fmt(k)} em x = ${fmt(h)}</span>`);}
 A5.oninput=h5.oninput=k5.oninput=r5; r5();
 
