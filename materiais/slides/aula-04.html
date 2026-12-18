@@ -280,48 +280,6 @@
   </div>
 </section>
 
-<!-- 7 · exemplo concavidade para cima -->
-<section class="slide" data-cap="Exemplo: (x − 2)² + 1 em [0, 4]">
-  <h1>Exemplo: f(x) = (x − 2)² + 1, x ∈ [0, 4]</h1>
-  <div class="card mint" style="left:122px;top:280px;width:780px;height:640px;padding:34px 40px">
-    <h3 class="math">a = 1, h = 2, k = 1 &nbsp;(= x² − 4x + 5)</h3>
-    <table class="r math" style="font-size:30px"><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
-      <tr class="frag"><th>f(x)</th><td>5</td><td>2</td><td>1</td><td>2</td><td>5</td></tr></table>
-    <p class="math frag" style="margin-top:16px">f(0) = (0 − 2)² + 1 = 4 + 1 = 5</p>
-    <p class="frag" data-with=".gc7">Vértice <b class="math">(2, 1)</b>: entrada 2, <b>mínimo 1</b>.</p>
-    <p class="frag grayt">“Vértice 1” mistura entrada e altura. Diga os dois!</p>
-  </div>
-  <svg class="plot" id="p7" style="left:940px;top:280px" width="840" height="640"></svg>
-</section>
-
-<!-- 8 · exemplo concavidade para baixo -->
-<section class="slide" data-cap="Exemplo: −2(x + 1)² + 5 em [−3, 1]">
-  <h1>Exemplo: g(x) = −2(x + 1)² + 5, x ∈ [−3, 1]</h1>
-  <div class="card peach" style="left:122px;top:280px;width:780px;height:640px;padding:34px 40px">
-    <h3>Pausa: vértice? mínimo ou máximo?</h3>
-    <p class="math frag">x + 1 zera em −1 &nbsp;→&nbsp; vértice <b>(−1, 5)</b></p>
-    <p class="math frag">a = −2 &lt; 0 &nbsp;→&nbsp; para baixo, <b class="green">máximo 5</b> em x = −1</p>
-    <table class="r math frag" data-with=".gc8" style="font-size:30px"><tr><th>x</th><td>−3</td><td>−2</td><td>−1</td><td>0</td><td>1</td></tr>
-      <tr><th>g(x)</th><td>−3</td><td>3</td><td>5</td><td>3</td><td>−3</td></tr></table>
-    <p class="frag" style="margin-top:14px">a negativo <b>não</b> quer dizer saídas todas negativas: g(0) = 3.</p>
-  </div>
-  <svg class="plot" id="p8" style="left:940px;top:280px" width="840" height="640"></svg>
-</section>
-
-<!-- 9 · vértice fora do domínio -->
-<section class="slide" data-cap="Quando o vértice fica fora do domínio">
-  <h1>E se o vértice ficar fora do domínio?</h1>
-  <div class="card ice" style="left:122px;top:280px;width:780px;height:640px;padding:34px 40px">
-    <h3 class="math">p(x) = (x − 3)² + 1, só para x ∈ [0, 2]</h3>
-    <p class="math">A conta zera o parêntese em 3… mas <b class="red">3 ∉ [0, 2]</b></p>
-    <p class="frag" data-with=".gx9">(3, 1) <b class="red">não é ponto</b> do gráfico desta função.</p>
-    <p class="math frag" data-with=".ga9">p(0) = 10 &nbsp;·&nbsp; p(1) = 5 &nbsp;·&nbsp; p(2) = 2</p>
-    <p class="frag">Mínimo <b class="green">2</b> em x = 2 &nbsp;·&nbsp; máximo <b class="green">10</b> em x = 0</p>
-    <p class="frag grayt">Vértice fora? Confira as pontas do intervalo, substituindo.</p>
-  </div>
-  <svg class="plot" id="p9" style="left:940px;top:280px" width="840" height="640"></svg>
-</section>
-
 <!-- 10 · interativo: domínio fixo, h móvel -->
 <section class="slide" data-cap="Mova h com o domínio fixo (interativo)">
   <h1>Domínio fixo, vértice andando</h1>
@@ -334,6 +292,28 @@
     </div>
   </div>
   <svg class="plot" id="p10" style="left:900px;top:270px" width="880" height="660"></svg>
+</section>
+
+<!-- onde fica o mínimo: vértice ou pontas -->
+<section class="slide" data-cap="Onde fica o mínimo: no vértice ou nas pontas">
+  <h1>Onde fica o mínimo?</h1>
+  <div class="card mint" style="left:122px;top:250px;width:500px;height:600px;padding:24px 26px">
+    <h3 class="math" style="font-size:26px">f(x) = (x − 2)² + 1, x ∈ [0, 4]</h3>
+    <svg class="plot" id="pm1" style="position:static" width="448" height="330"></svg>
+    <p style="font-size:24px;margin-top:10px">Vértice (2, 1) <b>dentro</b> do domínio:<br><b style="color:#2B78C2">mínimo 1 no vértice</b>, em x = 2.</p>
+  </div>
+  <div class="card ice frag" style="left:652px;top:250px;width:500px;height:600px;padding:24px 26px">
+    <h3 class="math" style="font-size:26px">p(x) = (x − 3)² + 1, x ∈ [0, 2]</h3>
+    <svg class="plot" id="pm2" style="position:static" width="448" height="330"></svg>
+    <p style="font-size:24px;margin-top:10px">Vértice (3, 1) <b class="red">fora</b> do domínio:<br><b class="green">mínimo 2 na ponta</b> x = 2.</p>
+  </div>
+  <div class="card peach frag" style="left:1182px;top:250px;width:500px;height:600px;padding:24px 26px">
+    <h3 class="math" style="font-size:26px">g(x) = −(x − 1)² + 4, x ∈ [0, 3]</h3>
+    <svg class="plot" id="pm3" style="position:static" width="448" height="330"></svg>
+    <p style="font-size:24px;margin-top:10px">Pra baixo: o vértice é o <b>máximo</b>.<br>g(0) = 3, g(3) = 0:<br><b class="green">mínimo 0 na ponta</b> x = 3.</p>
+  </div>
+  <p class="frag" style="position:absolute;left:122px;top:880px;width:1560px;font-size:30px;margin:0">
+    Regra: compare o <b>vértice</b> (se estiver no domínio) com as <b>pontas</b> do intervalo, substituindo na função.</p>
 </section>
 
 <!-- resíduo: por que elevar ao quadrado -->
@@ -384,21 +364,6 @@
     <h3>E o quadrado? Não atrapalha!</h3>
     <svg class="plot" id="p12q" style="position:static" width="800" height="430"></svg>
     <p class="frag" style="font-size:28px;margin-top:10px">Com <b class="math">|r|</b> ou com <b class="math">r²</b>, o menor erro está no <b>mesmo a = 2</b>. O quadrado muda a <b>conta</b>, não muda <b class="green">qual a vence</b>.</p>
-  </div>
-</section>
-
-<!-- 12 · checagem -->
-<section class="slide" data-cap="Pausa: r(x) = −(x − 4)² + 6 em [0, 3]">
-  <h1>Pausa para pensar</h1>
-  <div class="card mint" style="left:122px;top:290px;width:1560px;height:300px">
-    <h3>Pense antes de avançar</h3>
-    <p class="big math">r(x) = −(x − 4)² + 6, &nbsp;x ∈ [0, 3]</p>
-    <p>O ponto (4, 6) está no gráfico? Quanto valem r(3) e r(0)? Qual é o máximo?</p>
-  </div>
-  <div class="card ice frag" style="left:122px;top:630px;width:1560px;height:280px">
-    <h3>Resposta</h3>
-    <p class="math">4 ∉ [0, 3]: (4, 6) <b>não</b> está no gráfico. &nbsp;r(3) = −1 + 6 = 5 &nbsp;·&nbsp; r(0) = −16 + 6 = −10</p>
-    <p class="math">Máximo <b class="green">5</b>, em x = 3. &nbsp;Respondeu 6? Olhe o domínio antes da concavidade.</p>
   </div>
 </section>
 
@@ -518,23 +483,6 @@ function r5(){let A=V(A5);const h=V(h5),k=V(k5);
     (A>0?`<span style="color:${BLUE}">para cima: mínimo ${fmt(k)} em x = ${fmt(h)}</span>`:`<span class="red">para baixo: máximo ${fmt(k)} em x = ${fmt(h)}</span>`);}
 A5.oninput=h5.oninput=k5.oninput=r5; r5();
 
-// slide 7: (x−2)²+1 em [0,4]
-(function(){const P=plot(document.getElementById('p7'),{xr:[-0.6,4.8],yr:[-0.6,6],ticksX:[1,2,3,4],ticksY:[1,2,3,4,5],title:'f(x) = (x − 2)² + 1',yl:'f(x)'});
-  const f=x=>(x-2)**2+1;
-  P.draw({clip:P.curve(f,0,4),top:[0,1,3,4].map(x=>P.pt(x,f(x),NAVY,`(${x}, ${f(x)})`,false,x<2?-16:16,-12)).join('')
-    +`<g class="frag gc7">${P.seg(2,0,2,1)}${P.pt(2,1,BLUE,'(2, 1)',false,16,34)}</g>`});})();
-
-// slide 8: −2(x+1)²+5 em [−3,1]
-(function(){const P=plot(document.getElementById('p8'),{xr:[-3.6,1.8],yr:[-4,6.4],ticksX:[-3,-2,-1,1],ticksY:[-3,-2,-1,1,2,3,4,5],title:'g(x) = −2(x + 1)² + 5',yl:'g(x)'});
-  const g=x=>-2*(x+1)**2+5;
-  P.draw({clip:`<g class="frag gc8">${P.curve(g,-3,1,RED)}</g>`,top:`<g class="frag gc8">`+[-3,-2,0,1].map(x=>P.pt(x,g(x),NAVY)).join('')+P.pt(-1,5,RED,'(−1, 5)',false,16,-14)+`</g>`});})();
-
-// slide 9: vértice fora
-(function(){const P=plot(document.getElementById('p9'),{xr:[-0.6,4.6],yr:[-0.6,11],ticksX:[1,2,3,4],ticksY:[2,4,6,8,10],title:'p(x) = (x − 3)² + 1',yl:'p(x)'});
-  const p=x=>(x-3)**2+1;
-  P.draw({clip:P.curve(p,-1,5,GRAY,2,'8 8')+`<g class="frag ga9">${P.curve(p,0,2)}</g>`,
-    top:`<g class="frag gx9">${P.pt(3,1,RED,'(3, 1) fora',true,16,30)}</g>`+`<g class="frag ga9">${P.pt(0,10,NAVY,'(0, 10)',false,16,8)}${P.pt(1,5,NAVY,'(1, 5)')}${P.pt(2,2,BLUE,'(2, 2)',false,-16,-14)}</g>`});})();
-
 // slide 10: h móvel, domínio [0,2]
 const P10=plot(document.getElementById('p10'),{xr:[-2,5],yr:[-0.6,12],ticksX:[-1,1,2,3,4],ticksY:[2,4,6,8,10],title:'f(x) = (x − h)² + 1, x ∈ [0, 2]',yl:'f(x)'});
 const h10=document.getElementById('h10');
@@ -548,6 +496,20 @@ function r10(){const h=V(h10),f=x=>(x-h)**2+1;document.getElementById('vh10').te
   document.getElementById('m10').innerHTML=(dentro?`<span style="color:${BLUE}">h ∈ [0, 2]: o vértice vale</span>`:`<span class="red">h ∉ [0, 2]: vértice fora do gráfico</span>`)+
     `<br>f(0) = ${fmt(f(0))} · f(2) = ${fmt(f(2))}<br>mínimo ${fmt(mn[1])} em x = ${fmt(mn[0])}<br>máximo ${fmt(mx[1])} em x = ${fmt(mx[0])}`;}
 h10.oninput=r10; r10();
+
+// onde fica o mínimo: três casos, faixa = domínio, curva tracejada fora dele
+function caso(id,f,d0,d1,xr,yr,tx,ty,cor,mn,extra){const P=plot(document.getElementById(id),{xr,yr,ticksX:tx,ticksY:ty,yl:''});
+  const faixa=`<rect x="${P.X(d0)}" y="${P.Y(yr[1])}" width="${P.X(d1)-P.X(d0)}" height="${P.Y(yr[0])-P.Y(yr[1])}" fill="#DEF4E8" opacity=".7"/>`;
+  P.draw({clip:faixa+P.curve(f,xr[0],xr[1],GRAY,2,'8 8')+P.curve(f,d0,d1,cor),
+    top:P.pt(d0,f(d0),NAVY)+P.pt(d1,f(d1),NAVY)+(extra||'')+P.pt(mn,f(mn),GREEN,`mín (${fmt(mn)}, ${fmt(f(mn))})`,false,mn>(d0+d1)/2?-14:14,id==='pm1'?72:46)});
+  return P;}
+caso('pm1',x=>(x-2)**2+1,0,4,[-0.6,4.6],[-2.2,6],[],[2,4],'#2B78C2',2);
+(()=>{const f=x=>(x-3)**2+1;const P=caso('pm2',f,0,2,[-0.6,4.2],[-1.6,11],[1,2,3,4],[5,10],GREEN,2);
+  P.draw({clip:`<rect x="${P.X(0)}" y="${P.Y(11)}" width="${P.X(2)-P.X(0)}" height="${P.Y(-1.6)-P.Y(11)}" fill="#DEF4E8" opacity=".7"/>`+P.curve(f,-0.6,4.2,GRAY,2,'8 8')+P.curve(f,0,2,GREEN),
+    top:P.pt(0,10,NAVY)+P.pt(3,1,RED,'(3, 1) fora',true,14,-18)+P.pt(2,2,GREEN,'mín (2, 2)',false,-14,34)});})();
+(()=>{const f=x=>-((x-1)**2)+4;const P=caso('pm3',f,0,3,[-0.6,3.6],[-1.4,5],[],[2,4],RED,3);
+  P.draw({clip:`<rect x="${P.X(0)}" y="${P.Y(5)}" width="${P.X(3)-P.X(0)}" height="${P.Y(-1.4)-P.Y(5)}" fill="#DEF4E8" opacity=".7"/>`+P.curve(f,-0.6,3.6,GRAY,2,'8 8')+P.curve(f,0,3,RED),
+    top:P.pt(0,3,NAVY,'(0, 3)',false,16,32)+P.pt(1,4,RED,'máx (1, 4)',false,14,-12)+P.pt(3,0,GREEN,'mín (3, 0)',false,-14,46)});})();
 
 // resíduo ao quadrado: E = r²
 (()=>{const P=plot(document.getElementById('p11r'),{xr:[-4.3,4.3],yr:[-1,17],ticksX:[-4,-2,2,4],ticksY:[4,8,12,16],title:'E = r²',xl:'r',yl:'E'});
