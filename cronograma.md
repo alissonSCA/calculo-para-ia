@@ -21,7 +21,7 @@ São 40 aulas, divididas em três unidades. As datas serão definidas ao longo d
 | 05 | A definir | Funções exponenciais e crescimento | [Apostila](materiais/apostila/aula-05.pdf) |
 | 06 | A definir | Logaritmos: domínio e escala | [Apostila](materiais/apostila/aula-06.pdf) |
 | 07 | A definir | Composição e ordem das operações | [Apostila](materiais/apostila/aula-07.pdf) |
-| 08 | A definir | Ativações: ReLU, sigmoide e tanh | [Apostila](materiais/apostila/aula-08.pdf) |
+| 08 | A definir | Ativações: ReLU, sigmoide e tanh | [Apostila](materiais/apostila/aula-08.pdf) [Slide](materiais/slides/aula-08.html) |
 | 09 | A definir | Softmax: saídas que somam 1 | [Apostila](materiais/apostila/aula-09.pdf) |
 | 10 | A definir | Comparando modelos e gráficos | [Apostila](materiais/apostila/aula-10.pdf) |
 | 11 | A definir | Aproximação e limites pelo gráfico | [Apostila](materiais/apostila/aula-11.pdf) |
