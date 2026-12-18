@@ -148,18 +148,30 @@
 
 <section class="slide" data-cap="Achar o vértice a partir da forma geral">
   <h1>Pra gente, o vértice é o ponto importante</h1>
-  <div class="card ice" style="left:122px;top:280px;width:640px;height:640px">
+  <div class="card ice" style="left:122px;top:250px;width:700px;height:700px;padding:24px 30px">
     <h3>Por quê?</h3>
-    <p>É onde a função atinge o seu <b>menor</b> (ou <b>maior</b>) valor.</p>
-    <p class="frag">Em IA vamos procurar justamente isso: o parâmetro em que o <b>erro é o menor possível</b>.</p>
+    <p style="font-size:26px;margin:0 0 6px">No vértice a função atinge o <b style="color:#2B78C2">menor</b> ou o <b class="red">maior</b> valor.</p>
+    <div style="display:flex;gap:16px">
+      <svg class="plot" id="p7a" style="position:static" width="312" height="220"></svg>
+      <svg class="plot" id="p7b" style="position:static" width="312" height="220"></svg>
+    </div>
+    <div class="frag">
+      <p style="font-size:26px;margin:12px 0 6px">Na IA: o <b>erro</b> de um modelo muda com o <b>parâmetro</b>. O melhor parâmetro fica no <b class="green">vértice</b>.</p>
+      <svg class="plot" id="p7c" style="position:static" width="640" height="250"></svg>
+    </div>
   </div>
-  <div class="card white frag" style="left:802px;top:280px;width:880px;height:640px">
+  <div class="card white frag" style="left:852px;top:250px;width:948px;height:700px;padding:24px 30px">
     <h3 class="green math">Exemplo: f(x) = x² − 4x + 5</h3>
-    <p>Pelo ensino médio: <b class="math">x<sub>v</sub> = −b ÷ (2a)</b></p>
-    <p class="math frag">x<sub>v</sub> = −(−4) ÷ (2·1) = 4 ÷ 2 = 2</p>
-    <p class="math frag">y<sub>v</sub> = f(2) = 2² − 4·2 + 5 = 4 − 8 + 5 = 1</p>
-    <p class="math b green frag big">vértice (2, 1)</p>
-    <p class="frag">De onde vem esse <span class="math">−b ÷ (2a)</span>? Vamos <b>reescrever a função</b> de um jeito que o vértice fique evidente.</p>
+    <div style="display:flex;gap:18px">
+      <div style="width:420px">
+        <p style="font-size:27px">Ensino médio: <b class="math">x<sub>v</sub> = −b ÷ (2a)</b></p>
+        <p class="math frag" data-with=".gv7x" style="font-size:27px">x<sub>v</sub> = −(−4) ÷ (2·1) = <b style="color:#2B78C2">2</b></p>
+        <p class="math frag" data-with=".gv7y" style="font-size:27px">y<sub>v</sub> = f(2) = 4 − 8 + 5 = <b style="color:#D9822B">1</b></p>
+        <p class="math b green frag big" data-with=".gv7p">vértice (2, 1)</p>
+      </div>
+      <svg class="plot" id="p7d" style="position:static" width="460" height="440"></svg>
+    </div>
+    <p class="frag" style="font-size:27px;margin-top:14px">De onde vem esse <span class="math">−b ÷ (2a)</span>? Vamos <b>reescrever a função</b> de um jeito que o vértice fique evidente.</p>
   </div>
 </section>
 
@@ -469,6 +481,23 @@ function r6(){const A=V(A6);document.getElementById('vA6').textContent=fmt(A);
     (A>0?`<span style="color:${BLUE}">para cima</span>`:`<span class="red">para baixo</span>`)+
     (Math.abs(A)<=0.3?`<br><span class="grayt">a pertinho de 0: a curva quase<br>encosta na reta tracejada</span>`:'');}
 A6.oninput=r6; r6();
+
+// slide: por que o vértice importa + exemplo x² − 4x + 5
+(()=>{const A=plot(document.getElementById('p7a'),{xr:[-2.4,2.4],yr:[-1.8,4.6],yl:''});
+  A.draw({clip:A.curve(x=>x*x,-2.3,2.3,BLUE,4),top:A.pt(0,0,BLUE,'menor valor',false,14,36)});
+  const B=plot(document.getElementById('p7b'),{xr:[-2.4,2.4],yr:[-4.6,2],yl:''});
+  B.draw({clip:B.curve(x=>-x*x,-2.3,2.3,RED,4),top:B.pt(0,0,RED,'maior valor',false,14,-16)});
+  const C=plot(document.getElementById('p7c'),{xr:[-0.3,4.3],yr:[-0.8,4.6],title:'erro × parâmetro',xl:'',yl:''});
+  const e=a=>(a-2)**2*0.9+0.4;
+  C.draw({clip:C.curve(e,-0.3,4.3,GRAY,4,'10 8')+C.seg(2,-0.8,2,e(2),GREEN,2,'6 6'),
+    top:C.pt(0.6,e(0.6),RED,'erro grande',false,16,-18)+C.pt(3.6,e(3.6),RED,'erro grande',false,-16,-18)
+      +C.pt(2,e(2),GREEN,'melhor parâmetro',false,16,38)});
+  const D=plot(document.getElementById('p7d'),{xr:[-0.6,4.6],yr:[-0.6,6],ticksX:[1,2,3,4],ticksY:[1,2,3,4,5],yl:'f(x)'});
+  const f=x=>x*x-4*x+5;
+  D.draw({clip:D.curve(f,-0.6,4.6,GREEN),
+    top:`<g class="frag gv7x">${D.seg(2,-0.6,2,1,BLUE,3,'8 6')}<text x="${D.X(2)-10}" y="${D.Y(0.4)}" text-anchor="end" font-size="22" font-weight="700" fill="${BLUE}">x = 2</text></g>`
+      +`<g class="frag gv7y">${D.seg(-0.6,1,2,1,ORANGE,3,'8 6')}<text x="${D.X(0.15)}" y="${D.Y(1)-10}" font-size="22" font-weight="700" fill="${ORANGE}">y = 1</text></g>`
+      +`<g class="frag gv7p">${D.pt(2,1,GREEN,'(2, 1)',false,18,34)}</g>`});})();
 
 // slide 5: A, h, k
 const P5=plot(document.getElementById('p5'),{xr:[-6,6],yr:[-7,9],ticksX:[-4,-2,2,4],ticksY:[-6,-4,-2,2,4,6,8],title:'f(x) = a(x − h)² + k',yl:'f(x)'});
