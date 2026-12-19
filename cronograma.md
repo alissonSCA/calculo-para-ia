@@ -67,8 +67,8 @@ São 40 aulas, divididas em três unidades. As datas serão definidas ao longo d
 | 33 | A definir | Custo de um modelo com dois parâmetros | [Apostila](materiais/apostila/aula-33.pdf) [Notebook](materiais/notebooks/perda-regressao-linear.ipynb) [Colab](https://colab.research.google.com/github/alissonSCA/calculo-para-ia/blob/main/materiais/notebooks/perda-regressao-linear.ipynb) |
 | 34 | A definir | Oficina: gradiente e custo | [Apostila](materiais/apostila/aula-34.pdf) |
 | 35 | A definir | Síntese de superfícies e gradientes | [Apostila](materiais/apostila/aula-35.pdf) |
-| 36 | A definir | Descida do gradiente: um passo | [Apostila](materiais/apostila/aula-36.pdf) |
-| 37 | A definir | Taxa de aprendizado e convergência | [Apostila](materiais/apostila/aula-37.pdf) |
+| 36 | A definir | Descida do gradiente: um passo | [Apostila](materiais/apostila/aula-36.pdf) · [Slide](materiais/slides/aula-36-37.html) |
+| 37 | A definir | Taxa de aprendizado e convergência | [Apostila](materiais/apostila/aula-37.pdf) · [Slide](materiais/slides/aula-36-37.html) |
 | 38 | A definir | Regra da cadeia e retropropagação: uma primeira ideia | [Apostila](materiais/apostila/aula-38.pdf) |
 | 39 | A definir | Integração e revisão final | [Apostila](materiais/apostila/aula-39.pdf) |
 | 40 | A definir | Guia final de estudo: gradientes e otimização | [Apostila](materiais/apostila/aula-40.pdf) |
