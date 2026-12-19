@@ -236,7 +236,7 @@
   <div class="card ice" style="left:122px;top:250px;width:780px;height:700px;padding:34px 40px">
     <p><b>2 entradas</b>: pétala<br><b class="math">x₁</b> comprimento · <b class="math">x₂</b> largura</p>
     <p><b>Saída</b>: a chance de ser setosa</p>
-    <p class="frag math b" style="font-size:38px">z = −x₁ − 2x₂ + 4</p>
+    <p class="frag math b" data-with=".gi1" style="font-size:38px">z = −x₁ − 2x₂ + 4</p>
     <p class="frag grayt" style="font-size:28px">Pesos já prontos: achar os pesos é o <b>treino</b>, assunto de outra aula.</p>
     <p class="frag math" data-with=".gi2">(1,4; 0,2): z = <b class="green">2,2</b></p>
     <p class="frag math" data-with=".gi3">(4,5; 1,5): z = <b class="red">−3,5</b></p>
@@ -342,9 +342,9 @@
 <section class="slide" data-cap="Por que a tanh?">
   <h1>Por que usar a tanh?</h1>
   <div class="card mint" style="left:122px;top:250px;width:760px;height:700px;padding:34px 40px">
-    <p class="frag" data-with=".gw1"><b>Centrada no 0</b>: a saída pode ser negativa. Com a σ, sempre positiva, o treino anda em <b>zigue-zague</b>.</p>
-    <p class="frag" data-with=".gw2"><b>Mais inclinada no 0</b>: 1, contra <b class="math">1/4</b> da σ. O sinal enfraquece menos de neurônio em neurônio.</p>
-    <p class="frag">Hoje a <b>ReLU</b> domina. A tanh segue em redes de sequência (LSTM, GRU).</p>
+    <p class="frag" data-with=".gw1" style="font-size:38px"><b>Centrada no 0</b><br>sai positivo e negativo<br><span class="grayt" style="font-size:30px">treino mais estável</span></p>
+    <p class="frag" data-with=".gw2" style="font-size:38px;margin-top:30px"><b>Mais inclinada no 0</b><br><span class="math">1</span> contra <span class="math">1/4</span> da σ<br><span class="grayt" style="font-size:30px">o sinal enfraquece menos</span></p>
+    <p class="frag" style="font-size:32px;margin-top:30px">Hoje: <b>ReLU</b> domina. tanh: LSTM, GRU.</p>
   </div>
   <svg class="plot" id="ph2" style="left:920px;top:250px" width="880" height="700"></svg>
 </section>
@@ -516,8 +516,9 @@ const arr=(x1,y1,x2,y2,c=GRAY,w=3)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="
   const se=[[1.4,.2],[1.3,.2],[1.5,.2],[1.4,.3],[1.7,.4],[1.5,.1],[1.6,.2],[1,.2],[1.9,.4],[1.5,.4],[1.2,.2],[1.6,.6]];
   const ou=[[4.7,1.4],[4.5,1.5],[4.9,1.5],[4,1.3],[4.6,1.5],[3.3,1],[3.9,1.4],[3.5,1],[4.2,1.3],[4.4,1.4],[4.1,1],[3,1.1],[6,2.5],[5.1,1.9],[5.9,2.1],[5.6,1.8],[5.8,2.2],[6.6,2.1],[4.5,1.7],[6.3,1.8],[6.1,2.5],[5.3,1.9]];
   const dot=(x,y,c)=>`<circle cx="${P.X(x)}" cy="${P.Y(y)}" r="9" fill="${c}" fill-opacity=".85"/>`;
-  P.draw({clip:se.map(p=>dot(...p,BLUE)).join('')+ou.map(p=>dot(...p,ORANGE)).join(''),
-    top:`<g class="frag gi2">${P.pt(1.4,0.2,NAVY,'z = 2,2',false,-16,-26)}</g><g class="frag gi3">${P.pt(4.5,1.5,RED,'z = −3,5',false,16,40)}</g>`});})();
+  P.draw({clip:`<g class="frag gi1">${P.curve(x=>(4-x)/2,0,7.2,GREEN,4,'10 8')}</g>`+se.map(p=>dot(...p,BLUE)).join('')+ou.map(p=>dot(...p,ORANGE)).join(''),
+    top:`<g class="frag gi1"><text x="${P.X(0.25)}" y="${P.Y(1.55)}" font-size="22" font-weight="700" fill="${GREEN}">z = 0</text></g>`+
+      `<g class="frag gi2">${P.pt(1.4,0.2,NAVY,'z = 2,2',false,-16,-26)}</g><g class="frag gi3">${P.pt(4.5,1.5,RED,'z = −3,5',false,16,40)}</g>`});})();
 // várias entradas, uma ativação
 (()=>{let s=arrowDefs+`<rect width="1720" height="520" rx="30" fill="#fff"/>`;
   [[110,'x₁'],[260,'x₂'],[410,'x₃']].forEach(([y,t],i)=>{s+=circ(120,y,44,'#E7F6F7',BLUE)+txt(120,y+11,t,32)+arr(166,y,520,260+(y-260)*0.35,GRAY,3)+txt(330,y-12+(i-1)*8,`a${'₁₂₃'[i]}`,26,ORANGE);});
@@ -537,9 +538,9 @@ const arr=(x1,y1,x2,y2,c=GRAY,w=3)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="
       `<g class="frag gh1">${P.curve(z=>sig(2*z),-4,4,BLUE,4,'10 8')}</g><g class="frag gh2">${P.curve(z=>2*sig(2*z),-4,4,GREEN,4,'10 8')}</g><g class="frag gh3">${P.curve(th,-4,4,ORANGE,7)}</g>`,
     top:`<g class="frag gh3">${P.pt(0,0,ORANGE,'(0, 0)',false,16,32)}</g>`});})();
 (()=>{const P=plot(svgEl('ph2'),{xr:[-4,4],yr:[-1.3,1.3],ticksX:[-3,-2,-1,1,2,3],ticksY:[-1,-0.5,0.5,1],title:'tanh(z) (laranja) e σ(z) (azul)',xl:'z',yl:''});
-  P.draw({clip:hl(P,1,GRAY)+hl(P,-1,GRAY)+`<g class="frag gw1"><rect x="${P.X(-4)}" y="${P.Y(0)}" width="${P.X(4)-P.X(-4)}" height="${P.Y(-1.3)-P.Y(0)}" fill="${ORANGE}" opacity=".08"/></g>`+P.curve(sig,-4,4,BLUE,4)+P.curve(th,-4,4,ORANGE,6)+
+  P.draw({clip:hl(P,1,GRAY)+hl(P,-1,GRAY)+``+P.curve(sig,-4,4,BLUE,4)+P.curve(th,-4,4,ORANGE,6)+
       `<g class="frag gw2">${P.curve(z=>z,-1.2,1.2,ORANGE,3,'10 8')}${P.curve(z=>0.5+z/4,-3.5,3.5,BLUE,3,'10 8')}</g>`,
-    top:`<g class="frag gw1"><text x="${P.X(0.4)}" y="${P.Y(-0.8)}" font-size="22" font-weight="700" fill="${ORANGE}">tanh também é negativa</text></g>`+
+    top:`<g class="frag gw1">${P.pt(0,0,ORANGE,'0',false,16,30)}${P.pt(0,0.5,BLUE,'1/2',false,-16,-14)}</g>`+
       `<g class="frag gw2"><text x="${P.X(0.9)}" y="${P.Y(1.18)}" font-size="22" font-weight="700" fill="${ORANGE}">inclinação 1</text><text x="${P.X(1.9)}" y="${P.Y(0.5)}" font-size="22" font-weight="700" fill="${BLUE}">inclinação 1/4</text></g>`});})();
 // ativação linear: f, g e g(f(x))
 (()=>{const A=plot(svgEl('pf'),{xr:[-3,3],yr:[-9,11],ticksX:[-2,-1,1,2],ticksY:[-5,5,10],title:'f(x) = 3x + 1',xl:'x',yl:''});
