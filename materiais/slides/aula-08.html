@@ -72,11 +72,11 @@
 <section class="slide" data-cap="Voltando à loja">
   <h1>Voltando à loja</h1>
   <div class="card ice" style="left:122px;top:250px;width:760px;height:700px;padding:30px 40px">
-    <p style="font-size:30px">Na aula 2, a reta previa <b>pedidos</b> a partir do investimento. Agora a entrada é o <b>preço</b> <b class="math">x</b> (em reais):</p>
-    <p class="math b" style="font-size:40px">ŷ = 20 − 2x</p>
-    <p class="frag" data-with=".gl1" style="font-size:30px">Preço R$ 5: <b class="math">ŷ = 20 − 10 = 10</b> pedidos. Ok.</p>
-    <p class="frag" data-with=".gl2" style="font-size:30px">Preço R$ 12: <b class="math">ŷ = 20 − 24 = <span class="red">−4</span></b> pedidos?! <b class="red">Não existe.</b></p>
-    <p class="frag" style="font-size:30px">E às vezes nem queremos um número, queremos uma <b>decisão</b>: <b>“vamos bater a meta de 10 pedidos?”</b></p>
+    <p style="font-size:30px">O <b class="math">x</b> de sempre: quanto a loja gasta em <b>anúncios</b> (centenas de reais). Agora a pergunta é o <b>lucro</b> da campanha:</p>
+    <p class="math b" style="font-size:40px">L(x) = 2x − 6</p>
+    <p class="frag" data-with=".gl1" style="font-size:30px">x = 5: <b class="math">L = 10 − 6 = <span class="green">4</span></b>, lucro de R$ 400.</p>
+    <p class="frag" data-with=".gl2" style="font-size:30px">x = 1: <b class="math">L = 2 − 6 = <span class="red">−4</span></b>, prejuízo: o anúncio <b>custa mais do que traz</b>.</p>
+    <p class="frag" style="font-size:30px">Às vezes não queremos o número, queremos uma <b>decisão</b>: <b>“vale a pena investir?”</b></p>
     <p class="frag" style="font-size:30px">Ideia: <b>depois</b> da reta, passar o resultado por uma <b class="green">regra</b>.</p>
   </div>
   <svg class="plot" id="pl2" style="left:920px;top:250px" width="880" height="700"></svg>
@@ -98,9 +98,10 @@
   </div>
   <div class="card mint frag" style="left:652px;top:440px;width:500px;height:510px;padding:30px 34px">
     <h3>A regra</h3>
-    <p style="font-size:29px">Meta de 10 pedidos: <span class="math">z = (20 − 2x) − 10</span></p>
-    <p class="math b" style="font-size:31px">z = −2x + 10</p>
-    <p style="font-size:29px"><b class="math">g(z) = 1</b> se <b class="math">z ≥ 0</b> (bateu)<br><b class="math">g(z) = 0</b> se não</p>
+    <p style="font-size:29px">“Vale a pena?” com o lucro:</p>
+    <p class="math b" style="font-size:31px">z = 2x − 6</p>
+    <p style="font-size:29px"><span class="math">(w = 2, b = −6)</span></p>
+    <p style="font-size:29px"><b class="math">g(z) = 1</b> se <b class="math">z ≥ 0</b> (vale)<br><b class="math">g(z) = 0</b> se não</p>
   </div>
   <div class="card peach frag" style="left:1182px;top:440px;width:500px;height:510px;padding:30px 34px">
     <h3>Conta + regra</h3>
@@ -144,10 +145,10 @@
 
 <!-- 6 · o degrau -->
 <section class="slide" data-cap="O degrau: tudo ou nada">
-  <h1>O degrau: bateu a meta ou não</h1>
+  <h1>O degrau: vale a pena ou não</h1>
   <svg class="plot" id="pd" style="left:122px;top:250px" width="900" height="700"></svg>
   <div class="card ice" style="left:1060px;top:250px;width:740px;height:700px;padding:30px 36px">
-    <p style="font-size:29px">A regra até aqui é um <b>degrau</b>: 0 antes do zero, 1 depois. Bateu a meta ou não.</p>
+    <p style="font-size:29px">A regra até aqui é um <b>degrau</b>: 0 antes do zero, 1 depois. Vale a pena ou não.</p>
     <p class="frag" data-with=".gd1" style="font-size:29px">De <b class="math">z = −3</b> pra <b class="math">z = −0,5</b>: a saída <b class="red">não muda nada</b>.</p>
     <p class="frag" data-with=".gd2" style="font-size:29px">De <b class="math">z = −0,1</b> pra <b class="math">z = 0,1</b>: a saída <b class="red">pula</b> de 0 pra 1.</p>
     <p class="frag" style="font-size:29px">Treinar é mexer em <b class="math">w</b> e <b class="math">b</b> aos poucos e ver o resultado melhorar (lembra da simulação do erro, aula 4). Com o degrau, <b>ou nada muda, ou tudo pula</b>.</p>
@@ -156,14 +157,14 @@
 </section>
 
 <!-- 7 · ReLU -->
-<section class="slide" data-cap="ReLU: pedidos nunca negativos">
-  <h1>ReLU: pedidos nunca negativos</h1>
+<section class="slide" data-cap="ReLU: fica só com o ganho">
+  <h1>ReLU: fica só com o ganho</h1>
   <div class="card mint" style="left:122px;top:250px;width:760px;height:700px;padding:30px 40px">
     <p class="math b" style="font-size:42px">ReLU(z) = max(0, z)</p>
     <p style="font-size:29px">O maior entre <b>0</b> e <b class="math">z</b>: negativo vira 0, positivo passa igual.</p>
-    <p style="font-size:29px">Na loja: <b class="math">pedidos = ReLU(20 − 2x)</b></p>
-    <p class="math frag" data-with=".gr1" style="font-size:29px">x = 5: max(0, 10) = <b class="green">10</b></p>
-    <p class="math frag" data-with=".gr2" style="font-size:29px">x = 12: max(0, −4) = <b class="red">0</b> &nbsp;<span style="font-family:Arimo,Arial">(nada de negativo)</span></p>
+    <p style="font-size:29px">Na campanha: <b class="math">ganho = ReLU(2x − 6)</b></p>
+    <p class="math frag" data-with=".gr1" style="font-size:29px">x = 5: max(0, 4) = <b class="green">4</b></p>
+    <p class="math frag" data-with=".gr2" style="font-size:29px">x = 1: max(0, −4) = <b class="red">0</b> &nbsp;<span style="font-family:Arimo,Arial">(prejuízo vira 0)</span></p>
     <p class="frag" style="font-size:28px">Saídas: <b class="math">[0, ∞)</b>. Não tem salto, só muda de direção. É a ativação <b>mais usada</b> nas redes de hoje.</p>
   </div>
   <svg class="plot" id="pr" style="left:920px;top:250px" width="880" height="700"></svg>
@@ -189,8 +190,8 @@
   <h1>Sigmoid: um degrau suave</h1>
   <div class="card mint" style="left:122px;top:250px;width:760px;height:700px;padding:30px 40px">
     <p class="math b" style="font-size:44px">σ(z) = 1 ÷ (1 + e⁻ᶻ)</p>
-    <p style="font-size:28px">“Vai bater a meta?” com <b class="math">z = −2x + 10</b>: em vez de 0 ou 1, um número <b>entre 0 e 1</b>.</p>
-    <p class="math frag" data-with=".gs1" style="font-size:29px">σ(0) = 1 ÷ (1 + 1) = <b>1/2</b> &nbsp;<span style="font-family:Arimo,Arial;font-size:24px" class="grayt">(bem na meta)</span></p>
+    <p style="font-size:28px">“A campanha compensa?” com <b class="math">z = 2x − 6</b>: em vez de 0 ou 1, um número <b>entre 0 e 1</b>.</p>
+    <p class="math frag" data-with=".gs1" style="font-size:29px">σ(0) = 1 ÷ (1 + 1) = <b>1/2</b> &nbsp;<span style="font-family:Arimo,Arial;font-size:24px" class="grayt">(lucro zero: empate)</span></p>
     <p class="math frag" data-with=".gs3" style="font-size:29px">σ(ln 2) = 1 ÷ (1 + 1/2) = <b class="green">2/3</b></p>
     <p class="math frag" data-with=".gs2" style="font-size:29px">σ(−ln 2) = 1 ÷ (1 + 2) = <b class="red">1/3</b></p>
     <p class="frag" style="font-size:28px">Como <b class="math">e⁻ᶻ &gt; 0</b>, o denominador passa de 1: a saída fica <b>entre 0 e 1</b>, sem chegar em nenhum dos dois. Mesmo formato do degrau, <b>sem o pulo</b>.</p>
@@ -204,7 +205,7 @@
   <h1>Pausa para pensar</h1>
   <div class="card mint" style="left:122px;top:290px;width:1560px;height:260px">
     <h3>Pense antes de avançar</h3>
-    <p style="font-size:38px">Pra “vai bater a meta?”, a sigmoid deu <b class="math">2/3</b>. Como está entre 0 e 1, já é a <b>probabilidade</b> de bater a meta?</p>
+    <p style="font-size:38px">Pra “a campanha compensa?”, a sigmoid deu <b class="math">2/3</b>. Como está entre 0 e 1, já é a <b>probabilidade</b> de compensar?</p>
   </div>
   <div class="card ice frag" style="left:122px;top:600px;width:1560px;height:300px">
     <h3>Resposta</h3>
@@ -268,7 +269,7 @@
       <tr class="frag" style="background:var(--pale)"><td><b>tem teto?</b></td><td class="red">não</td><td>sim, 1</td><td>sim, 1</td></tr>
       <tr class="frag" style="background:var(--pale)"><td><b>dá negativo?</b></td><td>não</td><td>não</td><td class="green"><b>sim</b></td></tr>
     </table>
-    <p class="frag" style="font-size:28px;margin-top:22px">Na loja: <b>ReLU</b> pra quantidade de pedidos (nunca negativa), <b>sigmoid</b> pra “vai bater a meta?” (entre 0 e 1), <b>tanh</b> quando o sinal importa. Nenhuma é “a melhor” sempre.</p>
+    <p class="frag" style="font-size:28px;margin-top:22px">Na campanha: <b>ReLU</b> pra ficar só com o ganho (nunca negativo), <b>sigmoid</b> pra “compensa?” (entre 0 e 1), <b>tanh</b> quando o sinal importa. Nenhuma é “a melhor” sempre.</p>
   </div>
 </section>
 
@@ -399,7 +400,7 @@ function r6(){const th=V(t6), s=st6.x1+st6.x2, y=s>=th?1:0;
 t6.oninput=r6; r6();
 
 // 10 · degrau
-(()=>{const P=plot(svgEl('pd'),{xr:[-4,4],yr:[-0.35,1.45],ticksX:[-3,-2,-1,1,2,3],ticksY:[1],title:'degrau(z): bateu a meta (1) ou não (0)',xl:'z',yl:'saída'});
+(()=>{const P=plot(svgEl('pd'),{xr:[-4,4],yr:[-0.35,1.45],ticksX:[-3,-2,-1,1,2,3],ticksY:[1],title:'degrau(z): vale a pena (1) ou não (0)',xl:'z',yl:'saída'});
   P.draw({clip:degrau(P,0,1),top:`<g class="frag gd1">${P.pt(-3,0,RED,'z = −3',false,0,-24)}${P.pt(-0.5,0,RED,'z = −0,5',false,-24,-24)}${P.seg(-3,0.32,-0.5,0.32,RED,2,'')}${`<text x="${P.X(-1.75)}" y="${P.Y(0.4)}" font-size="22" font-weight="700" fill="${RED}" text-anchor="middle">mesma saída: 0</text>`}</g>
     <g class="frag gd2">${P.pt(-0.1,0,ORANGE,'−0,1',false,-20,44)}${P.pt(0.1,1,ORANGE,'0,1 → pulou pra 1',false,20,-18)}</g>`});})();
 // lembrete exponencial
@@ -412,16 +413,16 @@ t6.oninput=r6; r6();
   P.draw({clip:`<g class="frag gt1">${faixa(0,2,GREEN)}</g><g class="frag gt2">${faixa(4,6,RED)}</g>`+hl(P,1,GRAY)+hl(P,0,GRAY)+P.curve(sig,-7,7,BLUE,6),
     top:`<g class="frag gt1">${P.pt(0,sig(0),GREEN)}${P.pt(2,sig(2),GREEN,'0,88',false,-16,-14)}</g><g class="frag gt2">${P.pt(4,sig(4),RED)}${P.pt(6,sig(6),RED,'0,998',false,-16,34)}</g>`});})();
 
-// 2 · a loja: ŷ = 20 − 2x
-(()=>{const P=plot(svgEl('pl2'),{xr:[0,14.5],yr:[-10,23],ticksX:[2,4,6,8,10,12,14],ticksY:[-8,-4,4,8,12,16,20],title:'pedidos previstos pelo preço',xl:'x',yl:'ŷ'});
-  const neg=`<rect x="${P.X(0)}" y="${P.Y(0)}" width="${P.X(14.5)-P.X(0)}" height="${P.Y(-10)-P.Y(0)}" fill="${RED}" opacity=".07"/>`;
-  P.draw({clip:neg+P.curve(x=>20-2*x,0,10,GREEN,6)+P.curve(x=>20-2*x,10,14.5,RED,6),
-    top:`<g class="frag gl1">${P.pt(5,10,GREEN,'(5, 10)',false,16,-14)}</g><g class="frag gl2">${P.pt(12,-4,RED,'(12, −4) ?!',false,-22,44)}</g>`+
-      `<text x="${P.X(1)}" y="${P.Y(-8)}" font-size="22" fill="${RED}">pedidos negativos</text>`});})();
-// 7 · ReLU na loja
-(()=>{const P=plot(svgEl('pr'),{xr:[0,14.5],yr:[-10,23],ticksX:[2,4,6,8,10,12,14],ticksY:[-8,-4,4,8,12,16,20],title:'reta (tracejada) e ReLU(20 − 2x) (verde)',xl:'x',yl:'pedidos'});
-  P.draw({clip:P.curve(x=>20-2*x,0,14.5,GRAY,3,'10 8')+P.curve(x=>relu(20-2*x),0,14.5,GREEN,6),
-    top:`<g class="frag gr1">${P.pt(5,10,GREEN,'(5, 10)',false,16,-14)}</g><g class="frag gr2">${P.pt(12,-4,GRAY,'',true)}${P.pt(12,0,RED,'(12, 0)',false,-16,-18)}</g>`});})();
+// 2 · a loja: L(x) = 2x − 6
+(()=>{const P=plot(svgEl('pl2'),{xr:[0,8.5],yr:[-7.5,11.5],ticksX:[1,2,3,4,5,6,7,8],ticksY:[-6,-4,-2,2,4,6,8,10],title:'lucro previsto pelo gasto em anúncios',xl:'x',yl:'L(x)'});
+  const neg=`<rect x="${P.X(0)}" y="${P.Y(0)}" width="${P.X(8.5)-P.X(0)}" height="${P.Y(-7.5)-P.Y(0)}" fill="${RED}" opacity=".07"/>`;
+  P.draw({clip:neg+P.curve(x=>2*x-6,0,3,RED,6)+P.curve(x=>2*x-6,3,8.5,GREEN,6),
+    top:`<g class="frag gl1">${P.pt(5,4,GREEN,'(5, 4)',false,-18,-14)}</g><g class="frag gl2">${P.pt(1,-4,RED,'(1, −4)',false,18,10)}</g>`+
+      `<text x="${P.X(4.2)}" y="${P.Y(-6)}" font-size="22" fill="${RED}">prejuízo</text>`});})();
+// 7 · ReLU na campanha
+(()=>{const P=plot(svgEl('pr'),{xr:[0,8.5],yr:[-7.5,11.5],ticksX:[1,2,3,4,5,6,7,8],ticksY:[-6,-4,-2,2,4,6,8,10],title:'reta (tracejada) e ReLU(2x − 6) (verde)',xl:'x',yl:''});
+  P.draw({clip:P.curve(x=>2*x-6,0,8.5,GRAY,3,'10 8')+P.curve(x=>relu(2*x-6),0,8.5,GREEN,6),
+    top:`<g class="frag gr1">${P.pt(5,4,GREEN,'(5, 4)',false,-18,-14)}</g><g class="frag gr2">${P.pt(1,-4,GRAY,'',true)}${P.pt(1,0,RED,'(1, 0)',false,6,-20)}</g>`});})();
 // 9 · sigmoid com o degrau por trás
 (()=>{const P=plot(svgEl('ps'),{xr:[-6,6],yr:[-0.15,1.15],ticksX:[-4,-2,2,4],ticksY:[0.5,1],title:'σ(z) (azul) e o degrau (cinza)',xl:'z',yl:'σ(z)'});
   P.draw({clip:degrau(P,0,1,'#c3ccc8',4)+P.curve(sig,-6,6,BLUE,6),
