@@ -78,48 +78,49 @@
     <p class="math frag" data-with=".gp1" style="font-size:30px">ŷ(0) = 10 &nbsp;<span style="font-family:Arimo,Arial">pedidos sem anunciar</span></p>
     <p class="math frag" data-with=".gp2" style="font-size:30px">ŷ(3) = 16 &nbsp;<span style="font-family:Arimo,Arial">pedidos com R$ 300 em anúncios</span></p>
     <p class="frag" data-with=".gp3" style="font-size:28px">O gasto pode ser <b>qualquer valor</b>: R$ 127 é <b class="math">x = 1,27</b>, e <b class="math">ŷ(1,27) = 12,54</b> pedidos (em média).</p>
-    <p class="frag" style="font-size:28px">Mas o dono da loja quer saber outra coisa: <b>quanto vai lucrar</b>?</p>
+    <p class="frag" style="font-size:28px">Mas o dono da loja quer saber outra coisa: <b>vale a pena anunciar</b>?</p>
   </div>
   <svg class="plot" id="pp" style="left:920px;top:250px" width="880" height="700"></svg>
 </section>
 
 <!-- 3 · dos pedidos ao lucro -->
 <section class="slide" data-cap="Dos pedidos ao lucro">
-  <h1>Dos pedidos ao lucro, passo a passo</h1>
-  <div class="card mint" style="left:122px;top:250px;width:740px;height:700px;padding:30px 38px">
-    <p style="font-size:28px"><b>1.</b> Cada kit é vendido por <b>R$ 250</b> e custa <b>R$ 150</b> pra produzir e entregar: sobram <b>R$ 100</b> por pedido.<br><span class="math" style="white-space:nowrap">ganho = 100·ŷ = 100·(2x + 10)</span></p>
-    <p class="frag" style="font-size:28px"><b>2.</b> Gastos do mês:<br>• o <b>anúncio</b>: <span class="math">100·x</span> reais, <b>muda</b> com <b class="math">x</b>;<br>• o <b>custo fixo</b> (aluguel, luz, internet): <b>R$ 1.600</b>, pago todo mês, <b>anunciando ou não</b>.</p>
-    <p class="frag" style="font-size:28px"><b>3.</b> Lucro = ganho − gastos:<br><span class="math">100·(2x + 10) − 100x − 1.600</span><br><span class="math b">= 100x − 600</span> <span style="font-size:26px">reais</span></p>
-    <p class="frag" style="font-size:28px"><b>4.</b> Em centenas de reais, como o <b class="math">x</b>:<br><b class="math" style="font-size:40px;white-space:nowrap">L(x) = x − 6</b></p>
+  <h1>Vale a pena anunciar? Passo a passo</h1>
+  <div class="card mint" style="left:122px;top:250px;width:740px;height:700px;padding:28px 36px">
+    <p style="font-size:27px"><b>1.</b> Cada kit é vendido por <b>R$ 250</b> e custa <b>R$ 150</b> pra produzir e entregar: sobram <b>R$ 100</b> por pedido.</p>
+    <p class="frag" style="font-size:27px"><b>2.</b> Anunciar traz <b class="math">2x</b> pedidos <b>a mais</b> (os 10 chegam de qualquer jeito): <span class="math" style="white-space:nowrap">+ 100·2x = 200x</span> reais.</p>
+    <p class="frag" style="font-size:27px"><b>3.</b> Anunciar custa a <b>veiculação</b> (<span class="math">100x</span>) e uma <b>taxa de criação</b> da campanha de <b>R$ 600</b> (agência, fotos, configuração), paga <b>só se anunciar</b>.</p>
+    <p class="frag" style="font-size:27px"><b>4.</b> Lucro <b>extra</b> por anunciar:<br><span class="math">200x − 100x − 600</span> = <span class="math b">100x − 600</span> reais</p>
+    <p class="frag" style="font-size:27px">Em centenas de reais, como o <b class="math">x</b>:<br><b class="math" style="font-size:40px;white-space:nowrap">L(x) = x − 6</b></p>
   </div>
   <div class="card white frag" style="left:900px;top:250px;width:900px;height:390px;padding:26px 30px">
-    <table class="r math" style="font-size:26px;width:100%;white-space:nowrap">
-      <tr><th>gasto</th><th>pedidos</th><th>ganho</th><th>anúncio</th><th>fixo</th><th>lucro</th></tr>
-      <tr><td>127</td><td>12,54</td><td>1.254</td><td>−127</td><td>−1.600</td><td class="red"><b>−473</b></td></tr>
-      <tr><td>400</td><td>18</td><td>1.800</td><td>−400</td><td>−1.600</td><td class="red"><b>−200</b></td></tr>
-      <tr><td>800</td><td>26</td><td>2.600</td><td>−800</td><td>−1.600</td><td class="green"><b>+200</b></td></tr>
+    <table class="r math" style="font-size:25px;width:100%;white-space:nowrap">
+      <tr><th>gasto</th><th>+pedidos</th><th>ganho</th><th>veiculação</th><th>criação</th><th>extra</th></tr>
+      <tr><td>127</td><td>2,54</td><td>254</td><td>−127</td><td>−600</td><td class="red"><b>−473</b></td></tr>
+      <tr><td>400</td><td>8</td><td>800</td><td>−400</td><td>−600</td><td class="red"><b>−200</b></td></tr>
+      <tr><td>800</td><td>16</td><td>1.600</td><td>−800</td><td>−600</td><td class="green"><b>+200</b></td></tr>
     </table>
     <p style="font-size:24px;margin-top:14px" class="grayt">Valores em reais. Confira: <span class="math">L(1,27) = −4,73 · L(4) = −2 · L(8) = 2</span> (centenas)</p>
   </div>
-  <div class="card ice frag" style="left:900px;top:670px;width:435px;height:280px;padding:24px 26px">
-    <h3 style="font-size:24px;margin-bottom:12px">Inclinação: de 2 pra 1</h3>
-    <p style="font-size:24px">+R$ 100 em anúncio traz <b>+2 pedidos</b> = <b class="green">+R$ 200</b>, mas <b class="red">custa R$ 100</b>. Sobra <b>+R$ 100</b>.</p>
+  <div class="card ice frag" style="left:900px;top:670px;width:435px;height:280px;padding:22px 26px">
+    <h3 style="font-size:24px;margin-bottom:10px">Por que comparar?</h3>
+    <p style="font-size:23px">Os <b>10 pedidos</b> que chegam sozinhos e o aluguel aparecem <b>com e sem anúncio</b>: se cancelam. Somando tudo, <span class="math">1.000 + 100x − 600</span> nunca fica negativo e esconde o prejuízo.</p>
   </div>
-  <div class="card peach frag" style="left:1365px;top:670px;width:435px;height:280px;padding:24px 26px">
-    <h3 style="font-size:24px;margin-bottom:12px">Por que o custo fixo?</h3>
-    <p style="font-size:24px">Toda loja tem. E é ele que gera o <b>prejuízo</b>: com pouco anúncio, os pedidos <b>não pagam</b> os R$ 1.600.</p>
+  <div class="card peach frag" style="left:1365px;top:670px;width:435px;height:280px;padding:22px 26px">
+    <h3 style="font-size:24px;margin-bottom:10px">Inclinação: de 2 pra 1</h3>
+    <p style="font-size:23px">+R$ 100 em anúncio traz <b>+2 pedidos</b> = <b class="green">+R$ 200</b>, mas <b class="red">custa R$ 100</b>. Sobra <b>+R$ 100</b>.</p>
   </div>
 </section>
 
 <!-- 4 · lucro negativo -->
 <section class="slide" data-cap="Lucro negativo">
-  <h1>Lucro negativo: prejuízo</h1>
+  <h1>Lucro extra negativo: prejuízo</h1>
   <div class="card ice" style="left:122px;top:250px;width:760px;height:700px;padding:30px 40px">
     <p class="math b" style="font-size:40px">L(x) = x − 6</p>
-    <p class="frag" data-with=".gn1" style="font-size:30px">x = 8: <b class="math">L = <span class="green">2</span></b>, lucro de R$ 200.</p>
-    <p class="frag" data-with=".gn2" style="font-size:30px">x = 2: <b class="math">L = <span class="red">−4</span></b>, <b class="red">prejuízo</b> de R$ 400. Com pouco anúncio, os pedidos não pagam o custo fixo.</p>
-    <p class="frag" style="font-size:30px">Decisão inteligente: <b>só rodar a campanha</b> quando o lucro previsto for <b>positivo</b>, ou pelo menos <b>não negativo</b>.</p>
-    <p class="frag" style="font-size:30px">Se não roda, não ganha nem perde: o resultado é <b>0</b>.</p>
+    <p class="frag" data-with=".gn1" style="font-size:30px">x = 8: <b class="math">L = <span class="green">2</span></b>, anunciar rende R$ 200 a mais.</p>
+    <p class="frag" data-with=".gn2" style="font-size:30px">x = 2: <b class="math">L = <span class="red">−4</span></b>, <b class="red">prejuízo</b> de R$ 400. Com pouco anúncio, os pedidos a mais não pagam a taxa de criação.</p>
+    <p class="frag" style="font-size:30px">Decisão inteligente: <b>só anunciar</b> quando o lucro extra previsto for <b>positivo</b>, ou pelo menos <b>não negativo</b>.</p>
+    <p class="frag" style="font-size:30px">Se não anuncia, não ganha nem perde nada <b>a mais</b>: o resultado é <b>0</b>.</p>
     <p class="frag math" style="font-size:30px;background:#fff;border-radius:16px;padding:12px 18px">resultado = L(x), &nbsp;<span style="font-family:Arimo,Arial">se</span> L(x) ≥ 0<br>resultado = 0, &nbsp;<span style="font-family:Arimo,Arial">se</span> L(x) &lt; 0</p>
   </div>
   <svg class="plot" id="pn" style="left:920px;top:250px" width="880" height="700"></svg>
@@ -133,7 +134,7 @@
     <p style="font-size:29px">O maior entre <b>0</b> e <b class="math">t</b>: negativo vira 0, positivo passa igual.</p>
     <p style="font-size:29px">Na campanha: <b class="math">resultado = ReLU(L(x)) = max(0, x − 6)</b></p>
     <p class="math frag" data-with=".gr1" style="font-size:29px">x = 8: max(0, 2) = <b class="green">2</b></p>
-    <p class="math frag" data-with=".gr2" style="font-size:29px">x = 2: max(0, −4) = <b class="red">0</b> &nbsp;<span style="font-family:Arimo,Arial">(não roda a campanha)</span></p>
+    <p class="math frag" data-with=".gr2" style="font-size:29px">x = 2: max(0, −4) = <b class="red">0</b> &nbsp;<span style="font-family:Arimo,Arial">(não anuncia)</span></p>
     <p class="frag" style="font-size:28px">Saídas: <b class="math">[0, ∞)</b>. Não tem salto, só muda de direção no zero.</p>
   </div>
   <svg class="plot" id="pr" style="left:920px;top:250px" width="880" height="700"></svg>
@@ -260,7 +261,7 @@
   <div class="card mint" style="left:122px;top:250px;width:760px;height:700px;padding:30px 40px">
     <p class="math b" style="font-size:44px">σ(z) = 1 ÷ (1 + e⁻ᶻ)</p>
     <p style="font-size:28px">“A campanha compensa?” com <b class="math">z = x − 6</b>: em vez de 0 ou 1, um número <b>entre 0 e 1</b>.</p>
-    <p class="math frag" data-with=".gs1" style="font-size:29px">σ(0) = 1 ÷ (1 + 1) = <b>1/2</b> &nbsp;<span style="font-family:Arimo,Arial;font-size:24px" class="grayt">(lucro zero: empate)</span></p>
+    <p class="math frag" data-with=".gs1" style="font-size:29px">σ(0) = 1 ÷ (1 + 1) = <b>1/2</b> &nbsp;<span style="font-family:Arimo,Arial;font-size:24px" class="grayt">(lucro extra zero: empate)</span></p>
     <p class="math frag" data-with=".gs3" style="font-size:29px">σ(ln 2) = 1 ÷ (1 + 1/2) = <b class="green">2/3</b></p>
     <p class="math frag" data-with=".gs2" style="font-size:29px">σ(−ln 2) = 1 ÷ (1 + 2) = <b class="red">1/3</b></p>
     <p class="frag" style="font-size:28px">Como <b class="math">e⁻ᶻ &gt; 0</b>, o denominador passa de 1: a saída fica <b>entre 0 e 1</b>, sem chegar em nenhum dos dois. Mesmo formato do degrau, <b>sem o pulo</b>.</p>
@@ -336,7 +337,7 @@
       <tr class="frag" style="background:var(--pale)"><td><b>tem teto?</b></td><td class="red">não</td><td>sim, 1</td><td>sim, 1</td></tr>
       <tr class="frag" style="background:var(--pale)"><td><b>dá negativo?</b></td><td>não</td><td>não</td><td class="green"><b>sim</b></td></tr>
     </table>
-    <p class="frag" style="font-size:28px;margin-top:22px">Na campanha: <b>ReLU</b> pra rodar só quando compensa (nunca negativo), <b>sigmoid</b> pra “compensa?” (entre 0 e 1), <b>tanh</b> quando o sinal importa. Nenhuma é “a melhor” sempre.</p>
+    <p class="frag" style="font-size:28px;margin-top:22px">Na campanha: <b>ReLU</b> pra anunciar só quando compensa (nunca negativo), <b>sigmoid</b> pra “compensa?” (entre 0 e 1), <b>tanh</b> quando o sinal importa. Nenhuma é “a melhor” sempre.</p>
   </div>
 </section>
 
@@ -483,7 +484,7 @@ t6.oninput=r6; r6();
 (()=>{const P=plot(svgEl('pp'),{xr:[0,10.5],yr:[-2,33],ticksX:[2,4,6,8,10],ticksY:[5,10,15,20,25,30],title:'ŷ(x) = 2x + 10',xl:'x',yl:'pedidos'});
   P.draw({clip:P.curve(x=>2*x+10,0,10.5,GREEN,6),top:`<g class="frag gp1">${P.pt(0,10,NAVY,'(0, 10)',false,16,24)}</g><g class="frag gp2">${P.pt(3,16,NAVY,'(3, 16)',false,-18,-14)}</g><g class="frag gp3">${P.pt(1.27,12.54,ORANGE,'(1,27; 12,54)',false,18,34)}</g>`});})();
 // 4 · lucro negativo
-(()=>{const P=plot(svgEl('pn'),{xr:[0,10.5],yr:[-7.5,6.5],ticksX:[2,4,6,8,10],ticksY:[-6,-4,-2,2,4,6],title:'L(x) = x − 6',xl:'x',yl:'lucro'});
+(()=>{const P=plot(svgEl('pn'),{xr:[0,10.5],yr:[-7.5,6.5],ticksX:[2,4,6,8,10],ticksY:[-6,-4,-2,2,4,6],title:'L(x) = x − 6 (lucro extra, centenas de R$)',xl:'x',yl:''});
   const neg=`<rect x="${P.X(0)}" y="${P.Y(0)}" width="${P.X(10.5)-P.X(0)}" height="${P.Y(-7.5)-P.Y(0)}" fill="${RED}" opacity=".07"/>`;
   P.draw({clip:neg+P.curve(x=>x-6,0,6,RED,6)+P.curve(x=>x-6,6,10.5,GREEN,6)+`<text x="${P.X(7)}" y="${P.Y(-5.5)}" font-size="22" fill="${RED}">prejuízo</text>`,
     top:`<g class="frag gn1">${P.pt(8,2,GREEN,'(8, 2)',false,-18,-14)}</g><g class="frag gn2">${P.pt(2,-4,RED,'(2, −4)',false,18,30)}</g>`});})();
