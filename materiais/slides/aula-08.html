@@ -118,25 +118,38 @@
   </div>
 </section>
 
+<section class="slide" data-cap="Várias entradas: flores íris">
+  <h1>Várias entradas: as flores íris</h1>
+  <div class="card ice" style="left:122px;top:250px;width:780px;height:700px;padding:32px 38px">
+    <p style="font-size:30px">Dados clássicos de ML: medidas de flores. <b>Setosa</b> ou <b>versicolor</b>?</p>
+    <p style="font-size:30px"><b class="math">x₁</b>: comprimento da pétala (cm)<br><b class="math">x₂</b>: largura da pétala (cm)</p>
+    <p class="frag" style="font-size:30px">Um coeficiente <b>pra cada entrada</b>:</p>
+    <p class="frag math b" style="font-size:38px">z = a₁x₁ + a₂x₂ + b</p>
+    <p class="frag math" data-with=".gi1" style="font-size:30px">a₁ = 1, a₂ = 2, b = −4</p>
+    <p class="frag" style="font-size:30px"><b class="math">z &gt; 0</b>: versicolor · <b class="math">z &lt; 0</b>: setosa</p>
+    <p class="frag grayt" style="font-size:28px">E com 100 entradas? <span class="math">a₁, …, a₁₀₀</span>.</p>
+  </div>
+  <svg class="plot" id="pir" style="left:940px;top:250px" width="860" height="700"></svg>
+</section>
+
 <section class="slide" data-cap="Os nomes usados nas redes neurais">
   <h1>Os nomes usados nas redes neurais</h1>
   <div class="card ice" style="left:122px;top:250px;width:600px;height:700px;padding:36px 40px">
     <h3>Por que mudar?</h3>
-    <p>Muitas entradas: um coeficiente pra cada.</p>
-    <p class="frag">Parte linear e saída final precisam de nomes diferentes.</p>
-    <p class="frag">É a notação dos livros, das bibliotecas e das próximas aulas.</p>
+    <p>Várias entradas (íris): um coeficiente <b>numerado</b> pra cada.</p>
+    <p class="frag"><b class="math">w</b> de <b>weight</b>: “peso” em inglês. Quanto cada entrada pesa.</p>
+    <p class="frag">É a notação dos livros e das próximas aulas.</p>
   </div>
   <div class="card white" style="left:762px;top:250px;width:1040px;height:700px;padding:36px 40px">
-    <table class="r" style="font-size:32px;width:100%">
+    <table class="r" style="font-size:27px;width:100%;white-space:nowrap">
       <tr><th>Até agora</th><th>Redes neurais</th><th>Nome</th></tr>
-      <tr class="frag"><td class="math">a</td><td class="math"><b>w</b></td><td>peso</td></tr>
+      <tr class="frag"><td class="math">a₁, a₂, …</td><td class="math"><b>w₁, w₂, …</b></td><td>pesos</td></tr>
       <tr class="frag"><td class="math">b</td><td class="math"><b>b</b></td><td>viés</td></tr>
-      <tr class="frag"><td class="math">ax + b</td><td class="math"><b>z = wx + b</b></td><td>parte linear</td></tr>
-      <tr class="frag"><td class="math">ReLU( · )</td><td class="math"><b>g(z)</b></td><td><b>função de ativação</b></td></tr>
+      <tr class="frag"><td class="math">a₁x₁ + a₂x₂ + b</td><td class="math"><b>z = w₁x₁ + w₂x₂ + b</b></td><td>parte linear</td></tr>
+      <tr class="frag"><td class="math">ReLU( · )</td><td class="math"><b>g(z)</b></td><td><b>ativação</b></td></tr>
     </table>
-    <p class="frag math" style="font-size:32px;margin-top:26px">Comissão: w = 0,1, b = −1, g = ReLU</p>
-    <p class="frag math" style="font-size:32px">Duas entradas: z = w₁x₁ + w₂x₂ + b</p>
-    <p class="frag" style="font-size:32px">Próximas: outras <b>funções de ativação</b>.</p>
+    <p class="frag math" style="font-size:32px;margin-top:26px">Comissão: w = 0,1, b = −1, g = ReLU<br>Íris: w₁ = 1, w₂ = 2, b = −4</p>
+        <p class="frag" style="font-size:32px">Próximas: outras <b>funções de ativação</b>.</p>
   </div>
 </section>
 
@@ -174,7 +187,7 @@
   <h1>Degrau: sim ou não</h1>
   <svg class="plot" id="pd" style="left:122px;top:250px" width="900" height="700"></svg>
   <div class="card ice" style="left:1060px;top:250px;width:740px;height:700px;padding:36px 40px">
-    <p>Decisão <b>sim ou não</b>: ligar o ar? <b class="math" style="white-space:nowrap">z = T − 25</b></p>
+    <p>Íris: <b>versicolor ou não</b>? <b class="math" style="white-space:nowrap">z = x₁ + 2x₂ − 4</b></p>
     <p><b class="math">g(z) = 1</b> se <b class="math">z ≥ 0</b>, senão <b class="math">0</b></p>
     <p class="frag" data-with=".gd1">−3 → −0,5: <b class="red">nada muda</b></p>
     <p class="frag" data-with=".gd2">−0,1 → 0,1: <b class="red">pula</b> de 0 pra 1</p>
@@ -197,8 +210,8 @@
   <h1>Sigmoid: um degrau suave</h1>
   <div class="card mint" style="left:122px;top:250px;width:760px;height:700px;padding:34px 40px">
     <p class="math b" style="font-size:46px">σ(z) = 1 ÷ (1 + e⁻ᶻ)</p>
-    <p>Chance de aprovação: <b class="math">z = x − 6</b><br><span style="font-size:28px">(<span class="math">x</span>: horas de estudo por semana)</span></p>
-    <p class="math frag" data-with=".gs1">σ(0) = 1 ÷ 2 = <b>1/2</b></p>
+    <p>Chance de ser versicolor:<br><b class="math">σ(x₁ + 2x₂ − 4)</b></p>
+    <p class="math frag" data-with=".gs1">σ(0) = 1 ÷ 2 = <b>1/2</b> <span style="font-family:Arimo,Arial;font-size:26px" class="grayt">(na fronteira)</span></p>
     <p class="math frag" data-with=".gs3">σ(ln 2) = 1 ÷ (1 + ½) = <b class="green">2/3</b></p>
     <p class="math frag" data-with=".gs2">σ(−ln 2) = 1 ÷ (1 + 2) = <b class="red">1/3</b></p>
     <p class="frag">Entre 0 e 1. É o degrau <b>sem o pulo</b>.</p>
@@ -209,10 +222,10 @@
 <section class="slide" data-cap="Pausa: entre 0 e 1 é probabilidade?">
   <h1>Pausa para pensar</h1>
   <div class="card mint" style="left:122px;top:300px;width:1560px;height:230px">
-    <p style="font-size:42px">A sigmoid deu <b class="math">2/3</b>. É a <b>chance real</b> de aprovação?</p>
+    <p style="font-size:42px">A sigmoid deu <b class="math">2/3</b>. É a <b>chance real</b> de ser versicolor?</p>
   </div>
   <div class="card ice frag" style="left:122px;top:580px;width:1560px;height:260px">
-    <p style="font-size:40px"><b class="red">Não, só por isso.</b> Só depois de <b>conferir com dados</b> de alunos de verdade.</p>
+    <p style="font-size:40px"><b class="red">Não, só por isso.</b> Só depois de <b>conferir com dados</b> de flores de verdade.</p>
   </div>
 </section>
 
@@ -394,7 +407,7 @@ function r6(){const th=V(t6), s=st6.x1+st6.x2, y=s>=th?1:0;
 t6.oninput=r6; r6();
 
 // 10 · degrau
-(()=>{const P=plot(svgEl('pd'),{xr:[-4,4],yr:[-0.35,1.45],ticksX:[-3,-2,-1,1,2,3],ticksY:[1],title:'degrau(z): sim (1) ou não (0)',xl:'z',yl:'saída'});
+(()=>{const P=plot(svgEl('pd'),{xr:[-4,4],yr:[-0.35,1.45],ticksX:[-3,-2,-1,1,2,3],ticksY:[1],title:'degrau(z): versicolor (1) ou setosa (0)',xl:'z',yl:'saída'});
   P.draw({clip:degrau(P,0,1),top:`<g class="frag gd1">${P.pt(-3,0,RED,'z = −3',false,0,-24)}${P.pt(-0.5,0,RED,'z = −0,5',false,-24,-24)}${P.seg(-3,0.32,-0.5,0.32,RED,2,'')}${`<text x="${P.X(-1.75)}" y="${P.Y(0.4)}" font-size="22" font-weight="700" fill="${RED}" text-anchor="middle">mesma saída: 0</text>`}</g>
     <g class="frag gd2">${P.pt(-0.1,0,ORANGE,'−0,1',false,-20,44)}${P.pt(0.1,1,ORANGE,'0,1 → pulou pra 1',false,20,-18)}</g>`});})();
 // lembrete exponencial
@@ -440,6 +453,13 @@ t6.oninput=r6; r6();
   s+=circ(1420,260,44,'none',ORANGE,6);
   s+=txt(1420,610,'rede neural',26,GRAY,'middle',400);
   svgEl('rn').innerHTML=s;})();
+// íris: pétalas (comprimento × largura) e a reta z = 0
+(()=>{const P=plot(svgEl('pir'),{xr:[0,5.6],yr:[-0.15,2.2],ticksX:[1,2,3,4,5],ticksY:[0.5,1,1.5,2],title:'pétalas: setosa (azul) e versicolor (laranja)',xl:'x₁',yl:'x₂'});
+  const se=[[1.4,.2],[1.3,.2],[1.5,.2],[1.4,.3],[1.7,.4],[1.5,.1],[1.6,.2],[1,.2],[1.9,.4],[1.5,.4],[1.2,.2],[1.6,.6]];
+  const ve=[[4.7,1.4],[4.5,1.5],[4.9,1.5],[4,1.3],[4.6,1.5],[3.3,1],[3.9,1.4],[3.5,1],[4.2,1.3],[4.4,1.4],[4.1,1],[3,1.1],[4.8,1.8],[3.6,1.3]];
+  const dot=(x,y,c)=>`<circle cx="${P.X(x)}" cy="${P.Y(y)}" r="9" fill="${c}" fill-opacity=".85"/>`;
+  P.draw({clip:`<g class="frag gi1">${P.curve(x=>(4-x)/2,0,5.6,GREEN,4,'10 8')}</g>`+se.map(p=>dot(...p,BLUE)).join('')+ve.map(p=>dot(...p,ORANGE)).join(''),
+    top:`<g class="frag gi1"><text x="${P.X(0.3)}" y="${P.Y(1.55)}" font-size="22" font-weight="700" fill="${GREEN}">z = 0</text></g>`});})();
 // 9 · sigmoid com o degrau por trás
 (()=>{const P=plot(svgEl('ps'),{xr:[-6,6],yr:[-0.15,1.15],ticksX:[-4,-2,2,4],ticksY:[0.5,1],title:'σ(z) (azul) e o degrau (cinza)',xl:'z',yl:'σ(z)'});
   P.draw({clip:degrau(P,0,1,'#c3ccc8',4)+P.curve(sig,-6,6,BLUE,6),
