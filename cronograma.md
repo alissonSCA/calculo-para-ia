@@ -62,8 +62,8 @@ São 40 aulas, divididas em três unidades. As datas serão definidas ao longo d
 | 28 | A definir | Extremos no intervalo e funções de duas entradas | [Apostila](materiais/apostila/aula-28.pdf) |
 | 29 | A definir | Superfícies e curvas de nível | [Apostila](materiais/apostila/aula-29.pdf) · [Slide](materiais/slides/aula-29.html) |
 | 30 | A definir | Derivadas parciais: uma variável por vez | [Apostila](materiais/apostila/aula-30.pdf) |
-| 31 | A definir | Gradiente: cálculo e direção | [Apostila](materiais/apostila/aula-31.pdf) |
-| 32 | A definir | Interpretar o gradiente num gráfico | [Apostila](materiais/apostila/aula-32.pdf) |
+| 31 | A definir | Gradiente: cálculo e direção | [Apostila](materiais/apostila/aula-31.pdf) · [Slide](materiais/slides/aula-31-32.html) |
+| 32 | A definir | Interpretar o gradiente num gráfico | [Apostila](materiais/apostila/aula-32.pdf) · [Slide](materiais/slides/aula-31-32.html) |
 | 33 | A definir | Custo de um modelo com dois parâmetros | [Apostila](materiais/apostila/aula-33.pdf) [Notebook](materiais/notebooks/perda-regressao-linear.ipynb) [Colab](https://colab.research.google.com/github/alissonSCA/calculo-para-ia/blob/main/materiais/notebooks/perda-regressao-linear.ipynb) |
 | 34 | A definir | Oficina: gradiente e custo | [Apostila](materiais/apostila/aula-34.pdf) |
 | 35 | A definir | Síntese de superfícies e gradientes | [Apostila](materiais/apostila/aula-35.pdf) |
