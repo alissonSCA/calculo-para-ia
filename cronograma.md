@@ -23,7 +23,7 @@ São 40 aulas, divididas em três unidades. As datas serão definidas ao longo d
 | 07 | A definir | Composição e ordem das operações | [Apostila](materiais/apostila/aula-07.pdf) |
 | 08 | A definir | Funções de ativação (ReLU, sigmoide e tanh) e o neurônio artificial | [Apostila](materiais/apostila/aula-08.pdf) [Slide](materiais/slides/aula-08.html) |
 | 09 | A definir | Softmax: saídas que somam 1 | [Apostila](materiais/apostila/aula-09.pdf) |
-| 10 | A definir | Comparando modelos e gráficos | [Apostila](materiais/apostila/aula-10.pdf) |
+| 10 | A definir | Comparando modelos e gráficos | [Apostila](materiais/apostila/aula-10.pdf) [Slide](materiais/slides/aula-10.html) |
 | 11 | A definir | Aproximação e limites pelo gráfico | [Apostila](materiais/apostila/aula-11.pdf) |
 | 12 | A definir | Limites laterais e revisão do primeiro terço | [Apostila](materiais/apostila/aula-12.pdf) |
 | 13 | A definir | Guia de estudo: revisão para a Prova 1 | [Apostila](materiais/apostila/aula-13.pdf) |
