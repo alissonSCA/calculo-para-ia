@@ -77,22 +77,35 @@
     <p style="font-size:30px"><b class="math">x</b>: quanto a loja gasta em <b>anúncios</b> (centenas de reais)<br><b class="math">ŷ</b>: <b>pedidos</b> previstos</p>
     <p class="math frag" data-with=".gp1" style="font-size:30px">ŷ(0) = 10 &nbsp;<span style="font-family:Arimo,Arial">pedidos sem anunciar</span></p>
     <p class="math frag" data-with=".gp2" style="font-size:30px">ŷ(3) = 16 &nbsp;<span style="font-family:Arimo,Arial">pedidos com R$ 300 em anúncios</span></p>
-    <p class="frag" style="font-size:30px">Mas o dono da loja quer saber outra coisa: <b>vale a pena</b> gastar com anúncio?</p>
+    <p class="frag" data-with=".gp3" style="font-size:28px">O gasto pode ser <b>qualquer valor</b>: R$ 127 é <b class="math">x = 1,27</b>, e <b class="math">ŷ(1,27) = 12,54</b> pedidos (em média).</p>
+    <p class="frag" style="font-size:28px">Mas o dono da loja quer saber outra coisa: <b>quanto vai lucrar</b>?</p>
   </div>
   <svg class="plot" id="pp" style="left:920px;top:250px" width="880" height="700"></svg>
 </section>
 
 <!-- 3 · dos pedidos ao lucro -->
 <section class="slide" data-cap="Dos pedidos ao lucro">
-  <h1>Dos pedidos ao lucro</h1>
-  <div class="card mint" style="left:122px;top:250px;width:760px;height:700px;padding:30px 40px">
-    <p style="font-size:30px">Suponha que <b>cada pedido</b> dá um lucro fixo de <b>R$ 100</b> (1 centena).</p>
-    <p class="frag" data-with=".gb1" style="font-size:30px">Lucro dos pedidos: <b class="math">1 · ŷ = 2x + 10</b> centenas de reais. É a <b>mesma reta</b>, só trocamos o eixo vertical.</p>
-    <p class="frag" data-with=".gb2" style="font-size:30px">Mas a loja paga o <b>anúncio</b> (<b class="math">x</b>) e um custo fixo da campanha de <b>R$ 1.600</b> (16):</p>
-    <p class="math b frag" style="font-size:32px">L(x) = (2x + 10) − x − 16</p>
-    <p class="math b frag" style="font-size:40px">L(x) = x − 6</p>
+  <h1>Dos pedidos ao lucro, passo a passo</h1>
+  <div class="card mint" style="left:122px;top:250px;width:740px;height:700px;padding:30px 38px">
+    <p style="font-size:29px"><b>1.</b> Cada pedido dá <b>R$ 100</b> de lucro:<br><span class="math">ganho com pedidos = 100 · ŷ = 100·(2x + 10)</span></p>
+    <p class="frag" style="font-size:29px"><b>2.</b> Gastos do mês: o <b>anúncio</b> (<span class="math">100·x</span> reais) e o <b>aluguel</b>, R$ 1.600.</p>
+    <p class="frag" style="font-size:29px"><b>3.</b> Lucro = ganho − gastos:<br><span class="math">100·(2x + 10) − 100x − 1.600</span><br><span class="math">= 200x + 1.000 − 100x − 1.600</span><br><span class="math b">= 100x − 600</span> <span style="font-size:26px">reais</span></p>
+    <p class="frag" style="font-size:29px"><b>4.</b> Em centenas de reais, como o <b class="math">x</b>:</p>
+    <p class="frag math b" style="font-size:42px">L(x) = x − 6</p>
   </div>
-  <svg class="plot" id="pb" style="left:920px;top:250px" width="880" height="700"></svg>
+  <div class="card white frag" style="left:900px;top:250px;width:900px;height:390px;padding:26px 30px">
+    <table class="r math" style="font-size:26px;width:100%;white-space:nowrap">
+      <tr><th>gasto</th><th>pedidos</th><th>ganho</th><th>anúncio</th><th>aluguel</th><th>lucro</th></tr>
+      <tr><td>127</td><td>12,54</td><td>1.254</td><td>−127</td><td>−1.600</td><td class="red"><b>−473</b></td></tr>
+      <tr><td>400</td><td>18</td><td>1.800</td><td>−400</td><td>−1.600</td><td class="red"><b>−200</b></td></tr>
+      <tr><td>800</td><td>26</td><td>2.600</td><td>−800</td><td>−1.600</td><td class="green"><b>+200</b></td></tr>
+    </table>
+    <p style="font-size:24px;margin-top:14px" class="grayt">Valores em reais. Confira: <span class="math">L(1,27) = −4,73 · L(4) = −2 · L(8) = 2</span> (centenas)</p>
+  </div>
+  <div class="card ice frag" style="left:900px;top:680px;width:900px;height:270px;padding:26px 30px">
+    <h3>Por que a inclinação caiu de 2 pra 1?</h3>
+    <p style="font-size:28px">+R$ 100 em anúncio traz <b>+2 pedidos</b> = <b class="green">+R$ 200</b>, mas o anúncio <b class="red">custa R$ 100</b>. Sobra <b>+R$ 100</b> por centena investida.</p>
+  </div>
 </section>
 
 <!-- 4 · lucro negativo -->
@@ -101,7 +114,7 @@
   <div class="card ice" style="left:122px;top:250px;width:760px;height:700px;padding:30px 40px">
     <p class="math b" style="font-size:40px">L(x) = x − 6</p>
     <p class="frag" data-with=".gn1" style="font-size:30px">x = 8: <b class="math">L = <span class="green">2</span></b>, lucro de R$ 200.</p>
-    <p class="frag" data-with=".gn2" style="font-size:30px">x = 2: <b class="math">L = <span class="red">−4</span></b>, <b class="red">prejuízo</b> de R$ 400. Anúncio de menos não paga os custos.</p>
+    <p class="frag" data-with=".gn2" style="font-size:30px">x = 2: <b class="math">L = <span class="red">−4</span></b>, <b class="red">prejuízo</b> de R$ 400. Anúncio de menos não paga o aluguel.</p>
     <p class="frag" style="font-size:30px">Decisão inteligente: <b>só rodar a campanha</b> quando o lucro previsto for <b>positivo</b>, ou pelo menos <b>não negativo</b>.</p>
     <p class="frag" style="font-size:30px">Se não roda, não ganha nem perde: o resultado é <b>0</b>.</p>
     <p class="frag math" style="font-size:30px;background:#fff;border-radius:16px;padding:12px 18px">resultado = L(x), &nbsp;<span style="font-family:Arimo,Arial">se</span> L(x) ≥ 0<br>resultado = 0, &nbsp;<span style="font-family:Arimo,Arial">se</span> L(x) &lt; 0</p>
@@ -465,11 +478,7 @@ t6.oninput=r6; r6();
 
 // 2 · pedidos
 (()=>{const P=plot(svgEl('pp'),{xr:[0,10.5],yr:[-2,33],ticksX:[2,4,6,8,10],ticksY:[5,10,15,20,25,30],title:'ŷ(x) = 2x + 10',xl:'x',yl:'pedidos'});
-  P.draw({clip:P.curve(x=>2*x+10,0,10.5,GREEN,6),top:`<g class="frag gp1">${P.pt(0,10,NAVY,'(0, 10)',false,16,24)}</g><g class="frag gp2">${P.pt(3,16,NAVY,'(3, 16)',false,-18,-14)}</g>`});})();
-// 3 · do pedido ao lucro
-(()=>{const P=plot(svgEl('pb'),{xr:[0,10.5],yr:[-8,33],ticksX:[2,4,6,8,10],ticksY:[-5,5,10,15,20,25,30],title:'lucro (centenas de reais)',xl:'x',yl:'lucro'});
-  P.draw({clip:`<g class="frag gb1">${P.curve(x=>2*x+10,0,10.5,GRAY,3,'10 8')}</g><g class="frag gb2">${P.curve(x=>x-6,0,6,RED,6)}${P.curve(x=>x-6,6,10.5,GREEN,6)}</g>`,
-    top:`<g class="frag gb1"><text x="${P.X(5.2)}" y="${P.Y(21.5)}" font-size="22" fill="${GRAY}" text-anchor="end">só os pedidos: 2x + 10</text></g><g class="frag gb2"><text x="${P.X(9.8)}" y="${P.Y(6.5)}" font-size="22" font-weight="700" fill="${GREEN}" text-anchor="end">L(x) = x − 6</text></g>`});})();
+  P.draw({clip:P.curve(x=>2*x+10,0,10.5,GREEN,6),top:`<g class="frag gp1">${P.pt(0,10,NAVY,'(0, 10)',false,16,24)}</g><g class="frag gp2">${P.pt(3,16,NAVY,'(3, 16)',false,-18,-14)}</g><g class="frag gp3">${P.pt(1.27,12.54,ORANGE,'(1,27; 12,54)',false,18,34)}</g>`});})();
 // 4 · lucro negativo
 (()=>{const P=plot(svgEl('pn'),{xr:[0,10.5],yr:[-7.5,6.5],ticksX:[2,4,6,8,10],ticksY:[-6,-4,-2,2,4,6],title:'L(x) = x − 6',xl:'x',yl:'lucro'});
   const neg=`<rect x="${P.X(0)}" y="${P.Y(0)}" width="${P.X(10.5)-P.X(0)}" height="${P.Y(-7.5)-P.Y(0)}" fill="${RED}" opacity=".07"/>`;
