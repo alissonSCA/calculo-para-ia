@@ -71,57 +71,51 @@
 <!-- 2 · voltando aos pedidos -->
 <section class="slide" data-cap="Voltando aos pedidos">
   <h1>Voltando à loja: os pedidos</h1>
-  <div class="card ice" style="left:122px;top:250px;width:760px;height:700px;padding:30px 40px">
-    <p style="font-size:28px">A loja vende <b>um único produto</b>, um kit de camisetas personalizadas. O modelo da aula 2:</p>
-    <p class="math b" style="font-size:42px">ŷ(x) = 2x + 10</p>
-    <p style="font-size:30px"><b class="math">x</b>: quanto a loja gasta em <b>anúncios</b> (centenas de reais)<br><b class="math">ŷ</b>: <b>pedidos</b> previstos</p>
-    <p class="math frag" data-with=".gp1" style="font-size:30px">ŷ(0) = 10 &nbsp;<span style="font-family:Arimo,Arial">pedidos sem anunciar</span></p>
-    <p class="math frag" data-with=".gp2" style="font-size:30px">ŷ(3) = 16 &nbsp;<span style="font-family:Arimo,Arial">pedidos com R$ 300 em anúncios</span></p>
-    <p class="frag" data-with=".gp3" style="font-size:28px">O gasto pode ser <b>qualquer valor</b>: R$ 127 é <b class="math">x = 1,27</b>, e <b class="math">ŷ(1,27) = 12,54</b> pedidos (em média).</p>
-    <p class="frag" style="font-size:28px">Mas o dono da loja quer saber outra coisa: <b>vale a pena anunciar</b>?</p>
+  <div class="card ice" style="left:122px;top:250px;width:760px;height:700px;padding:34px 40px">
+    <p>Loja de <b>kits de camisetas</b>.</p>
+    <p class="math b" style="font-size:46px">ŷ(x) = 2x + 10</p>
+    <p><b class="math">x</b>: gasto em anúncios (centenas de R$)<br><b class="math">ŷ</b>: pedidos previstos</p>
+    <p class="math frag" data-with=".gp1">ŷ(0) = 10</p>
+    <p class="math frag" data-with=".gp2">ŷ(3) = 16</p>
+    <p class="frag" data-with=".gp3">R$ 127 → <b class="math">x = 1,27</b> → <b class="math">ŷ = 12,54</b></p>
+    <p class="frag"><b>Vale a pena anunciar?</b></p>
   </div>
   <svg class="plot" id="pp" style="left:920px;top:250px" width="880" height="700"></svg>
 </section>
 
 <!-- 3 · dos pedidos ao lucro -->
 <section class="slide" data-cap="Dos pedidos ao lucro">
-  <h1>Vale a pena anunciar? Passo a passo</h1>
-  <div class="card mint" style="left:122px;top:250px;width:740px;height:700px;padding:28px 36px">
-    <p style="font-size:27px"><b>1.</b> Cada kit é vendido por <b>R$ 250</b> e custa <b>R$ 150</b> pra produzir e entregar: sobram <b>R$ 100</b> por pedido.</p>
-    <p class="frag" style="font-size:27px"><b>2.</b> Anunciar traz <b class="math">2x</b> pedidos <b>a mais</b> (os 10 chegam de qualquer jeito): <span class="math" style="white-space:nowrap">+ 100·2x = 200x</span> reais.</p>
-    <p class="frag" style="font-size:27px"><b>3.</b> Anunciar custa a <b>veiculação</b> (<span class="math">100x</span>) e uma <b>taxa de criação</b> da campanha de <b>R$ 600</b> (agência, fotos, configuração), paga <b>só se anunciar</b>.</p>
-    <p class="frag" style="font-size:27px"><b>4.</b> Lucro <b>extra</b> por anunciar:<br><span class="math">200x − 100x − 600</span> = <span class="math b">100x − 600</span> reais</p>
-    <p class="frag" style="font-size:27px">Em centenas de reais, como o <b class="math">x</b>:<br><b class="math" style="font-size:40px;white-space:nowrap">L(x) = x − 6</b></p>
+  <h1>Quanto anunciar rende a mais?</h1>
+  <div class="card mint" style="left:122px;top:250px;width:760px;height:700px;padding:34px 40px">
+    <p>Kit: vende por R$ 250, custa R$ 150 → <b>R$ 100</b> por pedido</p>
+    <p class="frag">Pedidos <b>a mais</b>: <b class="math">2x</b> → <span class="green b math">+200x</span></p>
+    <p class="frag">Veiculação: <span class="red b math">−100x</span></p>
+    <p class="frag">Taxa de criação: <span class="red b math">−600</span> <span class="grayt" style="font-size:26px">(só se anunciar)</span></p>
+    <p class="frag math" style="font-size:34px">200x − 100x − 600 = <b>100x − 600</b></p>
+    <p class="frag"><span style="font-size:28px">Em centenas:</span> <b class="math" style="font-size:44px;white-space:nowrap">L(x) = x − 6</b></p>
   </div>
-  <div class="card white frag" style="left:900px;top:250px;width:900px;height:390px;padding:26px 30px">
-    <table class="r math" style="font-size:25px;width:100%;white-space:nowrap">
-      <tr><th>gasto</th><th>+pedidos</th><th>ganho</th><th>veiculação</th><th>criação</th><th>extra</th></tr>
-      <tr><td>127</td><td>2,54</td><td>254</td><td>−127</td><td>−600</td><td class="red"><b>−473</b></td></tr>
-      <tr><td>400</td><td>8</td><td>800</td><td>−400</td><td>−600</td><td class="red"><b>−200</b></td></tr>
-      <tr><td>800</td><td>16</td><td>1.600</td><td>−800</td><td>−600</td><td class="green"><b>+200</b></td></tr>
+  <div class="card white frag" style="left:922px;top:250px;width:880px;height:330px;padding:30px 34px">
+    <table class="r math" style="font-size:28px;width:100%;white-space:nowrap">
+      <tr><th>gasto (R$)</th><th>+200x</th><th>−100x</th><th>−600</th><th>extra</th></tr>
+      <tr><td>400</td><td>800</td><td>−400</td><td>−600</td><td class="red"><b>−200</b></td></tr>
+      <tr><td>800</td><td>1.600</td><td>−800</td><td>−600</td><td class="green"><b>+200</b></td></tr>
     </table>
-    <p style="font-size:24px;margin-top:14px" class="grayt">Valores em reais. Confira: <span class="math">L(1,27) = −4,73 · L(4) = −2 · L(8) = 2</span> (centenas)</p>
   </div>
-  <div class="card ice frag" style="left:900px;top:670px;width:435px;height:280px;padding:22px 26px">
-    <h3 style="font-size:24px;margin-bottom:10px">Por que comparar?</h3>
-    <p style="font-size:23px">Os <b>10 pedidos</b> que chegam sozinhos e o aluguel aparecem <b>com e sem anúncio</b>: se cancelam. Somando tudo, <span class="math">1.000 + 100x − 600</span> nunca fica negativo e esconde o prejuízo.</p>
-  </div>
-  <div class="card peach frag" style="left:1365px;top:670px;width:435px;height:280px;padding:22px 26px">
-    <h3 style="font-size:24px;margin-bottom:10px">Inclinação: de 2 pra 1</h3>
-    <p style="font-size:23px">+R$ 100 em anúncio traz <b>+2 pedidos</b> = <b class="green">+R$ 200</b>, mas <b class="red">custa R$ 100</b>. Sobra <b>+R$ 100</b>.</p>
+  <div class="card ice frag" style="left:922px;top:620px;width:880px;height:330px;padding:30px 34px">
+    <p>Os <b>10 pedidos</b> de sempre vêm <b>com ou sem</b> anúncio: <b>não entram</b> na comparação.</p>
+    <p class="frag">Inclinação 1: cada R$ 100 traz R$ 200 e custa R$ 100.</p>
   </div>
 </section>
 
 <!-- 4 · lucro negativo -->
 <section class="slide" data-cap="Lucro negativo">
   <h1>Lucro extra negativo: prejuízo</h1>
-  <div class="card ice" style="left:122px;top:250px;width:760px;height:700px;padding:30px 40px">
-    <p class="math b" style="font-size:40px">L(x) = x − 6</p>
-    <p class="frag" data-with=".gn1" style="font-size:30px">x = 8: <b class="math">L = <span class="green">2</span></b>, anunciar rende R$ 200 a mais.</p>
-    <p class="frag" data-with=".gn2" style="font-size:30px">x = 2: <b class="math">L = <span class="red">−4</span></b>, <b class="red">prejuízo</b> de R$ 400. Com pouco anúncio, os pedidos a mais não pagam a taxa de criação.</p>
-    <p class="frag" style="font-size:30px">Decisão inteligente: <b>só anunciar</b> quando o lucro extra previsto for <b>positivo</b>, ou pelo menos <b>não negativo</b>.</p>
-    <p class="frag" style="font-size:30px">Se não anuncia, não ganha nem perde nada <b>a mais</b>: o resultado é <b>0</b>.</p>
-    <p class="frag math" style="font-size:30px;background:#fff;border-radius:16px;padding:12px 18px">resultado = L(x), &nbsp;<span style="font-family:Arimo,Arial">se</span> L(x) ≥ 0<br>resultado = 0, &nbsp;<span style="font-family:Arimo,Arial">se</span> L(x) &lt; 0</p>
+  <div class="card ice" style="left:122px;top:250px;width:760px;height:700px;padding:34px 40px">
+    <p class="math b" style="font-size:46px">L(x) = x − 6</p>
+    <p class="frag math" data-with=".gn1">L(8) = <b class="green">2</b> <span style="font-family:Arimo,Arial">→ ganha R$ 200</span></p>
+    <p class="frag math" data-with=".gn2">L(2) = <b class="red">−4</b> <span style="font-family:Arimo,Arial">→ perde R$ 400</span></p>
+    <p class="frag">Decisão: <b>só anunciar se L(x) ≥ 0</b>. Senão, 0.</p>
+    <p class="frag math" style="background:#fff;border-radius:16px;padding:14px 20px">resultado = L(x) &nbsp;<span style="font-family:Arimo,Arial">se</span> L(x) ≥ 0<br>resultado = 0 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="font-family:Arimo,Arial">se</span> L(x) &lt; 0</p>
   </div>
   <svg class="plot" id="pn" style="left:920px;top:250px" width="880" height="700"></svg>
 </section>
@@ -129,13 +123,12 @@
 <!-- 5 · ReLU -->
 <section class="slide" data-cap="ReLU">
   <h1>Essa regra tem nome: ReLU</h1>
-  <div class="card mint" style="left:122px;top:250px;width:760px;height:700px;padding:30px 40px">
-    <p class="math b" style="font-size:42px">ReLU(t) = max(0, t)</p>
-    <p style="font-size:29px">O maior entre <b>0</b> e <b class="math">t</b>: negativo vira 0, positivo passa igual.</p>
-    <p style="font-size:29px">Na campanha: <b class="math">resultado = ReLU(L(x)) = max(0, x − 6)</b></p>
-    <p class="math frag" data-with=".gr1" style="font-size:29px">x = 8: max(0, 2) = <b class="green">2</b></p>
-    <p class="math frag" data-with=".gr2" style="font-size:29px">x = 2: max(0, −4) = <b class="red">0</b> &nbsp;<span style="font-family:Arimo,Arial">(não anuncia)</span></p>
-    <p class="frag" style="font-size:28px">Saídas: <b class="math">[0, ∞)</b>. Não tem salto, só muda de direção no zero.</p>
+  <div class="card mint" style="left:122px;top:250px;width:760px;height:700px;padding:34px 40px">
+    <p class="math b" style="font-size:46px">ReLU(t) = max(0, t)</p>
+    <p>Negativo vira 0. Positivo passa igual.</p>
+    <p class="math" style="font-size:34px">ReLU(L(x)) = max(0, x − 6)</p>
+    <p class="math frag" data-with=".gr1">x = 8: max(0, 2) = <b class="green">2</b></p>
+    <p class="math frag" data-with=".gr2">x = 2: max(0, −4) = <b class="red">0</b></p>
   </div>
   <svg class="plot" id="pr" style="left:920px;top:250px" width="880" height="700"></svg>
 </section>
@@ -143,31 +136,26 @@
 <!-- 6 · uma função aplicada à saída da reta -->
 <section class="slide" data-cap="Uma função depois da reta">
   <h1>Uma função aplicada à saída da reta</h1>
-  <div class="flow" style="left:122px;top:270px">
-    <div class="bx" style="background:var(--ice)">x<br><span style="font-size:22px;font-weight:400">gasto</span></div><div class="ar">→</div>
-    <div class="bx math" style="background:var(--mint)">L(x) = x − 6<br><span style="font-size:22px;font-weight:400;font-family:Arimo,Arial">função linear</span></div><div class="ar">→</div>
-    <div class="bx math" style="background:var(--peach)">ReLU( · )<br><span style="font-size:22px;font-weight:400;font-family:Arimo,Arial">aplicada à saída</span></div><div class="ar">→</div>
+  <div class="flow" style="left:122px;top:300px">
+    <div class="bx" style="background:var(--ice)">x</div><div class="ar">→</div>
+    <div class="bx math" style="background:var(--mint)">L(x) = ax + b<br><span style="font-size:22px;font-weight:400;font-family:Arimo,Arial">reta: prevê</span></div><div class="ar">→</div>
+    <div class="bx math" style="background:var(--peach)">ReLU( · )<br><span style="font-size:22px;font-weight:400;font-family:Arimo,Arial">decide</span></div><div class="ar">→</div>
     <div class="bx" style="background:#fff;border:2px solid #eef1ef">resultado</div>
   </div>
-  <div class="card ice frag" style="left:122px;top:480px;width:760px;height:470px;padding:30px 40px">
-    <h3>É uma composição (aula 7)</h3>
-    <p class="math" style="font-size:34px">ReLU(L(x))</p>
-    <p style="font-size:30px">Primeiro a <b>função linear</b> <b class="math">ax + b</b> (aqui <b class="math">a = 1</b>, <b class="math">b = −6</b>), <b>depois</b> uma função aplicada ao resultado.</p>
-  </div>
-  <div class="card mint frag" style="left:922px;top:480px;width:760px;height:470px;padding:30px 40px">
-    <h3>Duas peças</h3>
-    <p style="font-size:30px">A <b>reta</b> faz a previsão. A <b>função de fora</b> decide o que fazer com ela.</p>
-    <p style="font-size:30px">Escolher <b class="math">a</b> e <b class="math">b</b> pelos dados a gente já sabe (aula 3).</p>
+  <div class="card ice frag" style="left:122px;top:540px;width:1560px;height:300px;padding:40px 50px">
+    <p class="math b" style="font-size:52px">ReLU(L(x))</p>
+    <p style="font-size:36px">Composição (aula 7). <span class="math">a</span> e <span class="math">b</span> vêm dos dados (aula 3).</p>
   </div>
 </section>
 
 <!-- 7 · é assim que funciona um neurônio -->
 <section class="slide" data-cap="É assim que funciona um neurônio">
   <h1>É assim que funciona um neurônio</h1>
-  <div class="card ice" style="left:122px;top:250px;width:800px;height:700px;padding:34px 40px">
-    <p style="font-size:31px">Esse formato, <b>função linear</b> e depois <b>uma função aplicada à saída</b>, é exatamente o que faz cada <b class="green">neurônio</b> de uma <b>rede neural artificial</b> (RNA).</p>
-    <p class="frag" style="font-size:31px">Uma RNA tem <b>muitos</b> neurônios ligados: a saída de um vira a entrada de outro. <b>Composição em cima de composição.</b></p>
-    <p class="frag" data-with=".gn9" style="font-size:31px">Cada bolinha do desenho faz a conta que a gente acabou de fazer com a campanha.</p>
+  <div class="card ice" style="left:122px;top:250px;width:800px;height:700px;padding:40px 44px">
+    <p style="font-size:38px">Reta → função na saída</p>
+    <p style="font-size:38px">= <b class="green">um neurônio</b> de uma <b>rede neural artificial</b> (RNA)</p>
+    <p class="frag" style="font-size:36px">Rede: a saída de um vira a entrada do outro.</p>
+    <p class="frag" data-with=".gn9" style="font-size:36px">Cada bolinha faz a conta da campanha.</p>
   </div>
   <svg class="plot" id="rn" style="left:960px;top:250px" width="840" height="700"></svg>
 </section>
@@ -177,11 +165,11 @@
 <section class="slide" data-cap="Curiosidade: de onde vem o nome">
   <h1>Curiosidade: de onde vem o nome?</h1>
   <svg class="plot" id="bio" style="left:100px;top:270px" width="900" height="576" viewBox="0 0 1000 640"></svg>
-  <div class="card mint" style="left:1040px;top:250px;width:760px;height:700px;padding:30px 36px">
-    <p style="font-size:29px">No cérebro, os <b>dendritos</b> recebem sinais, o <b>corpo celular</b> junta tudo e, se passar de um <b>limiar</b>, o neurônio <b>dispara</b> pelo <b>axônio</b>. Tudo ou nada.</p>
-    <p class="frag" style="font-size:29px">Em <b>1943</b>, <b>McCulloch</b> (neurocientista) e <b>Pitts</b> (lógico) viraram isso conta: entradas 0 ou 1, <b>soma</b>, compara com um limiar <b class="math">θ</b>, saída 0 ou 1.</p>
-    <p class="frag" style="font-size:29px">Em <b>1958</b>, o <b>perceptron</b> de Rosenblatt deu um <b>peso</b> pra cada entrada (sinapses fortes e fracas) e passou a <b>ajustar</b> esses pesos.</p>
-    <p class="frag" style="font-size:29px">É <b>inspiração</b>, não cópia: o neurônio de verdade é bem mais complicado.</p>
+  <div class="card mint" style="left:1040px;top:250px;width:760px;height:700px;padding:36px 40px">
+    <p>Recebe sinais → junta → passou do <b>limiar</b>? <b>dispara</b>.</p>
+    <p class="frag"><b>1943</b> · McCulloch e Pitts: soma das entradas ≥ <b class="math">θ</b> → 1, senão 0.</p>
+    <p class="frag"><b>1958</b> · Rosenblatt: um <b>peso</b> por entrada, ajustável.</p>
+    <p class="frag">Inspiração, <b>não cópia</b>.</p>
   </div>
 </section>
 
@@ -208,22 +196,22 @@
 <!-- 10 · mudança de notação -->
 <section class="slide" data-cap="Os nomes usados nas redes neurais">
   <h1>Os nomes usados nas redes neurais</h1>
-  <div class="card ice" style="left:122px;top:250px;width:640px;height:700px;padding:30px 36px">
+  <div class="card ice" style="left:122px;top:250px;width:600px;height:700px;padding:36px 40px">
     <h3>Por que mudar?</h3>
-    <p style="font-size:28px">Um neurônio costuma ter <b>muitas entradas</b>, cada uma com seu coeficiente. Uma letra só, como <b class="math">a</b>, não dá conta.</p>
-    <p class="frag" style="font-size:28px">A saída da parte linear e a saída final são <b>coisas diferentes</b>: cada uma precisa do seu nome.</p>
-    <p class="frag" style="font-size:28px">É a notação dos livros, das bibliotecas e das <b>próximas aulas</b> do curso (derivadas da ativação, gradiente, retropropagação).</p>
+    <p>Muitas entradas: um coeficiente pra cada.</p>
+    <p class="frag">Parte linear e saída final precisam de nomes diferentes.</p>
+    <p class="frag">É a notação das próximas aulas.</p>
   </div>
-  <div class="card white" style="left:800px;top:250px;width:1000px;height:700px;padding:30px 36px">
-    <table class="r" style="font-size:29px;width:100%">
-      <tr><th>Até agora</th><th>Em redes neurais</th><th>Nome</th></tr>
-      <tr class="frag"><td class="math">a</td><td class="math"><b>w</b></td><td><b>peso</b> (weight)</td></tr>
-      <tr class="frag"><td class="math">b</td><td class="math"><b>b</b></td><td><b>viés</b> (bias)</td></tr>
+  <div class="card white" style="left:762px;top:250px;width:1040px;height:700px;padding:36px 40px">
+    <table class="r" style="font-size:32px;width:100%">
+      <tr><th>Até agora</th><th>Redes neurais</th><th>Nome</th></tr>
+      <tr class="frag"><td class="math">a</td><td class="math"><b>w</b></td><td>peso</td></tr>
+      <tr class="frag"><td class="math">b</td><td class="math"><b>b</b></td><td>viés</td></tr>
       <tr class="frag"><td class="math">L(x) = ax + b</td><td class="math"><b>z = wx + b</b></td><td>parte linear</td></tr>
-      <tr class="frag"><td class="math">ReLU( · )</td><td class="math"><b>g(z)</b></td><td><b>função de ativação</b></td></tr>
+      <tr class="frag"><td class="math">ReLU( · )</td><td class="math"><b>g(z)</b></td><td>ativação</td></tr>
     </table>
-    <p class="frag math" style="font-size:30px;margin-top:22px">Campanha: w = 1, b = −6, z = x − 6, saída g(z) = ReLU(z)</p>
-    <p class="frag" style="font-size:28px">Com duas entradas: <b class="math">z = w₁x₁ + w₂x₂ + b</b>. <b>A conta é a mesma</b>, só mudam os nomes.</p>
+    <p class="frag math" style="font-size:32px;margin-top:26px">Campanha: w = 1, b = −6, g = ReLU</p>
+    <p class="frag math" style="font-size:32px">Duas entradas: z = w₁x₁ + w₂x₂ + b</p>
   </div>
 </section>
 
@@ -232,25 +220,23 @@
 <section class="slide" data-cap="O degrau: tudo ou nada">
   <h1>O degrau: vale a pena ou não</h1>
   <svg class="plot" id="pd" style="left:122px;top:250px" width="900" height="700"></svg>
-  <div class="card ice" style="left:1060px;top:250px;width:740px;height:700px;padding:30px 36px">
-    <p style="font-size:29px">McCulloch e Pitts usavam outra ativação, o <b>degrau</b>: <b class="math">g(z) = 1</b> se <b class="math">z ≥ 0</b>, senão <b class="math">0</b>. Na campanha: “vale a pena?” sim ou não.</p>
-    <p class="frag" data-with=".gd1" style="font-size:29px">De <b class="math">z = −3</b> pra <b class="math">z = −0,5</b>: a saída <b class="red">não muda nada</b>.</p>
-    <p class="frag" data-with=".gd2" style="font-size:29px">De <b class="math">z = −0,1</b> pra <b class="math">z = 0,1</b>: a saída <b class="red">pula</b> de 0 pra 1.</p>
-    <p class="frag" style="font-size:29px">Treinar é mexer em <b class="math">w</b> e <b class="math">b</b> aos poucos e ver o resultado melhorar (lembra da simulação do erro, aula 4). Com o degrau, <b>ou nada muda, ou tudo pula</b>.</p>
-    <p class="frag" style="font-size:29px">Por isso se usam ativações <b class="green">sem salto</b>, como a ReLU. Agora, mais duas: <b>sigmoid</b> e <b>tanh</b>.</p>
+  <div class="card ice" style="left:1060px;top:250px;width:740px;height:700px;padding:36px 40px">
+    <p>McCulloch e Pitts: <b class="math">g(z) = 1</b> se <b class="math">z ≥ 0</b>, senão <b class="math">0</b></p>
+    <p class="frag" data-with=".gd1">−3 → −0,5: <b class="red">nada muda</b></p>
+    <p class="frag" data-with=".gd2">−0,1 → 0,1: <b class="red">pula</b> de 0 pra 1</p>
+    <p class="frag">Treinar = mexer em <b class="math">w</b> e <b class="math">b</b> <b>aos poucos</b>. Com degrau, não dá.</p>
+    <p class="frag">Precisamos de curvas <b class="green">sem salto</b>.</p>
   </div>
 </section>
 
 <!-- 4 · lembrete da exponencial -->
 <section class="slide" data-cap="Lembrete: a exponencial">
   <h1>Antes: lembrete da exponencial</h1>
-  <div class="card ice" style="left:122px;top:250px;width:760px;height:700px;padding:30px 40px">
-    <p class="math" style="font-size:32px">e ≈ 2,718 &nbsp;·&nbsp; e⁰ = 1</p>
-    <p class="math" style="font-size:32px">eᶻ &gt; 0 <span style="font-family:Arimo,Arial">para qualquer</span> z</p>
-    <p class="math" style="font-size:32px">e⁻ᶻ = 1 ÷ eᶻ</p>
-    <p class="frag" style="font-size:30px">Da aula 6: <b class="math">ln 2 ≈ 0,693</b> é o número com <b class="math">e^(ln 2) = 2</b>.</p>
-    <p class="math frag" style="font-size:32px">e^(−ln 2) = 1 ÷ 2 = <b>1/2</b></p>
-    <p class="frag" style="font-size:30px">Repare: <b class="math">z</b> grande → <b class="math">e⁻ᶻ</b> quase 0. <b class="math">z</b> muito negativo → <b class="math">e⁻ᶻ</b> enorme.</p>
+  <div class="card ice" style="left:122px;top:250px;width:760px;height:700px;padding:34px 40px">
+    <p class="math" style="font-size:36px">e⁰ = 1 &nbsp;·&nbsp; eᶻ &gt; 0</p>
+    <p class="math" style="font-size:36px">e⁻ᶻ = 1 ÷ eᶻ</p>
+    <p class="math frag" style="font-size:36px">e^(ln 2) = 2 &nbsp;·&nbsp; e^(−ln 2) = 1/2</p>
+    <p class="frag math" style="font-size:34px">z grande → e⁻ᶻ ≈ 0<br>z muito negativo → e⁻ᶻ enorme</p>
   </div>
   <svg class="plot" id="p4" style="left:920px;top:250px" width="880" height="700"></svg>
 </section>
@@ -258,13 +244,13 @@
 <!-- 9 · sigmoid -->
 <section class="slide" data-cap="Sigmoid: um degrau suave">
   <h1>Sigmoid: um degrau suave</h1>
-  <div class="card mint" style="left:122px;top:250px;width:760px;height:700px;padding:30px 40px">
-    <p class="math b" style="font-size:44px">σ(z) = 1 ÷ (1 + e⁻ᶻ)</p>
-    <p style="font-size:28px">“A campanha compensa?” com <b class="math">z = x − 6</b>: em vez de 0 ou 1, um número <b>entre 0 e 1</b>.</p>
-    <p class="math frag" data-with=".gs1" style="font-size:29px">σ(0) = 1 ÷ (1 + 1) = <b>1/2</b> &nbsp;<span style="font-family:Arimo,Arial;font-size:24px" class="grayt">(lucro extra zero: empate)</span></p>
-    <p class="math frag" data-with=".gs3" style="font-size:29px">σ(ln 2) = 1 ÷ (1 + 1/2) = <b class="green">2/3</b></p>
-    <p class="math frag" data-with=".gs2" style="font-size:29px">σ(−ln 2) = 1 ÷ (1 + 2) = <b class="red">1/3</b></p>
-    <p class="frag" style="font-size:28px">Como <b class="math">e⁻ᶻ &gt; 0</b>, o denominador passa de 1: a saída fica <b>entre 0 e 1</b>, sem chegar em nenhum dos dois. Mesmo formato do degrau, <b>sem o pulo</b>.</p>
+  <div class="card mint" style="left:122px;top:250px;width:760px;height:700px;padding:34px 40px">
+    <p class="math b" style="font-size:46px">σ(z) = 1 ÷ (1 + e⁻ᶻ)</p>
+    <p>“Compensa?” entre <b>0</b> e <b>1</b>, sem pulo.</p>
+    <p class="math frag" data-with=".gs1">σ(0) = 1 ÷ 2 = <b>1/2</b></p>
+    <p class="math frag" data-with=".gs3">σ(ln 2) = 1 ÷ (1 + ½) = <b class="green">2/3</b></p>
+    <p class="math frag" data-with=".gs2">σ(−ln 2) = 1 ÷ (1 + 2) = <b class="red">1/3</b></p>
+    <p class="frag">Nunca chega em 0 nem em 1.</p>
   </div>
   <svg class="plot" id="ps" style="left:920px;top:250px" width="880" height="700"></svg>
 </section>
@@ -272,40 +258,36 @@
 <!-- 7 · pausa: probabilidade? -->
 <section class="slide" data-cap="Pausa: entre 0 e 1 é probabilidade?">
   <h1>Pausa para pensar</h1>
-  <div class="card mint" style="left:122px;top:290px;width:1560px;height:260px">
-    <h3>Pense antes de avançar</h3>
-    <p style="font-size:38px">Pra “a campanha compensa?”, a sigmoid deu <b class="math">2/3</b>. Como está entre 0 e 1, já é a <b>probabilidade</b> de compensar?</p>
+  <div class="card mint" style="left:122px;top:300px;width:1560px;height:230px">
+    <p style="font-size:42px">A sigmoid deu <b class="math">2/3</b>. É a <b>probabilidade</b> de compensar?</p>
   </div>
-  <div class="card ice frag" style="left:122px;top:600px;width:1560px;height:300px">
-    <h3>Resposta</h3>
-    <p><b class="red">Não, só por isso.</b> É apenas a saída de uma conta. Pra virar probabilidade, falta dizer <b>de qual evento</b>, com <b>quais dados</b> e <b>como conferir</b> se a estimativa é boa.</p>
+  <div class="card ice frag" style="left:122px;top:580px;width:1560px;height:260px">
+    <p style="font-size:40px"><b class="red">Não, só por isso.</b> Falta: <b>qual evento</b>, <b>quais dados</b>, <b>como conferir</b>.</p>
   </div>
 </section>
 
 <!-- 11 · tanh -->
 <section class="slide" data-cap="tanh: a sigmoid de −1 a 1">
   <h1>tanh: a sigmoid de −1 a 1</h1>
-  <div class="card mint" style="left:122px;top:250px;width:760px;height:700px;padding:30px 40px">
-    <p class="math b" style="font-size:40px">tanh(z) = 2·σ(2z) − 1</p>
-    <p style="font-size:28px">Lê-se “tangente hiperbólica”. É a sigmoid <b>esticada</b>: mesmo S, mas de <b>−1 a 1</b>, passando pela origem.</p>
-    <p class="math" style="font-size:26px;color:var(--gray)">Direto: tanh(z) = (eᶻ − e⁻ᶻ) ÷ (eᶻ + e⁻ᶻ)</p>
-    <p class="math frag" data-with=".gh1" style="font-size:29px">tanh(0) = (1 − 1) ÷ (1 + 1) = <b>0</b></p>
-    <p class="math frag" data-with=".gh2" style="font-size:29px">tanh(ln 2) = (2 − ½) ÷ (2 + ½) = <b>3/5</b></p>
-    <p class="math frag" data-with=".gh3" style="font-size:29px">tanh(−ln 2) = (½ − 2) ÷ (½ + 2) = <b class="red">−3/5</b></p>
-    <p class="frag" style="font-size:28px">Serve quando a saída pode ser <b class="red">negativa</b>: subiu ou desceu, a favor ou contra.</p>
+  <div class="card mint" style="left:122px;top:250px;width:760px;height:700px;padding:34px 40px">
+    <p class="math b" style="font-size:44px">tanh(z) = 2·σ(2z) − 1</p>
+    <p class="math grayt" style="font-size:28px">= (eᶻ − e⁻ᶻ) ÷ (eᶻ + e⁻ᶻ)</p>
+    <p class="math frag" data-with=".gh1">tanh(0) = <b>0</b></p>
+    <p class="math frag" data-with=".gh2">tanh(ln 2) = (2 − ½) ÷ (2 + ½) = <b>3/5</b></p>
+    <p class="math frag" data-with=".gh3">tanh(−ln 2) = <b class="red">−3/5</b></p>
+    <p class="frag">Quando o <b>sinal</b> importa.</p>
   </div>
   <svg class="plot" id="ph" style="left:920px;top:250px" width="880" height="700"></svg>
 </section>
 
 <!-- 6 · saturação -->
 <section class="slide" data-cap="Saturação">
-  <h1>Saturação: lá nas pontas, quase nada muda</h1>
+  <h1>Saturação: nas pontas, quase nada muda</h1>
   <svg class="plot" id="p6" style="left:122px;top:250px" width="1000" height="700"></svg>
-  <div class="card ice" style="left:1160px;top:250px;width:640px;height:700px;padding:30px 36px">
-    <p class="frag" data-with=".gt1" style="font-size:30px">De <b class="math">z = 0</b> até <b class="math">z = 2</b>: σ vai de <b>0,5</b> a <b>0,88</b>. <b class="green">Mudou bastante.</b></p>
-    <p class="frag" data-with=".gt2" style="font-size:30px">De <b class="math">z = 4</b> até <b class="math">z = 6</b>: σ vai de <b>0,982</b> a <b>0,998</b>. <b class="red">Quase nada!</b></p>
-    <p class="frag" style="font-size:30px">Isso é a <b>saturação</b>: a curva se achata perto de 0 e de 1.</p>
-    <p class="frag math" style="font-size:28px">σ(ln 4) = 1 ÷ (1 + 1/4) = 4/5<br>σ(−ln 4) = 1 ÷ (1 + 4) = 1/5</p>
+  <div class="card ice" style="left:1160px;top:250px;width:640px;height:700px;padding:36px 40px">
+    <p class="frag math" data-with=".gt1">z: 0 → 2<br>σ: 0,5 → 0,88 <b class="green" style="font-family:Arimo,Arial">muda bastante</b></p>
+    <p class="frag math" data-with=".gt2">z: 4 → 6<br>σ: 0,982 → 0,998 <b class="red" style="font-family:Arimo,Arial">quase nada</b></p>
+    <p class="frag">A curva <b>achata</b> perto de 0 e de 1.</p>
   </div>
 </section>
 
@@ -337,7 +319,7 @@
       <tr class="frag" style="background:var(--pale)"><td><b>tem teto?</b></td><td class="red">não</td><td>sim, 1</td><td>sim, 1</td></tr>
       <tr class="frag" style="background:var(--pale)"><td><b>dá negativo?</b></td><td>não</td><td>não</td><td class="green"><b>sim</b></td></tr>
     </table>
-    <p class="frag" style="font-size:28px;margin-top:22px">Na campanha: <b>ReLU</b> pra anunciar só quando compensa (nunca negativo), <b>sigmoid</b> pra “compensa?” (entre 0 e 1), <b>tanh</b> quando o sinal importa. Nenhuma é “a melhor” sempre.</p>
+    <p class="frag" style="font-size:32px;margin-top:22px">Nenhuma é “a melhor”: depende de como ler a saída.</p>
   </div>
 </section>
 
@@ -347,11 +329,11 @@
   <div style="position:absolute;left:118px;top:290px;width:1664px;height:92px;background:var(--green);border-radius:15px;
        color:#fff;font-size:37px;font-weight:700;line-height:92px;padding-left:46px;box-sizing:border-box">RECAPITULANDO</div>
   <div style="position:absolute;left:118px;top:420px;width:1664px;height:320px;background:var(--mint);border-radius:40px;
-       padding:30px 58px;box-sizing:border-box;font-size:33px;font-weight:700;line-height:62px">
-    • Neurônio = parte linear <span class="math">z = wx + b</span> + ativação <span class="math">g(z)</span> · treinar = escolher <span class="math">w</span> e <span class="math">b</span><br>
-    • Degrau (McCulloch e Pitts): tudo ou nada, ruim de treinar<br>
-    • ReLU: corta negativos · sigmoid: entre 0 e 1 · tanh: entre −1 e 1<br>
-    • Saturação: σ e tanh se achatam nas pontas</div>
+       padding:34px 58px;box-sizing:border-box;font-size:36px;font-weight:700;line-height:64px">
+    • Neurônio: <span class="math">z = wx + b</span>, depois <span class="math">g(z)</span><br>
+    • Degrau: tudo ou nada<br>
+    • ReLU ≥ 0 · sigmoid (0, 1) · tanh (−1, 1)<br>
+    • Saturação nas pontas</div>
   <div style="position:absolute;left:118px;top:775px;width:1664px;text-align:center;font-size:44px;font-weight:700;color:var(--green)">No Moodle: lista de fixação da aula 08 · Próxima: softmax</div>
 </section>
 
