@@ -47,7 +47,7 @@ São 40 aulas, divididas em três unidades. As datas serão definidas ao longo d
 | 22 | A definir | Derivadas de exponencial e logaritmo | [Apostila](materiais/apostila/aula-22.pdf) |
 | 23 | A definir | Produto, quociente e cadeia simples | [Apostila](materiais/apostila/aula-23.pdf) |
 | 24 | A definir | Derivada de funções de ativação | [Apostila](materiais/apostila/aula-24.pdf) |
-| 25 | A definir | Extremos e sinal da derivada | [Apostila](materiais/apostila/aula-25.pdf) |
+| 25 | A definir | Extremos e sinal da derivada | [Apostila](materiais/apostila/aula-25.pdf) · [Slide](materiais/slides/aula-25.html) |
 | 26 | A definir | Problemas de taxas e revisão do segundo terço | [Apostila](materiais/apostila/aula-26.pdf) |
 | 27 | A definir | Guia de estudo: limites e derivadas | [Apostila](materiais/apostila/aula-27.pdf) |
 
