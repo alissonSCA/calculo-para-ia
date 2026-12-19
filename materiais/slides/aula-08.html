@@ -118,38 +118,97 @@
   </div>
 </section>
 
-<section class="slide" data-cap="Várias entradas: flores íris">
-  <h1>Várias entradas: as flores íris</h1>
-  <div class="card ice" style="left:122px;top:250px;width:780px;height:700px;padding:32px 38px">
-    <p style="font-size:30px">Dados clássicos de ML: medidas de flores. <b>Setosa</b> ou <b>versicolor</b>?</p>
-    <p style="font-size:30px"><b class="math">x₁</b>: comprimento da pétala (cm)<br><b class="math">x₂</b>: largura da pétala (cm)</p>
-    <p class="frag" style="font-size:30px">Um coeficiente <b>pra cada entrada</b>:</p>
-    <p class="frag math b" style="font-size:38px">z = a₁x₁ + a₂x₂ + b</p>
-    <p class="frag math" data-with=".gi1" style="font-size:30px">a₁ = 1, a₂ = 2, b = −4</p>
-    <p class="frag" style="font-size:30px"><b class="math">z &gt; 0</b>: versicolor · <b class="math">z &lt; 0</b>: setosa</p>
-    <p class="frag grayt" style="font-size:28px">E com 100 entradas? <span class="math">a₁, …, a₁₀₀</span>.</p>
+<section class="slide" data-cap="Várias entradas, uma ativação">
+  <h1>Várias entradas, uma só ativação</h1>
+  <svg class="plot" id="pva" style="left:100px;top:240px" width="1720" height="520" viewBox="0 0 1720 520"></svg>
+  <div style="position:absolute;left:122px;top:790px;width:1680px;font-size:36px;color:var(--ink);line-height:1.4">
+    <p class="frag" style="margin:0">A conta linear <b>junta todas as entradas num número só</b>: <b class="math">z</b>.</p>
+    <p class="frag" style="margin:0">Por isso a ativação é uma função de <b>uma variável</b>, mesmo com muitos dados.</p>
   </div>
-  <svg class="plot" id="pir" style="left:940px;top:250px" width="860" height="700"></svg>
 </section>
 
 <section class="slide" data-cap="Os nomes usados nas redes neurais">
   <h1>Os nomes usados nas redes neurais</h1>
   <div class="card ice" style="left:122px;top:250px;width:600px;height:700px;padding:36px 40px">
     <h3>Por que mudar?</h3>
-    <p>Várias entradas (íris): um coeficiente <b>numerado</b> pra cada.</p>
+    <p>Várias entradas: um coeficiente <b>numerado</b> pra cada.</p>
     <p class="frag"><b class="math">w</b> de <b>weight</b>: “peso” em inglês. Quanto cada entrada pesa.</p>
     <p class="frag">É a notação dos livros e das próximas aulas.</p>
   </div>
   <div class="card white" style="left:762px;top:250px;width:1040px;height:700px;padding:36px 40px">
-    <table class="r" style="font-size:27px;width:100%;white-space:nowrap">
+    <table class="r" style="font-size:29px;width:100%;white-space:nowrap">
       <tr><th>Até agora</th><th>Redes neurais</th><th>Nome</th></tr>
       <tr class="frag"><td class="math">a₁, a₂, …</td><td class="math"><b>w₁, w₂, …</b></td><td>pesos</td></tr>
       <tr class="frag"><td class="math">b</td><td class="math"><b>b</b></td><td>viés</td></tr>
       <tr class="frag"><td class="math">a₁x₁ + a₂x₂ + b</td><td class="math"><b>z = w₁x₁ + w₂x₂ + b</b></td><td>parte linear</td></tr>
       <tr class="frag"><td class="math">ReLU( · )</td><td class="math"><b>g(z)</b></td><td><b>ativação</b></td></tr>
     </table>
-    <p class="frag math" style="font-size:32px;margin-top:26px">Comissão: w = 0,1, b = −1, g = ReLU<br>Íris: w₁ = 1, w₂ = 2, b = −4</p>
+    <p class="frag math" style="font-size:32px;margin-top:26px">Comissão: w = 0,1, b = −1, g = ReLU</p>
         <p class="frag" style="font-size:32px">Próximas: outras <b>funções de ativação</b>.</p>
+  </div>
+</section>
+
+<section class="slide" data-cap="Regressão e classificação">
+  <h1>Prever um número ou uma classe?</h1>
+  <div class="card ice" style="left:122px;top:270px;width:760px;height:560px;padding:40px 44px">
+    <h3>Regressão</h3>
+    <p style="font-size:36px">Saída é um <b>número</b>.</p>
+    <p style="font-size:32px" class="grayt">pedidos (aulas 2 e 3) · comissão</p>
+  </div>
+  <div class="card peach frag" style="left:922px;top:270px;width:760px;height:560px;padding:40px 44px">
+    <h3>Classificação</h3>
+    <p style="font-size:36px">Saída é uma <b>classe</b>.</p>
+    <p style="font-size:32px" class="grayt">spam ou não · aprovado ou não · <b style="color:var(--ink)">qual flor?</b></p>
+  </div>
+</section>
+
+<section class="slide" data-cap="O conjunto de dados íris">
+  <h1>O conjunto de dados íris</h1>
+  <div class="card ice" style="left:122px;top:250px;width:560px;height:700px;padding:36px 40px">
+    <p><b>150 flores</b>, medidas em 1936.</p>
+    <p><b>3 espécies</b>:<br>setosa · versicolor · virginica</p>
+    <p><b>4 medidas</b> (cm):<br>sépala e pétala,<br>comprimento e largura</p>
+    <p class="frag">Clássico pra começar em classificação.</p>
+  </div>
+  <div class="card white" style="left:722px;top:250px;width:1080px;height:700px;padding:36px 40px">
+    <table class="r math" style="font-size:27px;width:100%;white-space:nowrap">
+      <tr><th colspan="2">sépala</th><th colspan="2">pétala</th><th rowspan="2">espécie</th></tr>
+      <tr><th>comp.</th><th>larg.</th><th>comp.</th><th>larg.</th></tr>
+      <tr><td>5,1</td><td>3,5</td><td>1,4</td><td>0,2</td><td>setosa</td></tr>
+      <tr><td>4,9</td><td>3,0</td><td>1,4</td><td>0,2</td><td>setosa</td></tr>
+      <tr><td>7,0</td><td>3,2</td><td>4,7</td><td>1,4</td><td>versicolor</td></tr>
+      <tr><td>6,4</td><td>3,2</td><td>4,5</td><td>1,5</td><td>versicolor</td></tr>
+      <tr><td>6,3</td><td>3,3</td><td>6,0</td><td>2,5</td><td>virginica</td></tr>
+      <tr><td>5,8</td><td>2,7</td><td>5,1</td><td>1,9</td><td>virginica</td></tr>
+      <tr><td>⋮</td><td>⋮</td><td>⋮</td><td>⋮</td><td>⋮</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="slide" data-cap="Simplificando: setosa ou não">
+  <h1>Simplificando: setosa ou não?</h1>
+  <div class="card ice" style="left:122px;top:250px;width:780px;height:700px;padding:34px 40px">
+    <p><b>2 entradas</b>: pétala<br><b class="math">x₁</b> comprimento · <b class="math">x₂</b> largura</p>
+    <p><b>1 saída</b>: setosa (<b>1</b>) ou não (<b>0</b>)</p>
+    <p class="frag math b" data-with=".gi1" style="font-size:38px">z = −x₁ − 2x₂ + 4</p>
+    <p class="frag" data-with=".gi1"><b class="math">z &gt; 0</b>: setosa · <b class="math">z &lt; 0</b>: não</p>
+    <p class="frag math" data-with=".gi2">(1,4; 0,2): z = <b class="green">2,2</b></p>
+    <p class="frag math" data-with=".gi3">(4,5; 1,5): z = <b class="red">−3,5</b></p>
+    <p class="frag grayt" style="font-size:28px">Pesos negativos: pétala maior, menos cara de setosa.</p>
+  </div>
+  <svg class="plot" id="pir" style="left:940px;top:250px" width="860" height="700"></svg>
+</section>
+
+<section class="slide" data-cap="O degrau: tudo ou nada">
+  <h1>Degrau: setosa ou não</h1>
+  <svg class="plot" id="pd" style="left:122px;top:250px" width="900" height="700"></svg>
+  <div class="card ice" style="left:1060px;top:250px;width:740px;height:700px;padding:36px 40px">
+    <p>Pra dizer só <b>1 ou 0</b>, aplicamos o degrau em <b class="math">z</b>:</p>
+    <p><b class="math">g(z) = 1</b> se <b class="math">z ≥ 0</b>, senão <b class="math">0</b></p>
+    <p class="math">g(2,2) = 1 &nbsp;·&nbsp; g(−3,5) = 0</p>
+    <p class="frag" data-with=".gd1">−3 → −0,5: <b class="red">nada muda</b></p>
+    <p class="frag" data-with=".gd2">−0,1 → 0,1: <b class="red">pula</b> de 0 pra 1</p>
+    <p class="frag">Treinar = mexer em <b class="math">w</b> e <b class="math">b</b> <b>aos poucos</b>. Com degrau, não dá.</p>
   </div>
 </section>
 
@@ -158,7 +217,7 @@
   <svg class="plot" id="bio" style="left:100px;top:270px" width="900" height="576" viewBox="0 0 1000 640"></svg>
   <div class="card mint" style="left:1040px;top:250px;width:760px;height:700px;padding:36px 40px">
     <p>Recebe sinais → junta → passou do <b>limiar</b>? <b>dispara</b>.</p>
-    <p class="frag"><b>1943</b> · McCulloch e Pitts: soma das entradas ≥ <b class="math">θ</b> → 1, senão 0.</p>
+    <p class="frag"><b>1943</b> · McCulloch e Pitts: soma ≥ <b class="math">θ</b> → 1, senão 0. <b>É o degrau!</b></p>
     <p class="frag"><b>1958</b> · Rosenblatt: um <b>peso</b> por entrada, ajustável.</p>
     <p class="frag">Inspiração, <b>não cópia</b>.</p>
   </div>
@@ -183,18 +242,6 @@
   </div>
 </section>
 
-<section class="slide" data-cap="O degrau: tudo ou nada">
-  <h1>Degrau: sim ou não</h1>
-  <svg class="plot" id="pd" style="left:122px;top:250px" width="900" height="700"></svg>
-  <div class="card ice" style="left:1060px;top:250px;width:740px;height:700px;padding:36px 40px">
-    <p>Íris: <b>versicolor ou não</b>? <b class="math" style="white-space:nowrap">z = x₁ + 2x₂ − 4</b></p>
-    <p><b class="math">g(z) = 1</b> se <b class="math">z ≥ 0</b>, senão <b class="math">0</b></p>
-    <p class="frag" data-with=".gd1">−3 → −0,5: <b class="red">nada muda</b></p>
-    <p class="frag" data-with=".gd2">−0,1 → 0,1: <b class="red">pula</b> de 0 pra 1</p>
-    <p class="frag">Treinar = mexer em <b class="math">w</b> e <b class="math">b</b> <b>aos poucos</b>. Com degrau, não dá.</p>
-  </div>
-</section>
-
 <section class="slide" data-cap="Lembrete: a exponencial">
   <h1>Antes: lembrete da exponencial</h1>
   <div class="card ice" style="left:122px;top:250px;width:760px;height:700px;padding:34px 40px">
@@ -210,7 +257,7 @@
   <h1>Sigmoid: um degrau suave</h1>
   <div class="card mint" style="left:122px;top:250px;width:760px;height:700px;padding:34px 40px">
     <p class="math b" style="font-size:46px">σ(z) = 1 ÷ (1 + e⁻ᶻ)</p>
-    <p>Chance de ser versicolor:<br><b class="math">σ(x₁ + 2x₂ − 4)</b></p>
+    <p>Chance de ser setosa:<br><b class="math">σ(−x₁ − 2x₂ + 4)</b></p>
     <p class="math frag" data-with=".gs1">σ(0) = 1 ÷ 2 = <b>1/2</b> <span style="font-family:Arimo,Arial;font-size:26px" class="grayt">(na fronteira)</span></p>
     <p class="math frag" data-with=".gs3">σ(ln 2) = 1 ÷ (1 + ½) = <b class="green">2/3</b></p>
     <p class="math frag" data-with=".gs2">σ(−ln 2) = 1 ÷ (1 + 2) = <b class="red">1/3</b></p>
@@ -222,7 +269,7 @@
 <section class="slide" data-cap="Pausa: entre 0 e 1 é probabilidade?">
   <h1>Pausa para pensar</h1>
   <div class="card mint" style="left:122px;top:300px;width:1560px;height:230px">
-    <p style="font-size:42px">A sigmoid deu <b class="math">2/3</b>. É a <b>chance real</b> de ser versicolor?</p>
+    <p style="font-size:42px">A sigmoid deu <b class="math">2/3</b>. É a <b>chance real</b> de ser setosa?</p>
   </div>
   <div class="card ice frag" style="left:122px;top:580px;width:1560px;height:260px">
     <p style="font-size:40px"><b class="red">Não, só por isso.</b> Só depois de <b>conferir com dados</b> de flores de verdade.</p>
@@ -237,7 +284,7 @@
     <p class="math frag" data-with=".gh1">tanh(0) = <b>0</b></p>
     <p class="math frag" data-with=".gh2">tanh(ln 2) = (2 − ½) ÷ (2 + ½) = <b>3/5</b></p>
     <p class="math frag" data-with=".gh3">tanh(−ln 2) = <b class="red">−3/5</b></p>
-    <p class="frag">Ex.: sentimento de um comentário, de <b class="red">−1</b> (negativo) a <b class="green">+1</b> (positivo).</p>
+    <p class="frag">Se as classes forem <b class="green">+1</b> (setosa) e <b class="red">−1</b> (não), a tanh é a versão suave.</p>
   </div>
   <svg class="plot" id="ph" style="left:920px;top:250px" width="880" height="700"></svg>
 </section>
@@ -290,7 +337,7 @@
        padding:34px 58px;box-sizing:border-box;font-size:36px;font-weight:700;line-height:64px">
     • Neurônio: <span class="math">z = wx + b</span>, depois a ativação <span class="math">g(z)</span><br>
     • ReLU ≥ 0 · degrau 0 ou 1 · sigmoid (0, 1) · tanh (−1, 1)<br>
-    • Degrau não dá pra treinar aos poucos<br>
+    • Classificação: degrau decide, sigmoid dá “chance”<br>
     • Saturação nas pontas</div>
   <div style="position:absolute;left:118px;top:775px;width:1664px;text-align:center;font-size:44px;font-weight:700;color:var(--green)">No Moodle: lista de fixação da aula 08 · Próxima: softmax</div>
 </section>
@@ -407,7 +454,7 @@ function r6(){const th=V(t6), s=st6.x1+st6.x2, y=s>=th?1:0;
 t6.oninput=r6; r6();
 
 // 10 · degrau
-(()=>{const P=plot(svgEl('pd'),{xr:[-4,4],yr:[-0.35,1.45],ticksX:[-3,-2,-1,1,2,3],ticksY:[1],title:'degrau(z): versicolor (1) ou setosa (0)',xl:'z',yl:'saída'});
+(()=>{const P=plot(svgEl('pd'),{xr:[-4,4],yr:[-0.35,1.45],ticksX:[-3,-2,-1,1,2,3],ticksY:[1],title:'degrau(z): setosa (1) ou não (0)',xl:'z',yl:'saída'});
   P.draw({clip:degrau(P,0,1),top:`<g class="frag gd1">${P.pt(-3,0,RED,'z = −3',false,0,-24)}${P.pt(-0.5,0,RED,'z = −0,5',false,-24,-24)}${P.seg(-3,0.32,-0.5,0.32,RED,2,'')}${`<text x="${P.X(-1.75)}" y="${P.Y(0.4)}" font-size="22" font-weight="700" fill="${RED}" text-anchor="middle">mesma saída: 0</text>`}</g>
     <g class="frag gd2">${P.pt(-0.1,0,ORANGE,'−0,1',false,-20,44)}${P.pt(0.1,1,ORANGE,'0,1 → pulou pra 1',false,20,-18)}</g>`});})();
 // lembrete exponencial
@@ -453,13 +500,22 @@ t6.oninput=r6; r6();
   s+=circ(1420,260,44,'none',ORANGE,6);
   s+=txt(1420,610,'rede neural',26,GRAY,'middle',400);
   svgEl('rn').innerHTML=s;})();
-// íris: pétalas (comprimento × largura) e a reta z = 0
-(()=>{const P=plot(svgEl('pir'),{xr:[0,5.6],yr:[-0.15,2.2],ticksX:[1,2,3,4,5],ticksY:[0.5,1,1.5,2],title:'pétalas: setosa (azul) e versicolor (laranja)',xl:'x₁',yl:'x₂'});
+// íris: setosa × não setosa, pétalas
+(()=>{const P=plot(svgEl('pir'),{xr:[0,7.2],yr:[-0.15,2.8],ticksX:[1,2,3,4,5,6,7],ticksY:[0.5,1,1.5,2,2.5],title:'pétalas: setosa (azul) e não setosa (laranja)',xl:'x₁',yl:'x₂'});
   const se=[[1.4,.2],[1.3,.2],[1.5,.2],[1.4,.3],[1.7,.4],[1.5,.1],[1.6,.2],[1,.2],[1.9,.4],[1.5,.4],[1.2,.2],[1.6,.6]];
-  const ve=[[4.7,1.4],[4.5,1.5],[4.9,1.5],[4,1.3],[4.6,1.5],[3.3,1],[3.9,1.4],[3.5,1],[4.2,1.3],[4.4,1.4],[4.1,1],[3,1.1],[4.8,1.8],[3.6,1.3]];
+  const ou=[[4.7,1.4],[4.5,1.5],[4.9,1.5],[4,1.3],[4.6,1.5],[3.3,1],[3.9,1.4],[3.5,1],[4.2,1.3],[4.4,1.4],[4.1,1],[3,1.1],[6,2.5],[5.1,1.9],[5.9,2.1],[5.6,1.8],[5.8,2.2],[6.6,2.1],[4.5,1.7],[6.3,1.8],[6.1,2.5],[5.3,1.9]];
   const dot=(x,y,c)=>`<circle cx="${P.X(x)}" cy="${P.Y(y)}" r="9" fill="${c}" fill-opacity=".85"/>`;
-  P.draw({clip:`<g class="frag gi1">${P.curve(x=>(4-x)/2,0,5.6,GREEN,4,'10 8')}</g>`+se.map(p=>dot(...p,BLUE)).join('')+ve.map(p=>dot(...p,ORANGE)).join(''),
-    top:`<g class="frag gi1"><text x="${P.X(0.3)}" y="${P.Y(1.55)}" font-size="22" font-weight="700" fill="${GREEN}">z = 0</text></g>`});})();
+  P.draw({clip:`<g class="frag gi1">${P.curve(x=>(4-x)/2,0,7.2,GREEN,4,'10 8')}</g>`+se.map(p=>dot(...p,BLUE)).join('')+ou.map(p=>dot(...p,ORANGE)).join(''),
+    top:`<g class="frag gi1"><text x="${P.X(0.25)}" y="${P.Y(1.55)}" font-size="22" font-weight="700" fill="${GREEN}">z = 0</text></g>`+
+      `<g class="frag gi2">${P.pt(1.4,0.2,NAVY,'z = 2,2',false,-16,-26)}</g><g class="frag gi3">${P.pt(4.5,1.5,RED,'z = −3,5',false,16,40)}</g>`});})();
+// várias entradas, uma ativação
+(()=>{let s=arrowDefs+`<rect width="1720" height="520" rx="30" fill="#fff"/>`;
+  [[110,'x₁'],[260,'x₂'],[410,'x₃']].forEach(([y,t],i)=>{s+=circ(120,y,44,'#E7F6F7',BLUE)+txt(120,y+11,t,32)+arr(166,y,520,260+(y-260)*0.35,GRAY,3)+txt(330,y-12+(i-1)*8,`a${'₁₂₃'[i]}`,26,ORANGE);});
+  s+=`<rect x="525" y="180" width="520" height="160" rx="30" fill="#DEF4E8" stroke="${GREEN}" stroke-width="4"/>`+txt(785,255,'z = a₁x₁ + a₂x₂ + a₃x₃ + b',30)+txt(785,300,'um número só',24,GREEN,'middle',400);
+  s+=arr(1047,260,1150,260,GRAY,4)+`<rect x="1155" y="200" width="220" height="120" rx="30" fill="#FFE7D2" stroke="${ORANGE}" stroke-width="4"/>`+txt(1265,272,'g(z)',38);
+  s+=arr(1377,260,1480,260,GRAY,4)+txt(1490,272,'saída',32,NAVY,'start');
+  s+=txt(120,490,'várias entradas',24,GRAY,'middle',400)+txt(1265,360,'função de uma variável',24,ORANGE,'middle',400);
+  svgEl('pva').innerHTML=s;})();
 // 9 · sigmoid com o degrau por trás
 (()=>{const P=plot(svgEl('ps'),{xr:[-6,6],yr:[-0.15,1.15],ticksX:[-4,-2,2,4],ticksY:[0.5,1],title:'σ(z) (azul) e o degrau (cinza)',xl:'z',yl:'σ(z)'});
   P.draw({clip:degrau(P,0,1,'#c3ccc8',4)+P.curve(sig,-6,6,BLUE,6),
