@@ -60,7 +60,7 @@ São 40 aulas, divididas em três unidades. As datas serão definidas ao longo d
 | Aula | Data | Tema | Materiais |
 |:----:|:----:|:-----|:----------|
 | 28 | A definir | Extremos no intervalo e funções de duas entradas | [Apostila](materiais/apostila/aula-28.pdf) |
-| 29 | A definir | Superfícies e curvas de nível | [Apostila](materiais/apostila/aula-29.pdf) |
+| 29 | A definir | Superfícies e curvas de nível | [Apostila](materiais/apostila/aula-29.pdf) · [Slide](materiais/slides/aula-29.html) |
 | 30 | A definir | Derivadas parciais: uma variável por vez | [Apostila](materiais/apostila/aula-30.pdf) |
 | 31 | A definir | Gradiente: cálculo e direção | [Apostila](materiais/apostila/aula-31.pdf) |
 | 32 | A definir | Interpretar o gradiente num gráfico | [Apostila](materiais/apostila/aula-32.pdf) |
