@@ -31,7 +31,16 @@
   .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .12em;}
   .fr>span{line-height:1.2;padding:0 .2em;} .fr>span:first-child{border-bottom:3px solid currentColor;}
   sup{font-size:.62em;line-height:0;}
-  .frag{opacity:0;transition:opacity .35s;} .frag.shown{opacity:1;}
+  .wb{position:absolute;background:#fff;border:3px dashed #cfd8d3;border-radius:30px;overflow:hidden;}
+  .wb canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;user-select:none;}
+  .wb .tb{position:absolute;right:16px;top:14px;display:flex;gap:10px;align-items:center;z-index:2;user-select:none;}
+  .wb .tb span{display:inline-block;width:38px;height:38px;border-radius:50%;cursor:pointer;border:3px solid #fff;box-shadow:0 0 0 2px #cfd8d3;}
+  .wb .tb span.on{box-shadow:0 0 0 4px var(--navy);}
+  .wb .tb b{font:700 20px Arimo,Arial,sans-serif;color:var(--gray);cursor:pointer;padding:6px 10px;border-radius:10px;background:#f2f5f3;}
+  .wb .hint{position:absolute;left:24px;top:20px;font:20px Arimo,Arial,sans-serif;color:#b6bfc2;pointer-events:none;}
+  .frag{opacity:0;transition:opacity .35s;} .frag.shown{opacity:1;} .frag:not(.shown){pointer-events:none;}
+  .slide:has(.fq.shown) .wb{opacity:0;pointer-events:none;}
+  .gq0{transition:opacity .35s;} .slide:not(:has(.fq.shown)) .gq0{opacity:0;pointer-events:none;}
   .plot{position:absolute;}
   .ctl{position:absolute;font-size:28px;color:var(--ink);}
   .ctl label{display:block;margin:10px 0 4px;font-weight:700;}
@@ -74,15 +83,12 @@
 
 <section class="slide" data-cap="Comissão por meta">
   <h1>Comissão por meta</h1>
+  <div class="frag wb" id="wb1" style="left:920px;top:250px;width:880px;height:700px"></div>
   <div class="card ice" style="left:122px;top:250px;width:760px;height:700px;padding:34px 40px">
     <p><b class="math">x</b>: vendas do mês (mil R$)<br>Meta: <b>10 mil</b>. Comissão: <b>10%</b> do que passar.</p>
-    <p class="math b" style="font-size:46px">z = 0,1x − 1</p>
-    <p class="frag math" data-with=".gq1">x = 15: z = <b class="green">0,5</b> <span style="font-family:Arimo,Arial">→ R$ 500</span></p>
-    <p class="frag math" data-with=".gq2">x = 6: z = <b class="red">−0,4</b> <span style="font-family:Arimo,Arial">→ −R$ 400?!</span></p>
-    <p class="frag">Não bateu a meta e ainda leva <b class="red">desconto no salário</b>?</p>
-    <p class="frag">O justo: comissão <b>0</b>.</p>
+    <p class="frag fq math b" style="font-size:46px">z = 0,1x − 1</p>
   </div>
-  <svg class="plot" id="psol" style="left:920px;top:250px" width="880" height="700"></svg>
+  <svg class="plot gq0" id="psol" style="left:920px;top:250px" width="880" height="700"></svg>
 </section>
 
 <section class="slide" data-cap="ReLU: max(0, z)">
@@ -481,7 +487,7 @@ const arr=(x1,y1,x2,y2,c=GRAY,w=3)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="
 (()=>{const P=plot(svgEl('psol'),{xr:[0,21],yr:[-1.3,1.3],ticksX:[5,10,15,20],ticksY:[-1,-0.5,0.5,1],title:'z = 0,1x − 1 (mil R$)',xl:'x',yl:'comissão'});
   const neg=`<rect x="${P.X(0)}" y="${P.Y(0)}" width="${P.X(21)-P.X(0)}" height="${P.Y(-1.3)-P.Y(0)}" fill="${RED}" opacity=".07"/>`;
   P.draw({clip:neg+P.curve(x=>0.1*x-1,0,10,RED,6)+P.curve(x=>0.1*x-1,10,21,GREEN,6)+`<text x="${P.X(12)}" y="${P.Y(-1)}" font-size="22" fill="${RED}">desconto no salário?</text>`,
-    top:P.pt(10,0,NAVY,'meta',false,-14,-18)+`<g class="frag gq1">${P.pt(15,0.5,GREEN,'(15; 0,5)',false,-18,-14)}</g><g class="frag gq2">${P.pt(6,-0.4,RED,'(6; −0,4)',false,16,34)}</g>`});})();
+    top:P.pt(10,0,NAVY,'meta',false,-14,-18)});})();
 // comissão com a ReLU
 (()=>{const P=plot(svgEl('pcm'),{xr:[0,21],yr:[-1.3,1.3],ticksX:[5,10,15,20],ticksY:[-1,-0.5,0.5,1],title:'reta (tracejada) e ReLU(0,1x − 1) (verde)',xl:'x',yl:''});
   P.draw({clip:P.curve(x=>0.1*x-1,0,21,GRAY,3,'10 8')+P.curve(x=>relu(0.1*x-1),0,21,GREEN,6),
@@ -590,6 +596,42 @@ function r9(){const z=V(z9);document.getElementById('vz9').textContent=fmt(z);
 z9.oninput=r9; r9();
 
 document.querySelectorAll('input').forEach(el=>el.addEventListener('pointerup',()=>el.blur()));
+// ---------- quadro pra escrever com o mouse --------------------------------
+// traço suavizado (média móvel + curvas pelos pontos médios), desfazer com Ctrl+Z
+document.querySelectorAll('.wb').forEach(wb=>{
+  const W=wb.offsetWidth||+wb.style.width.replace('px',''), H=+wb.style.height.replace('px',''), S=2;
+  wb.innerHTML=`<canvas width="${W*S}" height="${H*S}"></canvas><div class="hint">rascunho</div><div class="tb">
+    <span data-c="${NAVY}" class="on" style="background:${NAVY}"></span><span data-c="${RED}" style="background:${RED}"></span>
+    <span data-c="${GREEN}" style="background:${GREEN}"></span><span data-c="${BLUE}" style="background:${BLUE}"></span>
+    <b data-a="borracha">borracha</b><b data-a="desfazer">desfazer</b><b data-a="limpar">limpar</b></div>`;
+  const cv=wb.querySelector('canvas'), ctx=cv.getContext('2d'); ctx.lineCap='round'; ctx.lineJoin='round';
+  let cor=NAVY, borr=false, tracos=[], atual=null;
+  const pos=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height];};
+  function desenha(t,ini=0){const p=t.p; if(!p.length) return;
+    ctx.globalCompositeOperation=t.borr?'destination-out':'source-over'; ctx.strokeStyle=t.c; ctx.fillStyle=t.c; ctx.lineWidth=t.w;
+    if(p.length<3){ctx.beginPath();ctx.arc(p[0][0],p[0][1],t.w/2,0,7);ctx.fill();return;}
+    ctx.beginPath(); const i0=Math.max(1,ini);
+    ctx.moveTo((p[i0-1][0]+p[i0][0])/2,(p[i0-1][1]+p[i0][1])/2);
+    for(let i=i0;i<p.length-1;i++) ctx.quadraticCurveTo(p[i][0],p[i][1],(p[i][0]+p[i+1][0])/2,(p[i][1]+p[i+1][1])/2);
+    ctx.stroke();}
+  function redesenha(){ctx.clearRect(0,0,cv.width,cv.height);tracos.forEach(t=>desenha(t));}
+  cv.addEventListener('pointerdown',e=>{if(e.button!==0) return; cv.setPointerCapture(e.pointerId);
+    const q=pos(e); atual={p:[q],s:[...q],c:cor,w:borr?60:9,borr}; tracos.push(atual); desenha(atual); e.preventDefault();});
+  cv.addEventListener('pointermove',e=>{if(!atual) return;
+    const ev=e.getCoalescedEvents?e.getCoalescedEvents():[e], n0=atual.p.length;
+    ev.forEach(k=>{const q=pos(k), s=atual.s; s[0]=s[0]*0.45+q[0]*0.55; s[1]=s[1]*0.45+q[1]*0.55;
+      const u=atual.p[atual.p.length-1]; if(Math.hypot(s[0]-u[0],s[1]-u[1])>1.5) atual.p.push([s[0],s[1]]);});
+    if(atual.p.length>2) desenha(atual,Math.max(1,n0-1));});
+  const fim=()=>{if(atual){atual.p.push([...atual.s]);redesenha();} atual=null;};
+  cv.addEventListener('pointerup',fim); cv.addEventListener('pointercancel',fim); cv.addEventListener('contextmenu',e=>e.preventDefault());
+  wb.querySelectorAll('.tb span').forEach(b=>b.onclick=()=>{cor=b.dataset.c;borr=false;
+    wb.querySelectorAll('.tb span').forEach(x=>x.classList.toggle('on',x===b));wb.querySelector('[data-a=borracha]').style.background='';});
+  wb.querySelector('[data-a=borracha]').onclick=e=>{borr=!borr;e.target.style.background=borr?'#ffd9b8':'';};
+  wb.querySelector('[data-a=desfazer]').onclick=()=>{tracos.pop();redesenha();};
+  wb.querySelector('[data-a=limpar]').onclick=()=>{tracos=[];redesenha();};
+  addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&wb.closest('.slide').classList.contains('on')){tracos.pop();redesenha();e.preventDefault();}});
+});
+
 // ---------- navegação ------------------------------------------------------
 let cur=0;
 function show(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>s.classList.toggle('on',k===cur));
