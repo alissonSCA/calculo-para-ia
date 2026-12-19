@@ -118,6 +118,17 @@
   </div>
 </section>
 
+<section class="slide" data-cap="Curiosidade: de onde vem o nome">
+  <h1>Curiosidade: de onde vem o nome?</h1>
+  <svg class="plot" id="bio" style="left:100px;top:270px" width="900" height="576" viewBox="0 0 1000 640"></svg>
+  <div class="card mint" style="left:1040px;top:250px;width:760px;height:700px;padding:36px 40px">
+    <p>Recebe sinais → junta → passou do <b>limiar</b>? <b>dispara</b>.</p>
+    <p class="frag"><b>1943</b> · McCulloch e Pitts: soma ≥ <b class="math">θ</b> → 1, senão 0.</p>
+    <p class="frag"><b>1958</b> · Rosenblatt: um <b>peso</b> por entrada, ajustável.</p>
+    <p class="frag">Inspiração, <b>não cópia</b>.</p>
+  </div>
+</section>
+
 <section class="slide" data-cap="Várias entradas, uma ativação">
   <h1>Várias entradas, uma só ativação</h1>
   <svg class="plot" id="pva" style="left:100px;top:240px" width="1720" height="520" viewBox="0 0 1720 520"></svg>
@@ -146,6 +157,19 @@
     <p class="frag math" style="font-size:32px;margin-top:26px">Comissão: w = 0,1, b = −1, g = ReLU</p>
         <p class="frag" style="font-size:32px">Próximas: outras <b>funções de ativação</b>.</p>
   </div>
+</section>
+
+<section class="slide" data-cap="Sem ativação, tudo vira reta">
+  <h1>E se não tivesse ativação?</h1>
+  <div class="card ice" style="left:122px;top:250px;width:760px;height:700px;padding:34px 40px">
+    <p>Dois neurônios <b>sem</b> ativação, a saída de um entra no outro:</p>
+    <p class="math" style="font-size:36px">x → <b>3x + 1</b> → <b>2·( ) + 4</b></p>
+    <p class="frag math b" data-with=".gl1" style="font-size:38px">2(3x + 1) + 4 = 6x + 6</p>
+    <p class="frag">Reta de reta é <b>reta</b>. Com mil neurônios: <b>ainda uma reta</b>.</p>
+    <p class="frag math" data-with=".gl2">Com ReLU no 1º: <b class="green">2·ReLU(3x + 1) + 4</b></p>
+    <p class="frag">A ativação <b>dobra</b> a reta. Por isso ela existe.</p>
+  </div>
+  <svg class="plot" id="plin" style="left:920px;top:250px" width="880" height="700"></svg>
 </section>
 
 <section class="slide" data-cap="Regressão e classificação">
@@ -202,52 +226,20 @@
     <p class="frag" data-with=".gi1"><b class="math">z &gt; 0</b>: setosa · <b class="math">z &lt; 0</b>: não</p>
     <p class="frag math" data-with=".gi2">(1,4; 0,2): z = <b class="green">2,2</b></p>
     <p class="frag math" data-with=".gi3">(4,5; 1,5): z = <b class="red">−3,5</b></p>
-    <p class="frag grayt" style="font-size:28px">Pesos negativos: pétala maior, menos cara de setosa.</p>
+    <p class="frag grayt" style="font-size:28px">Pesos já prontos (achar os pesos é o <b>treino</b>, outra aula). Negativos: pétala maior, menos cara de setosa.</p>
   </div>
   <svg class="plot" id="pir" style="left:940px;top:250px" width="860" height="700"></svg>
 </section>
 
-<section class="slide" data-cap="O degrau: tudo ou nada">
-  <h1>Degrau: setosa ou não</h1>
-  <svg class="plot" id="pd" style="left:122px;top:250px" width="900" height="700"></svg>
-  <div class="card ice" style="left:1060px;top:250px;width:740px;height:700px;padding:36px 40px">
-    <p>Pra dizer só <b>1 ou 0</b>, aplicamos o degrau em <b class="math">z</b>:</p>
-    <p><b class="math">g(z) = 1</b> se <b class="math">z ≥ 0</b>, senão <b class="math">0</b></p>
-    <p class="math">g(2,2) = 1 &nbsp;·&nbsp; g(−3,5) = 0</p>
-    <p class="frag" data-with=".gd1">−3 → −0,5: <b class="red">nada muda</b></p>
-    <p class="frag" data-with=".gd2">−0,1 → 0,1: <b class="red">pula</b> de 0 pra 1</p>
-    <p class="frag">Treinar = mexer em <b class="math">w</b> e <b class="math">b</b> <b>aos poucos</b>. Com degrau, não dá.</p>
+<section class="slide" data-cap="Queremos uma probabilidade">
+  <h1>Queremos a chance de ser setosa</h1>
+  <div class="card ice" style="left:122px;top:250px;width:760px;height:700px;padding:34px 40px">
+    <p>Chance é um número <b>entre 0 e 1</b>.</p>
+    <p class="frag" data-with=".gp1">Só a reta: <b class="math">z = −3,5</b>.<br>Chance negativa? <b class="red">Não existe.</b></p>
+    <p class="frag" data-with=".gp2">ReLU: <b class="math">ReLU(2,2) = 2,2</b>.<br>220%? <b class="red">Também não.</b></p>
+    <p class="frag">Precisamos de uma função que leve <b>qualquer z</b> pra dentro de <b class="math">(0, 1)</b>.</p>
   </div>
-</section>
-
-<section class="slide" data-cap="Curiosidade: de onde vem o nome">
-  <h1>Curiosidade: de onde vem o nome?</h1>
-  <svg class="plot" id="bio" style="left:100px;top:270px" width="900" height="576" viewBox="0 0 1000 640"></svg>
-  <div class="card mint" style="left:1040px;top:250px;width:760px;height:700px;padding:36px 40px">
-    <p>Recebe sinais → junta → passou do <b>limiar</b>? <b>dispara</b>.</p>
-    <p class="frag"><b>1943</b> · McCulloch e Pitts: soma ≥ <b class="math">θ</b> → 1, senão 0. <b>É o degrau!</b></p>
-    <p class="frag"><b>1958</b> · Rosenblatt: um <b>peso</b> por entrada, ajustável.</p>
-    <p class="frag">Inspiração, <b>não cópia</b>.</p>
-  </div>
-</section>
-
-<section class="slide" data-cap="Um neurônio que decide (interativo)">
-  <h1>Um neurônio que decide</h1>
-  <div class="card mint" style="left:122px;top:250px;width:640px;height:700px;padding:30px 36px">
-    <h3>Ligue as entradas</h3>
-    <div><span class="btn" id="bx1"></span><span class="btn" id="bx2"></span></div>
-    <div class="ctl" style="position:static;margin-top:26px">
-      <label>limiar θ: <span class="math" id="vt6"></span></label>
-      <input type="range" id="t6" min="0" max="3" step="0.01" value="1.5">
-    </div>
-    <p class="math" id="s6" style="font-size:32px;margin-top:22px"></p>
-    <div class="msg" id="m6"></div>
-  </div>
-  <svg class="plot" id="n6" style="left:800px;top:250px" width="460" height="700" viewBox="0 0 460 700"></svg>
-  <div class="card white" style="left:1290px;top:250px;width:510px;height:700px;padding:30px 30px">
-    <h3>Todas as combinações</h3>
-    <table class="r math" id="tb6" style="font-size:32px;width:100%"></table>
-  </div>
+  <svg class="plot" id="pq" style="left:920px;top:250px" width="880" height="700"></svg>
 </section>
 
 <section class="slide" data-cap="Lembrete: a exponencial">
@@ -261,26 +253,42 @@
   <svg class="plot" id="p4" style="left:920px;top:250px" width="880" height="700"></svg>
 </section>
 
-<section class="slide" data-cap="Sigmoid: um degrau suave">
-  <h1>Sigmoid: um degrau suave</h1>
+<section class="slide" data-cap="Sigmoid: probabilidade de ser setosa">
+  <h1>Sigmoid: a chance de ser setosa</h1>
   <div class="card mint" style="left:122px;top:250px;width:760px;height:700px;padding:34px 40px">
     <p class="math b" style="font-size:46px">σ(z) = 1 ÷ (1 + e⁻ᶻ)</p>
-    <p>Chance de ser setosa:<br><b class="math">σ(−x₁ − 2x₂ + 4)</b></p>
+    <p>P(setosa) = <b class="math">σ(−x₁ − 2x₂ + 4)</b></p>
     <p class="math frag" data-with=".gs1">σ(0) = 1 ÷ 2 = <b>1/2</b> <span style="font-family:Arimo,Arial;font-size:26px" class="grayt">(na fronteira)</span></p>
-    <p class="math frag" data-with=".gs3">σ(ln 2) = 1 ÷ (1 + ½) = <b class="green">2/3</b></p>
-    <p class="math frag" data-with=".gs2">σ(−ln 2) = 1 ÷ (1 + 2) = <b class="red">1/3</b></p>
-    <p class="frag">Entre 0 e 1. É o degrau <b>sem o pulo</b>.</p>
+    <p class="math frag" data-with=".gs2">σ(ln 2) = <b>2/3</b> · σ(−ln 2) = <b>1/3</b></p>
+    <p class="math frag" data-with=".gs3">(1,4; 0,2): σ(2,2) ≈ <b class="green">0,90</b></p>
+    <p class="math frag" data-with=".gs4">(4,5; 1,5): σ(−3,5) ≈ <b class="red">0,03</b></p>
+    <p class="frag">Sempre entre 0 e 1, <b>sem salto</b>.</p>
   </div>
   <svg class="plot" id="ps" style="left:920px;top:250px" width="880" height="700"></svg>
 </section>
 
-<section class="slide" data-cap="Pausa: entre 0 e 1 é probabilidade?">
+<section class="slide" data-cap="Mexa na flor (interativo)">
+  <h1>Mexa na flor</h1>
+  <div class="ctl" style="left:122px;top:235px;width:760px">
+    <label>comprimento da pétala x₁: <span class="math" id="vf1"></span> cm</label>
+    <input type="range" id="f1" min="0.5" max="7" step="0.01" value="1.4">
+  </div>
+  <div class="ctl" style="left:1000px;top:235px;width:760px">
+    <label>largura da pétala x₂: <span class="math" id="vf2"></span> cm</label>
+    <input type="range" id="f2" min="0" max="2.6" step="0.01" value="0.2">
+  </div>
+  <svg class="plot" id="pmf" style="left:110px;top:370px" width="840" height="500"></svg>
+  <svg class="plot" id="pms" style="left:970px;top:370px" width="840" height="500"></svg>
+  <div class="val math" id="mf" style="position:absolute;left:110px;top:885px;width:1700px;font-size:34px"></div>
+</section>
+
+<section class="slide" data-cap="Pausa: dá pra confiar no 0,90?">
   <h1>Pausa para pensar</h1>
   <div class="card mint" style="left:122px;top:300px;width:1560px;height:230px">
-    <p style="font-size:42px">A sigmoid deu <b class="math">2/3</b>. É a <b>chance real</b> de ser setosa?</p>
+    <p style="font-size:42px">A sigmoid deu <b class="math">0,90</b>. Dá pra confiar nesses 90%?</p>
   </div>
   <div class="card ice frag" style="left:122px;top:580px;width:1560px;height:260px">
-    <p style="font-size:40px"><b class="red">Não, só por isso.</b> Só depois de <b>conferir com dados</b> de flores de verdade.</p>
+    <p style="font-size:40px">Só se os <b>pesos forem bons</b>. Pesos ruins também dão um número entre 0 e 1. Por isso a gente <b>confere com dados</b>.</p>
   </div>
 </section>
 
@@ -288,11 +296,10 @@
   <h1>tanh: a sigmoid de −1 a 1</h1>
   <div class="card mint" style="left:122px;top:250px;width:760px;height:700px;padding:34px 40px">
     <p class="math b" style="font-size:44px">tanh(z) = 2·σ(2z) − 1</p>
-    <p class="math grayt" style="font-size:28px">= (eᶻ − e⁻ᶻ) ÷ (eᶻ + e⁻ᶻ)</p>
-    <p class="math frag" data-with=".gh1">tanh(0) = <b>0</b></p>
-    <p class="math frag" data-with=".gh2">tanh(ln 2) = (2 − ½) ÷ (2 + ½) = <b>3/5</b></p>
-    <p class="math frag" data-with=".gh3">tanh(−ln 2) = <b class="red">−3/5</b></p>
-    <p class="frag">Se as classes forem <b class="green">+1</b> (setosa) e <b class="red">−1</b> (não), a tanh é a versão suave.</p>
+    <p>A sigmoid <b>esticada</b> pra (−1, 1) e mais <b>inclinada</b>.</p>
+    <p class="frag" data-with=".gh1"><b>Centrada no 0</b>: sai positivo e negativo. Só positivo (σ) deixa o treino em zigue-zague.</p>
+    <p class="frag" data-with=".gh2"><b>Inclinação 1</b> no zero (σ: só <b class="math">1/4</b>). O sinal se perde menos de neurônio em neurônio.</p>
+    <p class="frag">Hoje a <b>ReLU</b> domina. A tanh segue em redes de sequência (LSTM, GRU).</p>
   </div>
   <svg class="plot" id="ph" style="left:920px;top:250px" width="880" height="700"></svg>
 </section>
@@ -304,6 +311,7 @@
     <p class="frag math" data-with=".gt1">z: 0 → 2<br>σ: 0,5 → 0,88 <b class="green" style="font-family:Arimo,Arial">muda bastante</b></p>
     <p class="frag math" data-with=".gt2">z: 4 → 6<br>σ: 0,982 → 0,998 <b class="red" style="font-family:Arimo,Arial">quase nada</b></p>
     <p class="frag">A curva <b>achata</b> perto de 0 e de 1.</p>
+    <p class="frag">Medir essa inclinação em cada ponto é a <b>derivada</b>: aula 24.</p>
   </div>
 </section>
 
@@ -343,11 +351,11 @@
        color:#fff;font-size:37px;font-weight:700;line-height:92px;padding-left:46px;box-sizing:border-box">RECAPITULANDO</div>
   <div style="position:absolute;left:118px;top:420px;width:1664px;height:320px;background:var(--mint);border-radius:40px;
        padding:34px 58px;box-sizing:border-box;font-size:36px;font-weight:700;line-height:64px">
-    • Neurônio: <span class="math">z = wx + b</span>, depois a ativação <span class="math">g(z)</span><br>
-    • ReLU ≥ 0 · degrau 0 ou 1 · sigmoid (0, 1) · tanh (−1, 1)<br>
-    • Classificação: degrau decide, sigmoid dá “chance”<br>
-    • Saturação nas pontas</div>
-  <div style="position:absolute;left:118px;top:775px;width:1664px;text-align:center;font-size:44px;font-weight:700;color:var(--green)">No Moodle: lista de fixação da aula 08 · Próxima: softmax</div>
+    • Neurônio: <span class="math">z = w₁x₁ + … + b</span>, depois a ativação <span class="math">g(z)</span><br>
+    • Sem ativação, a rede toda é só uma reta<br>
+    • ReLU ≥ 0 · sigmoid (0, 1) = chance · tanh (−1, 1)<br>
+    • Saturação nas pontas (derivada: aula 24)</div>
+  <div style="position:absolute;left:118px;top:775px;width:1664px;text-align:center;font-size:44px;font-weight:700;color:var(--green)">No Moodle: lista de fixação da aula 08 · Próxima: softmax (as 3 íris)</div>
 </section>
 
 </div>
@@ -411,13 +419,6 @@ function plot(svg,{xr=[-3,3],yr=[-1,5],ticksX=[],ticksY=[],title='',xl='x',yl='y
 
 const relu=z=>Math.max(0,z), sig=z=>1/(1+Math.exp(-z)), th=z=>Math.tanh(z), L2=Math.log(2);
 const hl=(P,y,c,lab)=>P.seg(P.xr[0],y,P.xr[1],y,c,2,'8 8')+(lab?`<text x="${P.X(P.xr[1])-8}" y="${P.Y(y)-8}" text-anchor="end" font-size="20" fill="${c}">${lab}</text>`:'');
-const step=z=>z>=0?1:0;
-// desenha um degrau que liga em xs (dir=+1: liga à direita; −1: à esquerda)
-function degrau(P,xs,dir,c=GREEN,w=6){const [a,b]=P.xr;
-  const L=dir>0?0:1,R=dir>0?1:0, x=Math.max(a,Math.min(b,xs));
-  let s=P.seg(a,L,x,L,c,w,'')+P.seg(x,R,b,R,c,w,'');
-  if(xs>a&&xs<b) s+=P.seg(x,0,x,1,c,2,'4 6')+P.pt(x,1,c,'',false)+P.pt(x,0,c,'',true);
-  return s;}
 const svgEl=id=>document.getElementById(id);
 const circ=(x,y,r,f,s='#fff',w=4,extra='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${s}" stroke-width="${w}" ${extra}/>`;
 const txt=(x,y,t,sz=26,c=NAVY,anc='middle',wt=700)=>`<text x="${x}" y="${y}" font-size="${sz}" font-weight="${wt}" fill="${c}" text-anchor="${anc}">${t}</text>`;
@@ -438,33 +439,6 @@ const arr=(x1,y1,x2,y2,c=GRAY,w=3)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="
   s+=`<g class="gb4">${circ(860,sy,100,'none',RED,5)}${txt(860,sy+140,'sinapses',28,RED)}</g>`;
   svgEl('bio').innerHTML=`<defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${RED}"/></marker></defs>`+s;})();
 
-// 6 · interativo: neurônio com limiar
-const st6={x1:1,x2:0}, t6=svgEl('t6');
-function r6(){const th=V(t6), s=st6.x1+st6.x2, y=s>=th?1:0;
-  svgEl('vt6').textContent=fmt(th);
-  ['x1','x2'].forEach((k,i)=>{const b=svgEl('b'+k);b.textContent=`x${'₁₂'[i]} = ${st6[k]}`;b.classList.toggle('full',!!st6[k]);});
-  svgEl('s6').innerHTML=`soma = ${st6.x1} + ${st6.x2} = <b>${s}</b><br>${s} ≥ ${fmt(th)}? → y = <b class="${y?'green':'red'}">${y}</b>`;
-  const m= th<=0?'Com θ = 0, dispara sempre, até com tudo desligado.'
-         : th<=1?'Funciona como um <span class="green">OU</span>: dispara se <b>pelo menos uma</b> entrada estiver ligada.'
-         : th<=2?'Funciona como um <span class="green">E</span>: só dispara com <b>as duas</b> ligadas.'
-         : '<span class="red">Nunca dispara</span>: a soma máxima é 2.';
-  svgEl('m6').innerHTML=m;
-  let g=arrowDefs+`<rect width="460" height="700" rx="30" fill="#fff"/>`;
-  [[230,'x1'],[470,'x2']].forEach(([yy,k],i)=>{g+=arr(112,yy,262,350+(yy-350)*0.45,st6[k]?GREEN:GRAY,st6[k]?6:3)+circ(75,yy,38,st6[k]?GREEN:'#fff',st6[k]?GREEN:GRAY)+txt(75,yy+10,String(st6[k]),30,st6[k]?'#fff':GRAY);});
-  g+=circ(280,350,82,y?GREEN:'#F0F2F1',y?GREEN:GRAY,5)+txt(280,340,'soma '+s,26,y?'#fff':NAVY)+txt(280,378,'≥ '+fmt(th)+'?',24,y?'#fff':NAVY,'middle',400);
-  g+=txt(280,500,y?'disparou!':'não disparou',28,y?GREEN:RED)+txt(280,170,'neurônio',24,GRAY,'middle',400);
-  svgEl('n6').innerHTML=g;
-  let tb='<tr><th>x₁</th><th>x₂</th><th>soma</th><th>y</th></tr>';
-  [[0,0],[0,1],[1,0],[1,1]].forEach(([a,b])=>{const ss=a+b,yy=ss>=th?1:0,on=a==st6.x1&&b==st6.x2;
-    tb+=`<tr style="${on?'background:var(--peach)':''}"><td>${a}</td><td>${b}</td><td>${ss}</td><td class="${yy?'green':'red'}"><b>${yy}</b></td></tr>`;});
-  svgEl('tb6').innerHTML=tb;}
-['x1','x2'].forEach(k=>svgEl('b'+k).onclick=()=>{st6[k]=1-st6[k];r6();});
-t6.oninput=r6; r6();
-
-// 10 · degrau
-(()=>{const P=plot(svgEl('pd'),{xr:[-4,4],yr:[-0.35,1.45],ticksX:[-3,-2,-1,1,2,3],ticksY:[1],title:'degrau(z): setosa (1) ou não (0)',xl:'z',yl:'saída'});
-  P.draw({clip:degrau(P,0,1),top:`<g class="frag gd1">${P.pt(-3,0,RED,'z = −3',false,0,-24)}${P.pt(-0.5,0,RED,'z = −0,5',false,-24,-24)}${P.seg(-3,0.32,-0.5,0.32,RED,2,'')}${`<text x="${P.X(-1.75)}" y="${P.Y(0.4)}" font-size="22" font-weight="700" fill="${RED}" text-anchor="middle">mesma saída: 0</text>`}</g>
-    <g class="frag gd2">${P.pt(-0.1,0,ORANGE,'−0,1',false,-20,44)}${P.pt(0.1,1,ORANGE,'0,1 → pulou pra 1',false,20,-18)}</g>`});})();
 // lembrete exponencial
 (()=>{const P=plot(document.getElementById('p4'),{xr:[-3,3],yr:[-1.4,8],ticksX:[-2,-1,1,2],ticksY:[1,2,4,6],title:'eᶻ (verde) e e⁻ᶻ (laranja)',xl:'z',yl:''});
   P.draw({clip:P.curve(Math.exp,-3,3,GREEN,5)+P.curve(z=>Math.exp(-z),-3,3,ORANGE,5),
@@ -524,14 +498,45 @@ t6.oninput=r6; r6();
   s+=arr(1377,260,1480,260,GRAY,4)+txt(1490,272,'saída',32,NAVY,'start');
   s+=txt(120,490,'várias entradas',24,GRAY,'middle',400)+txt(1265,360,'função de uma variável',24,ORANGE,'middle',400);
   svgEl('pva').innerHTML=s;})();
-// 9 · sigmoid com o degrau por trás
-(()=>{const P=plot(svgEl('ps'),{xr:[-6,6],yr:[-0.15,1.15],ticksX:[-4,-2,2,4],ticksY:[0.5,1],title:'σ(z) (azul) e o degrau (cinza)',xl:'z',yl:'σ(z)'});
-  P.draw({clip:degrau(P,0,1,'#c3ccc8',4)+P.curve(sig,-6,6,BLUE,6),
-    top:`<g class="frag gs1">${P.pt(0,0.5,NAVY,'(0, 1/2)',false,16,30)}</g><g class="frag gs2">${P.pt(-L2,1/3,NAVY,'(−ln 2, 1/3)',false,-16,-14)}</g><g class="frag gs3">${P.pt(L2,2/3,NAVY,'(ln 2, 2/3)',false,18,30)}</g>`});})();
-// 11 · tanh com a sigmoid por trás
-(()=>{const P=plot(svgEl('ph'),{xr:[-4,4],yr:[-1.3,1.3],ticksX:[-3,-2,-1,1,2,3],ticksY:[-1,-0.5,0.5,1],title:'tanh(z) (laranja) e σ(z) (azul tracejada)',xl:'z',yl:''});
-  P.draw({clip:hl(P,1,GRAY,'teto 1')+hl(P,-1,GRAY,'chão −1')+P.curve(sig,-4,4,BLUE,3,'10 8')+P.curve(th,-4,4,ORANGE,6),
-    top:`<g class="frag gh1">${P.pt(0,0,NAVY,'(0, 0)',false,16,30)}</g><g class="frag gh2">${P.pt(L2,0.6,NAVY,'(ln 2, 3/5)',false,16,40)}</g><g class="frag gh3">${P.pt(-L2,-0.6,RED,'(−ln 2, −3/5)',false,-16,-14)}</g>`});})();
+// sigmoid: chance de ser setosa
+(()=>{const P=plot(svgEl('ps'),{xr:[-6,6],yr:[-0.15,1.15],ticksX:[-4,-2,2,4],ticksY:[0.5,1],title:'σ(z): chance de ser setosa',xl:'z',yl:'σ(z)'});
+  P.draw({clip:hl(P,1,GRAY,'1')+hl(P,0,GRAY)+P.curve(sig,-6,6,BLUE,6),
+    top:`<g class="frag gs1">${P.pt(0,0.5,NAVY,'(0, 1/2)',false,16,30)}</g><g class="frag gs2">${P.pt(-L2,1/3,NAVY,'',false)}${P.pt(L2,2/3,NAVY,'',false)}</g>`+
+      `<g class="frag gs3">${P.pt(2.2,sig(2.2),GREEN,'0,90',false,16,36)}</g><g class="frag gs4">${P.pt(-3.5,sig(-3.5),RED,'0,03',false,-8,-22)}</g>`});})();
+// tanh com a sigmoid por trás e as inclinações no zero
+(()=>{const P=plot(svgEl('ph'),{xr:[-4,4],yr:[-1.3,1.3],ticksX:[-3,-2,-1,1,2,3],ticksY:[-1,-0.5,0.5,1],title:'tanh(z) (laranja) e σ(z) (azul)',xl:'z',yl:''});
+  P.draw({clip:hl(P,1,GRAY,'1')+hl(P,-1,GRAY,'−1')+P.curve(sig,-4,4,BLUE,4)+P.curve(th,-4,4,ORANGE,6)+
+      `<g class="frag gh2">${P.curve(z=>z,-1.2,1.2,ORANGE,3,'10 8')}${P.curve(z=>0.5+z/4,-3.5,3.5,BLUE,3,'10 8')}</g>`,
+    top:`<g class="frag gh1">${P.pt(0,0,NAVY,'0',false,16,30)}${P.pt(0,0.5,BLUE,'1/2',false,-16,-14)}</g>`+
+      `<g class="frag gh2"><text x="${P.X(1.25)}" y="${P.Y(1.18)}" font-size="22" font-weight="700" fill="${ORANGE}">inclinação 1</text><text x="${P.X(1.9)}" y="${P.Y(0.5)}" font-size="22" font-weight="700" fill="${BLUE}">inclinação 1/4</text></g>`});})();
+// sem ativação: reta de reta é reta
+(()=>{const P=plot(svgEl('plin'),{xr:[-2,1.5],yr:[-7,16],ticksX:[-2,-1,1],ticksY:[-5,5,10,15],title:'6x + 6 (cinza) e 2·ReLU(3x + 1) + 4 (verde)',xl:'x',yl:''});
+  P.draw({clip:`<g class="frag gl1">${P.curve(x=>6*x+6,-2,1.5,GRAY,5)}</g><g class="frag gl2">${P.curve(x=>2*relu(3*x+1)+4,-2,1.5,GREEN,7)}</g>`,
+    top:`<g class="frag gl2">${P.pt(-1/3,4,GREEN,'dobra aqui',false,-16,-18)}</g>`});})();
+// queremos uma probabilidade: a faixa (0, 1)
+(()=>{const P=plot(svgEl('pq'),{xr:[-5,5],yr:[-4,3.5],ticksX:[-4,-2,2,4],ticksY:[-3,-2,-1,1,2,3],title:'chance mora na faixa verde',xl:'z',yl:''});
+  const faixa=`<rect x="${P.X(-5)}" y="${P.Y(1)}" width="${P.X(5)-P.X(-5)}" height="${P.Y(0)-P.Y(1)}" fill="${GREEN}" opacity=".16"/>`;
+  P.draw({clip:faixa+hl(P,1,GREEN)+`<g class="frag gp1">${P.curve(z=>z,-5,5,GRAY,5)}</g><g class="frag gp2">${P.curve(relu,-5,5,ORANGE,6)}</g>`,
+    top:`<text x="${P.X(-4.8)}" y="${P.Y(0.62)}" font-size="22" font-weight="700" fill="${GREEN}">entre 0 e 1</text>`+
+      `<g class="frag gp1">${P.pt(-3.5,-3.5,RED,'z = −3,5',false,16,6)}</g><g class="frag gp2">${P.pt(2.2,2.2,RED,'ReLU = 2,2',false,-16,-16)}</g>`});})();
+// interativo: mexa na flor
+(()=>{const f1=svgEl('f1'),f2=svgEl('f2');
+  const A=plot(svgEl('pmf'),{xr:[0,7.2],yr:[-0.15,2.8],ticksX:[1,2,3,4,5,6,7],ticksY:[1,2],title:'pétala (fundo: chance de setosa)',xl:'x₁',yl:'x₂'});
+  const B=plot(svgEl('pms'),{xr:[-9,5],yr:[-0.15,1.15],ticksX:[-8,-6,-4,-2,2,4],ticksY:[0.5,1],title:'σ(z)',xl:'z',yl:''});
+  const se=[[1.4,.2],[1.3,.2],[1.5,.2],[1.4,.3],[1.7,.4],[1.5,.1],[1.6,.2],[1,.2],[1.9,.4],[1.5,.4],[1.2,.2],[1.6,.6]];
+  const ou=[[4.7,1.4],[4.5,1.5],[4.9,1.5],[4,1.3],[4.6,1.5],[3.3,1],[3.9,1.4],[3.5,1],[4.2,1.3],[4.4,1.4],[4.1,1],[3,1.1],[6,2.5],[5.1,1.9],[5.9,2.1],[5.6,1.8],[5.8,2.2],[6.6,2.1],[4.5,1.7],[6.3,1.8],[6.1,2.5],[5.3,1.9]];
+  let bg='';const dx=0.2,dy=0.1;
+  for(let x=0;x<7.2;x+=dx)for(let y=-0.15;y<2.8;y+=dy){const s=sig(-(x+dx/2)-2*(y+dy/2)+4);
+    bg+=`<rect x="${A.X(x)}" y="${A.Y(y+dy)}" width="${A.X(x+dx)-A.X(x)+0.5}" height="${A.Y(y)-A.Y(y+dy)+0.5}" fill="${BLUE}" opacity="${(0.32*s).toFixed(3)}"/>`;}
+  const dot=(x,y,c)=>`<circle cx="${A.X(x)}" cy="${A.Y(y)}" r="7" fill="${c}" fill-opacity=".8"/>`;
+  bg+=A.curve(x=>(4-x)/2,0,7.2,GREEN,3,'10 8')+se.map(p=>dot(...p,BLUE)).join('')+ou.map(p=>dot(...p,ORANGE)).join('');
+  function r(){const x1=Math.round(+f1.value*10)/10,x2=Math.round(+f2.value*10)/10,z=-x1-2*x2+4,s=sig(z);
+    svgEl('vf1').textContent=fmt(x1);svgEl('vf2').textContent=fmt(x2);
+    A.draw({clip:bg,top:`<circle cx="${A.X(x1)}" cy="${A.Y(x2)}" r="16" fill="none" stroke="${NAVY}" stroke-width="5"/><circle cx="${A.X(x1)}" cy="${A.Y(x2)}" r="5" fill="${NAVY}"/>`});
+    B.draw({clip:hl(B,1,GRAY)+hl(B,0,GRAY)+B.curve(sig,-9,5,BLUE,5)+B.seg(z,0,z,s,GRAY,2,'6 6'),top:B.pt(z,s,s>=0.5?GREEN:RED)});
+    const pc=Math.round(s*100), pt=pc>=100?'≈ 100%':pc<=0?'≈ 0%':pc+'%';
+    svgEl('mf').innerHTML=`z = −${fmt(x1)} − 2·${fmt(x2)} + 4 = <b>${fmt(z)}</b> &nbsp;→&nbsp; chance de setosa: <b style="color:${s>=0.5?GREEN:RED}">${pt}</b>`;}
+  f1.oninput=r;f2.oninput=r;r();})();
 // interativo: a mesma entrada nas três
 const P9=[['p9a',relu,[-1,6.4],[2,4,6],GREEN,'ReLU(z)'],['p9b',sig,[-0.15,1.15],[0.5,1],BLUE,'σ(z)'],['p9c',th,[-1.3,1.3],[-1,1],ORANGE,'tanh(z)']]
   .map(([id,f,yr,ty,c,t])=>({P:plot(document.getElementById(id),{xr:[-6,6],yr,ticksX:[-4,-2,2,4],ticksY:ty,title:t,xl:'z',yl:''}),f,c,t,id}));
