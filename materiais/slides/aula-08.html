@@ -112,13 +112,10 @@
 
 <section class="slide" data-cap="É assim que funciona um neurônio">
   <h1>É assim que funciona um neurônio</h1>
-  <div class="card ice" style="left:122px;top:250px;width:800px;height:700px;padding:40px 44px">
-    <p style="font-size:38px">Reta → função na saída<br>= <b class="green">um neurônio</b> de uma <b>rede neural</b></p>
-    <p class="frag" style="font-size:36px">Rede: a saída de um neurônio vira a entrada de outro.</p>
-    <p class="frag" data-with=".gn9" style="font-size:36px">Cada bolinha faz uma conta como a da comissão.</p>
-    <p class="frag grayt" style="font-size:30px">Como treinar uma rede: outra disciplina. Aqui, o foco é a função.</p>
+  <svg class="plot" id="rn" style="left:100px;top:230px" width="1720" height="640" viewBox="0 0 1720 640"></svg>
+  <div style="position:absolute;left:122px;top:880px;width:1680px;font-size:34px;color:var(--ink)">
+    <span class="frag"><b>Rede neural</b>: muitos neurônios assim, a saída de um vira a entrada do outro.</span>
   </div>
-  <svg class="plot" id="rn" style="left:960px;top:250px" width="840" height="700"></svg>
 </section>
 
 <section class="slide" data-cap="Os nomes usados nas redes neurais">
@@ -423,14 +420,26 @@ t6.oninput=r6; r6();
 (()=>{const P=plot(document.getElementById('p3'),{xr:[-4,4],yr:[-1,4.4],ticksX:[-3,-2,-1,1,2,3],ticksY:[1,2,3,4],title:'ReLU(z) = max(0, z)',xl:'z',yl:'saída'});
   P.draw({clip:P.curve(relu,-4,4,GREEN,6),
     top:`<g class="frag gr1">${P.pt(-2,0,RED,'(−2, 0)',false,-14,-18)}</g><g class="frag gr2">${P.pt(0,0,NAVY,'(0, 0)',false,16,36)}</g><g class="frag gr3">${P.pt(3,3,GREEN,'(3, 3)',false,-16,-14)}</g>`});})();
-// 2 · rede pequena
-(()=>{const L=[[150,[200,350,500]],[420,[130,280,430,580]],[690,[275,425]]];let s=`<rect width="840" height="700" rx="30" fill="#fff"/>`;
+// 5 · um neurônio ampliado + a rede
+(()=>{let s=arrowDefs+`<rect width="1720" height="640" rx="30" fill="#fff"/>`;
+  // neurônio ampliado (esquerda)
+  s+=txt(90,70,'um neurônio',28,ORANGE,'start');
+  s+=circ(110,330,46,'#E7F6F7',BLUE)+txt(110,342,'x',34)+txt(110,410,'vendas',22,GRAY,'middle',400);
+  s+=arr(158,330,262,330,GRAY,4);
+  s+=`<rect x="270" y="215" width="560" height="230" rx="115" fill="#F7FBF8" stroke="${ORANGE}" stroke-width="6"/>`;
+  s+=`<line x1="560" y1="230" x2="560" y2="430" stroke="#cfd8d3" stroke-width="3" stroke-dasharray="8 8"/>`;
+  s+=txt(420,320,'z = 0,1x − 1',32,NAVY)+txt(420,370,'reta',24,GREEN,'middle',400);
+  s+=txt(695,320,'ReLU(z)',32,NAVY)+txt(695,370,'ativação',24,ORANGE,'middle',400);
+  s+=arr(832,330,930,330,GRAY,4)+txt(940,342,'comissão',30,NAVY,'start');
+  // rede (direita)
+  s+=`<path d="M830 225 C 1000 120, 1300 60, 1400 220" fill="none" stroke="${ORANGE}" stroke-width="3" stroke-dasharray="10 8"/>`;
+  s+=`<path d="M830 435 C 1000 520, 1180 560, 1395 295" fill="none" stroke="${ORANGE}" stroke-width="3" stroke-dasharray="10 8"/>`;
+  const L=[[1220,[180,330,480]],[1420,[120,260,400,540]],[1610,[260,400]]];
   for(let i=0;i<2;i++)L[i][1].forEach(y0=>L[i+1][1].forEach(y1=>s+=`<line x1="${L[i][0]}" y1="${y0}" x2="${L[i+1][0]}" y2="${y1}" stroke="#cfd8d3" stroke-width="3"/>`));
-  L.forEach(([x,ys],i)=>ys.forEach(y=>s+=circ(x,y,38,[ '#E7F6F7','#DEF4E8','#FFE7D2'][i],[BLUE,GREEN,ORANGE][i],4)));
-  s+=txt(150,640,'entradas',24,GRAY,'middle',400)+txt(420,660,'neurônios',24,GRAY,'middle',400)+txt(690,640,'saídas',24,GRAY,'middle',400);
-  s+=`<g class="frag gn9">${circ(420,280,56,'none',ORANGE,7)}${txt(500,215,'um neurônio',26,ORANGE,'start')}</g>`;
+  L.forEach(([x,ys],i)=>ys.forEach(y=>s+=circ(x,y,30,['#E7F6F7','#DEF4E8','#FFE7D2'][i],[BLUE,GREEN,ORANGE][i],4)));
+  s+=circ(1420,260,44,'none',ORANGE,6);
+  s+=txt(1420,610,'rede neural',26,GRAY,'middle',400);
   svgEl('rn').innerHTML=s;})();
-
 // 9 · sigmoid com o degrau por trás
 (()=>{const P=plot(svgEl('ps'),{xr:[-6,6],yr:[-0.15,1.15],ticksX:[-4,-2,2,4],ticksY:[0.5,1],title:'σ(z) (azul) e o degrau (cinza)',xl:'z',yl:'σ(z)'});
   P.draw({clip:degrau(P,0,1,'#c3ccc8',4)+P.curve(sig,-6,6,BLUE,6),
