@@ -68,48 +68,93 @@
   <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHkAAABlCAYAAABp7kypAAAWfmNhQlgAABZ+anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFlhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOjg4NmMzZTE4LWVjOGItNGViOS04OGM2LWVjMjNjNmVjZjdmMwAAAAOTanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuGp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNolZis1WKXM/yD10fLBho//wAAAGxjYm9yo2lkYzpmb3JtYXRpaW1hZ2UvcG5namluc3RhbmNlSUR4LHhtcDppaWQ6MTZhN2M0OTUtNmM4ZC00ODhjLTlmMDctY2FkMjk0Y2YyYzUybHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaIexyJFKqHm4JNbiqf3PCjsAAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIL4vphMFmwolAelw+7Ay9EGb/bScLAn3cJV8tITtxCHspGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2gfHB3pIA03WWe798E3Xk/sAAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTQAAAAAAAAAAAAAAAABkaGFzaFggkGPrq9zsuNQ8FlvUGckiAzZRyrx7i5wdwdVhAtSwng5kbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQYIWZsZW5ndGgZFooAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYTo4ODZjM2UxOC1lYzhiLTRlYjktODhjNi1lYzIzYzZlY2Y3ZjMvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDplNTMxN2M1OC1jN2E2LTQwNGMtYTA2Yi1mNjZhY2RkOGI1MGZyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggvi+mEwWbCiUB6XD7sDL0QZv9tJwsCfdwlXy0hO3EIeyiY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIPKptZ6tFEHwL2vZSio33qkfAwIm8faa3Q5ZqN+7v1n1omN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYIAds/WNWy9mPgVKqZb3b8i1Gy9Mav9tpE3wUr/bBp/0idGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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" style="position:absolute;left:1660px;top:714px;width:137px;height:121px;object-fit:contain">
 </section>
 
-<!-- 2 · voltando à loja -->
-<section class="slide" data-cap="Voltando à loja">
-  <h1>Voltando à loja</h1>
+<!-- 2 · voltando aos pedidos -->
+<section class="slide" data-cap="Voltando aos pedidos">
+  <h1>Voltando à loja: os pedidos</h1>
   <div class="card ice" style="left:122px;top:250px;width:760px;height:700px;padding:30px 40px">
-    <p style="font-size:30px">O <b class="math">x</b> de sempre: quanto a loja gasta em <b>anúncios</b> (centenas de reais). Agora a pergunta é o <b>lucro</b> da campanha:</p>
-    <p class="math b" style="font-size:40px">L(x) = 2x − 6</p>
-    <p class="frag" data-with=".gl1" style="font-size:30px">x = 5: <b class="math">L = 10 − 6 = <span class="green">4</span></b>, lucro de R$ 400.</p>
-    <p class="frag" data-with=".gl2" style="font-size:30px">x = 1: <b class="math">L = 2 − 6 = <span class="red">−4</span></b>, prejuízo: o anúncio <b>custa mais do que traz</b>.</p>
-    <p class="frag" style="font-size:30px">Às vezes não queremos o número, queremos uma <b>decisão</b>: <b>“vale a pena investir?”</b></p>
-    <p class="frag" style="font-size:30px">Ideia: <b>depois</b> da reta, passar o resultado por uma <b class="green">regra</b>.</p>
+    <p style="font-size:30px">O modelo da aula 2:</p>
+    <p class="math b" style="font-size:42px">ŷ(x) = 2x + 10</p>
+    <p style="font-size:30px"><b class="math">x</b>: quanto a loja gasta em <b>anúncios</b> (centenas de reais)<br><b class="math">ŷ</b>: <b>pedidos</b> previstos</p>
+    <p class="math frag" data-with=".gp1" style="font-size:30px">ŷ(0) = 10 &nbsp;<span style="font-family:Arimo,Arial">pedidos sem anunciar</span></p>
+    <p class="math frag" data-with=".gp2" style="font-size:30px">ŷ(3) = 16 &nbsp;<span style="font-family:Arimo,Arial">pedidos com R$ 300 em anúncios</span></p>
+    <p class="frag" style="font-size:30px">Mas o dono da loja quer saber outra coisa: <b>vale a pena</b> gastar com anúncio?</p>
   </div>
-  <svg class="plot" id="pl2" style="left:920px;top:250px" width="880" height="700"></svg>
+  <svg class="plot" id="pp" style="left:920px;top:250px" width="880" height="700"></svg>
 </section>
 
-<!-- 3 · conta + regra = neurônio -->
-<section class="slide" data-cap="Uma conta e uma regra: o neurônio">
-  <h1>Uma conta e uma regra: o neurônio</h1>
-  <div class="flow" style="left:122px;top:255px">
-    <div class="bx" style="background:var(--ice)">x<br><span style="font-size:22px;font-weight:400">entrada</span></div><div class="ar">→</div>
-    <div class="bx math" style="background:var(--mint)">z = w·x + b<br><span style="font-size:22px;font-weight:400;font-family:Arimo,Arial">conta linear</span></div><div class="ar">→</div>
-    <div class="bx math" style="background:var(--peach)">g(z)<br><span style="font-size:22px;font-weight:400;font-family:Arimo,Arial">regra</span></div><div class="ar">→</div>
-    <div class="bx" style="background:#fff;border:2px solid #eef1ef">saída</div>
+<!-- 3 · dos pedidos ao lucro -->
+<section class="slide" data-cap="Dos pedidos ao lucro">
+  <h1>Dos pedidos ao lucro</h1>
+  <div class="card mint" style="left:122px;top:250px;width:760px;height:700px;padding:30px 40px">
+    <p style="font-size:30px">Suponha que <b>cada pedido</b> dá um lucro fixo de <b>R$ 100</b> (1 centena).</p>
+    <p class="frag" data-with=".gb1" style="font-size:30px">Lucro dos pedidos: <b class="math">1 · ŷ = 2x + 10</b> centenas de reais. É a <b>mesma reta</b>, só trocamos o eixo vertical.</p>
+    <p class="frag" data-with=".gb2" style="font-size:30px">Mas a loja paga o <b>anúncio</b> (<b class="math">x</b>) e um custo fixo da campanha de <b>R$ 1.600</b> (16):</p>
+    <p class="math b frag" style="font-size:32px">L(x) = (2x + 10) − x − 16</p>
+    <p class="math b frag" style="font-size:40px">L(x) = x − 6</p>
   </div>
-  <div class="card ice" style="left:122px;top:440px;width:500px;height:510px;padding:30px 34px">
-    <h3>A conta</h3>
-    <p style="font-size:29px"><b class="math">z = w·x + b</b> é a <b>reta da aula 2</b>: o <b>peso</b> <b class="math">w</b> faz o papel do <b class="math">a</b>; <b class="math">b</b> é o <b>viés</b>.</p>
-    <p style="font-size:29px">Com mais entradas, um peso pra cada: <b class="math">z = w₁x₁ + w₂x₂ + b</b>.</p>
+  <svg class="plot" id="pb" style="left:920px;top:250px" width="880" height="700"></svg>
+</section>
+
+<!-- 4 · lucro negativo -->
+<section class="slide" data-cap="Lucro negativo">
+  <h1>Lucro negativo: prejuízo</h1>
+  <div class="card ice" style="left:122px;top:250px;width:760px;height:700px;padding:30px 40px">
+    <p class="math b" style="font-size:40px">L(x) = x − 6</p>
+    <p class="frag" data-with=".gn1" style="font-size:30px">x = 8: <b class="math">L = <span class="green">2</span></b>, lucro de R$ 200.</p>
+    <p class="frag" data-with=".gn2" style="font-size:30px">x = 2: <b class="math">L = <span class="red">−4</span></b>, <b class="red">prejuízo</b> de R$ 400. Anúncio de menos não paga os custos.</p>
+    <p class="frag" style="font-size:30px">Decisão inteligente: <b>só rodar a campanha</b> quando o lucro previsto for <b>positivo</b>, ou pelo menos <b>não negativo</b>.</p>
+    <p class="frag" style="font-size:30px">Se não roda, não ganha nem perde: o resultado é <b>0</b>.</p>
+    <p class="frag math" style="font-size:30px;background:#fff;border-radius:16px;padding:12px 18px">resultado = L(x), &nbsp;<span style="font-family:Arimo,Arial">se</span> L(x) ≥ 0<br>resultado = 0, &nbsp;<span style="font-family:Arimo,Arial">se</span> L(x) &lt; 0</p>
   </div>
-  <div class="card mint frag" style="left:652px;top:440px;width:500px;height:510px;padding:30px 34px">
-    <h3>A regra</h3>
-    <p style="font-size:29px">“Vale a pena?” com o lucro:</p>
-    <p class="math b" style="font-size:31px">z = 2x − 6</p>
-    <p style="font-size:29px"><span class="math">(w = 2, b = −6)</span></p>
-    <p style="font-size:29px"><b class="math">g(z) = 1</b> se <b class="math">z ≥ 0</b> (vale)<br><b class="math">g(z) = 0</b> se não</p>
+  <svg class="plot" id="pn" style="left:920px;top:250px" width="880" height="700"></svg>
+</section>
+
+<!-- 5 · ReLU -->
+<section class="slide" data-cap="ReLU">
+  <h1>Essa regra tem nome: ReLU</h1>
+  <div class="card mint" style="left:122px;top:250px;width:760px;height:700px;padding:30px 40px">
+    <p class="math b" style="font-size:42px">ReLU(t) = max(0, t)</p>
+    <p style="font-size:29px">O maior entre <b>0</b> e <b class="math">t</b>: negativo vira 0, positivo passa igual.</p>
+    <p style="font-size:29px">Na campanha: <b class="math">resultado = ReLU(L(x)) = max(0, x − 6)</b></p>
+    <p class="math frag" data-with=".gr1" style="font-size:29px">x = 8: max(0, 2) = <b class="green">2</b></p>
+    <p class="math frag" data-with=".gr2" style="font-size:29px">x = 2: max(0, −4) = <b class="red">0</b> &nbsp;<span style="font-family:Arimo,Arial">(não roda a campanha)</span></p>
+    <p class="frag" style="font-size:28px">Saídas: <b class="math">[0, ∞)</b>. Não tem salto, só muda de direção no zero.</p>
   </div>
-  <div class="card peach frag" style="left:1182px;top:440px;width:500px;height:510px;padding:30px 34px">
-    <h3>Conta + regra</h3>
-    <p style="font-size:29px">= <b class="green">neurônio artificial</b>: <b class="math">g(w·x + b)</b>.</p>
-    <p style="font-size:29px"><b>Treinar</b> = escolher <b class="math">w</b> e <b class="math">b</b> pelos dados (aula 3).</p>
-    <p style="font-size:29px"><b>Rede neural</b> = a saída de um neurônio entra no outro: <b>composição</b> (aula 7).</p>
+  <svg class="plot" id="pr" style="left:920px;top:250px" width="880" height="700"></svg>
+</section>
+
+<!-- 6 · uma função aplicada à saída da reta -->
+<section class="slide" data-cap="Uma função depois da reta">
+  <h1>Uma função aplicada à saída da reta</h1>
+  <div class="flow" style="left:122px;top:270px">
+    <div class="bx" style="background:var(--ice)">x<br><span style="font-size:22px;font-weight:400">gasto</span></div><div class="ar">→</div>
+    <div class="bx math" style="background:var(--mint)">L(x) = x − 6<br><span style="font-size:22px;font-weight:400;font-family:Arimo,Arial">função linear</span></div><div class="ar">→</div>
+    <div class="bx math" style="background:var(--peach)">ReLU( · )<br><span style="font-size:22px;font-weight:400;font-family:Arimo,Arial">aplicada à saída</span></div><div class="ar">→</div>
+    <div class="bx" style="background:#fff;border:2px solid #eef1ef">resultado</div>
+  </div>
+  <div class="card ice frag" style="left:122px;top:480px;width:760px;height:470px;padding:30px 40px">
+    <h3>É uma composição (aula 7)</h3>
+    <p class="math" style="font-size:34px">ReLU(L(x))</p>
+    <p style="font-size:30px">Primeiro a <b>função linear</b> <b class="math">ax + b</b> (aqui <b class="math">a = 1</b>, <b class="math">b = −6</b>), <b>depois</b> uma função aplicada ao resultado.</p>
+  </div>
+  <div class="card mint frag" style="left:922px;top:480px;width:760px;height:470px;padding:30px 40px">
+    <h3>Duas peças</h3>
+    <p style="font-size:30px">A <b>reta</b> faz a previsão. A <b>função de fora</b> decide o que fazer com ela.</p>
+    <p style="font-size:30px">Escolher <b class="math">a</b> e <b class="math">b</b> pelos dados a gente já sabe (aula 3).</p>
   </div>
 </section>
+
+<!-- 7 · é assim que funciona um neurônio -->
+<section class="slide" data-cap="É assim que funciona um neurônio">
+  <h1>É assim que funciona um neurônio</h1>
+  <div class="card ice" style="left:122px;top:250px;width:800px;height:700px;padding:34px 40px">
+    <p style="font-size:31px">Esse formato, <b>função linear</b> e depois <b>uma função aplicada à saída</b>, é exatamente o que faz cada <b class="green">neurônio</b> de uma <b>rede neural artificial</b> (RNA).</p>
+    <p class="frag" style="font-size:31px">Uma RNA tem <b>muitos</b> neurônios ligados: a saída de um vira a entrada de outro. <b>Composição em cima de composição.</b></p>
+    <p class="frag" data-with=".gn9" style="font-size:31px">Cada bolinha do desenho faz a conta que a gente acabou de fazer com a campanha.</p>
+  </div>
+  <svg class="plot" id="rn" style="left:960px;top:250px" width="840" height="700"></svg>
+</section>
+
 
 <!-- 4 · curiosidade -->
 <section class="slide" data-cap="Curiosidade: de onde vem o nome">
@@ -143,33 +188,41 @@
   </div>
 </section>
 
+<!-- 10 · mudança de notação -->
+<section class="slide" data-cap="Os nomes usados nas redes neurais">
+  <h1>Os nomes usados nas redes neurais</h1>
+  <div class="card ice" style="left:122px;top:250px;width:640px;height:700px;padding:30px 36px">
+    <h3>Por que mudar?</h3>
+    <p style="font-size:28px">Um neurônio costuma ter <b>muitas entradas</b>, cada uma com seu coeficiente. Uma letra só, como <b class="math">a</b>, não dá conta.</p>
+    <p class="frag" style="font-size:28px">A saída da parte linear e a saída final são <b>coisas diferentes</b>: cada uma precisa do seu nome.</p>
+    <p class="frag" style="font-size:28px">É a notação dos livros, das bibliotecas e das <b>próximas aulas</b> do curso (derivadas da ativação, gradiente, retropropagação).</p>
+  </div>
+  <div class="card white" style="left:800px;top:250px;width:1000px;height:700px;padding:30px 36px">
+    <table class="r" style="font-size:29px;width:100%">
+      <tr><th>Até agora</th><th>Em redes neurais</th><th>Nome</th></tr>
+      <tr class="frag"><td class="math">a</td><td class="math"><b>w</b></td><td><b>peso</b> (weight)</td></tr>
+      <tr class="frag"><td class="math">b</td><td class="math"><b>b</b></td><td><b>viés</b> (bias)</td></tr>
+      <tr class="frag"><td class="math">L(x) = ax + b</td><td class="math"><b>z = wx + b</b></td><td>parte linear</td></tr>
+      <tr class="frag"><td class="math">ReLU( · )</td><td class="math"><b>g(z)</b></td><td><b>função de ativação</b></td></tr>
+    </table>
+    <p class="frag math" style="font-size:30px;margin-top:22px">Campanha: w = 1, b = −6, z = x − 6, saída g(z) = ReLU(z)</p>
+    <p class="frag" style="font-size:28px">Com duas entradas: <b class="math">z = w₁x₁ + w₂x₂ + b</b>. <b>A conta é a mesma</b>, só mudam os nomes.</p>
+  </div>
+</section>
+
+
 <!-- 6 · o degrau -->
 <section class="slide" data-cap="O degrau: tudo ou nada">
   <h1>O degrau: vale a pena ou não</h1>
   <svg class="plot" id="pd" style="left:122px;top:250px" width="900" height="700"></svg>
   <div class="card ice" style="left:1060px;top:250px;width:740px;height:700px;padding:30px 36px">
-    <p style="font-size:29px">A regra até aqui é um <b>degrau</b>: 0 antes do zero, 1 depois. Vale a pena ou não.</p>
+    <p style="font-size:29px">McCulloch e Pitts usavam outra ativação, o <b>degrau</b>: <b class="math">g(z) = 1</b> se <b class="math">z ≥ 0</b>, senão <b class="math">0</b>. Na campanha: “vale a pena?” sim ou não.</p>
     <p class="frag" data-with=".gd1" style="font-size:29px">De <b class="math">z = −3</b> pra <b class="math">z = −0,5</b>: a saída <b class="red">não muda nada</b>.</p>
     <p class="frag" data-with=".gd2" style="font-size:29px">De <b class="math">z = −0,1</b> pra <b class="math">z = 0,1</b>: a saída <b class="red">pula</b> de 0 pra 1.</p>
     <p class="frag" style="font-size:29px">Treinar é mexer em <b class="math">w</b> e <b class="math">b</b> aos poucos e ver o resultado melhorar (lembra da simulação do erro, aula 4). Com o degrau, <b>ou nada muda, ou tudo pula</b>.</p>
-    <p class="frag" style="font-size:29px">Solução: trocar o degrau por <b class="green">curvas sem salto</b>. São as <b>funções de ativação</b>.</p>
+    <p class="frag" style="font-size:29px">Por isso se usam ativações <b class="green">sem salto</b>, como a ReLU. Agora, mais duas: <b>sigmoid</b> e <b>tanh</b>.</p>
   </div>
 </section>
-
-<!-- 7 · ReLU -->
-<section class="slide" data-cap="ReLU: fica só com o ganho">
-  <h1>ReLU: fica só com o ganho</h1>
-  <div class="card mint" style="left:122px;top:250px;width:760px;height:700px;padding:30px 40px">
-    <p class="math b" style="font-size:42px">ReLU(z) = max(0, z)</p>
-    <p style="font-size:29px">O maior entre <b>0</b> e <b class="math">z</b>: negativo vira 0, positivo passa igual.</p>
-    <p style="font-size:29px">Na campanha: <b class="math">ganho = ReLU(2x − 6)</b></p>
-    <p class="math frag" data-with=".gr1" style="font-size:29px">x = 5: max(0, 4) = <b class="green">4</b></p>
-    <p class="math frag" data-with=".gr2" style="font-size:29px">x = 1: max(0, −4) = <b class="red">0</b> &nbsp;<span style="font-family:Arimo,Arial">(prejuízo vira 0)</span></p>
-    <p class="frag" style="font-size:28px">Saídas: <b class="math">[0, ∞)</b>. Não tem salto, só muda de direção. É a ativação <b>mais usada</b> nas redes de hoje.</p>
-  </div>
-  <svg class="plot" id="pr" style="left:920px;top:250px" width="880" height="700"></svg>
-</section>
-
 
 <!-- 4 · lembrete da exponencial -->
 <section class="slide" data-cap="Lembrete: a exponencial">
@@ -190,7 +243,7 @@
   <h1>Sigmoid: um degrau suave</h1>
   <div class="card mint" style="left:122px;top:250px;width:760px;height:700px;padding:30px 40px">
     <p class="math b" style="font-size:44px">σ(z) = 1 ÷ (1 + e⁻ᶻ)</p>
-    <p style="font-size:28px">“A campanha compensa?” com <b class="math">z = 2x − 6</b>: em vez de 0 ou 1, um número <b>entre 0 e 1</b>.</p>
+    <p style="font-size:28px">“A campanha compensa?” com <b class="math">z = x − 6</b>: em vez de 0 ou 1, um número <b>entre 0 e 1</b>.</p>
     <p class="math frag" data-with=".gs1" style="font-size:29px">σ(0) = 1 ÷ (1 + 1) = <b>1/2</b> &nbsp;<span style="font-family:Arimo,Arial;font-size:24px" class="grayt">(lucro zero: empate)</span></p>
     <p class="math frag" data-with=".gs3" style="font-size:29px">σ(ln 2) = 1 ÷ (1 + 1/2) = <b class="green">2/3</b></p>
     <p class="math frag" data-with=".gs2" style="font-size:29px">σ(−ln 2) = 1 ÷ (1 + 2) = <b class="red">1/3</b></p>
@@ -198,7 +251,6 @@
   </div>
   <svg class="plot" id="ps" style="left:920px;top:250px" width="880" height="700"></svg>
 </section>
-
 
 <!-- 7 · pausa: probabilidade? -->
 <section class="slide" data-cap="Pausa: entre 0 e 1 é probabilidade?">
@@ -227,7 +279,6 @@
   </div>
   <svg class="plot" id="ph" style="left:920px;top:250px" width="880" height="700"></svg>
 </section>
-
 
 <!-- 6 · saturação -->
 <section class="slide" data-cap="Saturação">
@@ -269,7 +320,7 @@
       <tr class="frag" style="background:var(--pale)"><td><b>tem teto?</b></td><td class="red">não</td><td>sim, 1</td><td>sim, 1</td></tr>
       <tr class="frag" style="background:var(--pale)"><td><b>dá negativo?</b></td><td>não</td><td>não</td><td class="green"><b>sim</b></td></tr>
     </table>
-    <p class="frag" style="font-size:28px;margin-top:22px">Na campanha: <b>ReLU</b> pra ficar só com o ganho (nunca negativo), <b>sigmoid</b> pra “compensa?” (entre 0 e 1), <b>tanh</b> quando o sinal importa. Nenhuma é “a melhor” sempre.</p>
+    <p class="frag" style="font-size:28px;margin-top:22px">Na campanha: <b>ReLU</b> pra rodar só quando compensa (nunca negativo), <b>sigmoid</b> pra “compensa?” (entre 0 e 1), <b>tanh</b> quando o sinal importa. Nenhuma é “a melhor” sempre.</p>
   </div>
 </section>
 
@@ -280,13 +331,12 @@
        color:#fff;font-size:37px;font-weight:700;line-height:92px;padding-left:46px;box-sizing:border-box">RECAPITULANDO</div>
   <div style="position:absolute;left:118px;top:420px;width:1664px;height:320px;background:var(--mint);border-radius:40px;
        padding:30px 58px;box-sizing:border-box;font-size:33px;font-weight:700;line-height:62px">
-    • Neurônio = conta linear <span class="math">z = w·x + b</span> + regra <span class="math">g(z)</span> · treinar = escolher <span class="math">w</span> e <span class="math">b</span><br>
+    • Neurônio = parte linear <span class="math">z = wx + b</span> + ativação <span class="math">g(z)</span> · treinar = escolher <span class="math">w</span> e <span class="math">b</span><br>
     • Degrau (McCulloch e Pitts): tudo ou nada, ruim de treinar<br>
     • ReLU: corta negativos · sigmoid: entre 0 e 1 · tanh: entre −1 e 1<br>
     • Saturação: σ e tanh se achatam nas pontas</div>
   <div style="position:absolute;left:118px;top:775px;width:1664px;text-align:center;font-size:44px;font-weight:700;color:var(--green)">No Moodle: lista de fixação da aula 08 · Próxima: softmax</div>
 </section>
-
 
 </div>
 <div id="help">← → navegar · F tela cheia</div>
@@ -413,16 +463,30 @@ t6.oninput=r6; r6();
   P.draw({clip:`<g class="frag gt1">${faixa(0,2,GREEN)}</g><g class="frag gt2">${faixa(4,6,RED)}</g>`+hl(P,1,GRAY)+hl(P,0,GRAY)+P.curve(sig,-7,7,BLUE,6),
     top:`<g class="frag gt1">${P.pt(0,sig(0),GREEN)}${P.pt(2,sig(2),GREEN,'0,88',false,-16,-14)}</g><g class="frag gt2">${P.pt(4,sig(4),RED)}${P.pt(6,sig(6),RED,'0,998',false,-16,34)}</g>`});})();
 
-// 2 · a loja: L(x) = 2x − 6
-(()=>{const P=plot(svgEl('pl2'),{xr:[0,8.5],yr:[-7.5,11.5],ticksX:[1,2,3,4,5,6,7,8],ticksY:[-6,-4,-2,2,4,6,8,10],title:'lucro previsto pelo gasto em anúncios',xl:'x',yl:'L(x)'});
-  const neg=`<rect x="${P.X(0)}" y="${P.Y(0)}" width="${P.X(8.5)-P.X(0)}" height="${P.Y(-7.5)-P.Y(0)}" fill="${RED}" opacity=".07"/>`;
-  P.draw({clip:neg+P.curve(x=>2*x-6,0,3,RED,6)+P.curve(x=>2*x-6,3,8.5,GREEN,6),
-    top:`<g class="frag gl1">${P.pt(5,4,GREEN,'(5, 4)',false,-18,-14)}</g><g class="frag gl2">${P.pt(1,-4,RED,'(1, −4)',false,18,10)}</g>`+
-      `<text x="${P.X(4.2)}" y="${P.Y(-6)}" font-size="22" fill="${RED}">prejuízo</text>`});})();
-// 7 · ReLU na campanha
-(()=>{const P=plot(svgEl('pr'),{xr:[0,8.5],yr:[-7.5,11.5],ticksX:[1,2,3,4,5,6,7,8],ticksY:[-6,-4,-2,2,4,6,8,10],title:'reta (tracejada) e ReLU(2x − 6) (verde)',xl:'x',yl:''});
-  P.draw({clip:P.curve(x=>2*x-6,0,8.5,GRAY,3,'10 8')+P.curve(x=>relu(2*x-6),0,8.5,GREEN,6),
-    top:`<g class="frag gr1">${P.pt(5,4,GREEN,'(5, 4)',false,-18,-14)}</g><g class="frag gr2">${P.pt(1,-4,GRAY,'',true)}${P.pt(1,0,RED,'(1, 0)',false,6,-20)}</g>`});})();
+// 2 · pedidos
+(()=>{const P=plot(svgEl('pp'),{xr:[0,10.5],yr:[-2,33],ticksX:[2,4,6,8,10],ticksY:[5,10,15,20,25,30],title:'ŷ(x) = 2x + 10',xl:'x',yl:'pedidos'});
+  P.draw({clip:P.curve(x=>2*x+10,0,10.5,GREEN,6),top:`<g class="frag gp1">${P.pt(0,10,NAVY,'(0, 10)',false,16,24)}</g><g class="frag gp2">${P.pt(3,16,NAVY,'(3, 16)',false,-18,-14)}</g>`});})();
+// 3 · do pedido ao lucro
+(()=>{const P=plot(svgEl('pb'),{xr:[0,10.5],yr:[-8,33],ticksX:[2,4,6,8,10],ticksY:[-5,5,10,15,20,25,30],title:'lucro (centenas de reais)',xl:'x',yl:'lucro'});
+  P.draw({clip:`<g class="frag gb1">${P.curve(x=>2*x+10,0,10.5,GRAY,3,'10 8')}</g><g class="frag gb2">${P.curve(x=>x-6,0,6,RED,6)}${P.curve(x=>x-6,6,10.5,GREEN,6)}</g>`,
+    top:`<g class="frag gb1"><text x="${P.X(5.2)}" y="${P.Y(21.5)}" font-size="22" fill="${GRAY}" text-anchor="end">só os pedidos: 2x + 10</text></g><g class="frag gb2"><text x="${P.X(9.8)}" y="${P.Y(6.5)}" font-size="22" font-weight="700" fill="${GREEN}" text-anchor="end">L(x) = x − 6</text></g>`});})();
+// 4 · lucro negativo
+(()=>{const P=plot(svgEl('pn'),{xr:[0,10.5],yr:[-7.5,6.5],ticksX:[2,4,6,8,10],ticksY:[-6,-4,-2,2,4,6],title:'L(x) = x − 6',xl:'x',yl:'lucro'});
+  const neg=`<rect x="${P.X(0)}" y="${P.Y(0)}" width="${P.X(10.5)-P.X(0)}" height="${P.Y(-7.5)-P.Y(0)}" fill="${RED}" opacity=".07"/>`;
+  P.draw({clip:neg+P.curve(x=>x-6,0,6,RED,6)+P.curve(x=>x-6,6,10.5,GREEN,6)+`<text x="${P.X(7)}" y="${P.Y(-5.5)}" font-size="22" fill="${RED}">prejuízo</text>`,
+    top:`<g class="frag gn1">${P.pt(8,2,GREEN,'(8, 2)',false,-18,-14)}</g><g class="frag gn2">${P.pt(2,-4,RED,'(2, −4)',false,18,30)}</g>`});})();
+// 5 · ReLU na campanha
+(()=>{const P=plot(svgEl('pr'),{xr:[0,10.5],yr:[-7.5,6.5],ticksX:[2,4,6,8,10],ticksY:[-6,-4,-2,2,4,6],title:'L(x) (tracejada) e ReLU(L(x)) (verde)',xl:'x',yl:''});
+  P.draw({clip:P.curve(x=>x-6,0,10.5,GRAY,3,'10 8')+P.curve(x=>relu(x-6),0,10.5,GREEN,6),
+    top:`<g class="frag gr1">${P.pt(8,2,GREEN,'(8, 2)',false,-18,-14)}</g><g class="frag gr2">${P.pt(2,-4,GRAY,'',true)}${P.pt(2,0,RED,'(2, 0)',false,-8,-20)}</g>`});})();
+// 2 · rede pequena
+(()=>{const L=[[150,[200,350,500]],[420,[130,280,430,580]],[690,[275,425]]];let s=`<rect width="840" height="700" rx="30" fill="#fff"/>`;
+  for(let i=0;i<2;i++)L[i][1].forEach(y0=>L[i+1][1].forEach(y1=>s+=`<line x1="${L[i][0]}" y1="${y0}" x2="${L[i+1][0]}" y2="${y1}" stroke="#cfd8d3" stroke-width="3"/>`));
+  L.forEach(([x,ys],i)=>ys.forEach(y=>s+=circ(x,y,38,[ '#E7F6F7','#DEF4E8','#FFE7D2'][i],[BLUE,GREEN,ORANGE][i],4)));
+  s+=txt(150,640,'entradas',24,GRAY,'middle',400)+txt(420,660,'neurônios',24,GRAY,'middle',400)+txt(690,640,'saídas',24,GRAY,'middle',400);
+  s+=`<g class="frag gn9">${circ(420,280,56,'none',ORANGE,7)}${txt(500,215,'um neurônio',26,ORANGE,'start')}</g>`;
+  svgEl('rn').innerHTML=s;})();
+
 // 9 · sigmoid com o degrau por trás
 (()=>{const P=plot(svgEl('ps'),{xr:[-6,6],yr:[-0.15,1.15],ticksX:[-4,-2,2,4],ticksY:[0.5,1],title:'σ(z) (azul) e o degrau (cinza)',xl:'z',yl:'σ(z)'});
   P.draw({clip:degrau(P,0,1,'#c3ccc8',4)+P.curve(sig,-6,6,BLUE,6),
