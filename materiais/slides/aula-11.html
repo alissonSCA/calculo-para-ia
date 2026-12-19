@@ -42,6 +42,8 @@
   .slide:has(.fq.shown) .wb{opacity:0;pointer-events:none;}
   .gq0{transition:opacity .35s;} .slide:not(:has(.fq.shown)) .gq0{opacity:0;pointer-events:none;}
   .plot{position:absolute;}
+  .zb{position:absolute;z-index:2}
+  .zb .btn{font-size:20px;padding:8px 14px;margin:0 0 0 8px}
   .ctl{position:absolute;font-size:28px;color:var(--ink);}
   .ctl label{display:block;margin:10px 0 4px;font-weight:700;}
   .ctl input[type=range]{width:100%;height:34px;accent-color:var(--green);}
@@ -147,9 +149,13 @@
       <tr><td id="l6x"></td><td id="r6x"></td></tr>
       <tr><td id="l6y"></td><td id="r6y"></td></tr>
     </table>
-    <p style="margin-top:26px">O gráfico dá <b>zoom</b> junto. Por mais perto que chegue, as alturas vão pra <b class="math">2</b>, e o <b>buraco</b> continua lá.</p>
+    <p class="math" style="margin-top:22px;font-size:26px;color:var(--gray)" id="w6"></p>
+    <p style="margin-top:14px">Dê <b>zoom</b> no gráfico: por mais perto que chegue, as alturas vão pra <b class="math">2</b>, e o <b>buraco</b> continua lá.</p>
   </div>
   <svg class="plot" id="p6" style="left:920px;top:250px" width="880" height="700"></svg>
+  <div class="zb" style="left:1418px;top:256px">
+    <button class="btn" id="zm6" title="afastar">− zoom</button><button class="btn" id="zp6" title="aproximar">+ zoom</button><button class="btn" id="za6" title="o zoom segue a distância">auto</button>
+  </div>
 </section>
 
 <section class="slide" data-cap="Conferindo com álgebra">
@@ -309,16 +315,31 @@ const secs=(P,ds,cls)=>ds.map((d,k)=>{const m=(sig(d)-0.5)/d;return `<g class="f
 const fx=x=>x+1;
 (()=>{const P=plot(svgEl('p5'),{xr:[-0.5,2.6],yr:[-0.2,3.8],ticksX:[1,2],ticksY:[1,2,3],title:'f(x) = (x² − 1) ÷ (x − 1)',xl:'x',yl:''});
   P.draw({clip:P.curve(fx,-0.5,2.6,GREEN,5),top:furo(P,1,2)+`<g class="frag gb1">${P.pt(0.99,1.99,ORANGE,'',false)}</g><g class="frag gb2">${P.pt(1.01,2.01,RED,'',false)}</g>`});})();
-// interativo: chegue perto
-(()=>{const s=svgEl('d6');
-  function r(){const d=0.5*Math.pow(10,-3*(+s.value)), w=Math.max(5*d,0.004);
-    const nd=d>=0.1?2:d>=0.01?3:d>=0.001?4:5, f=v=>v.toFixed(nd).replace('.',',');
+// interativo: chegue perto, com zoom
+(()=>{const s=svgEl('d6'), sv=svgEl('p6'), WMIN=0.0002, WMAX=1.5;
+  let auto=true, w=0;
+  const dist=()=>0.5*Math.pow(10,-3*(+s.value));
+  const autoW=d=>Math.max(5*d,0.004);
+  const dec=v=>Math.min(6,Math.max(2,Math.ceil(-Math.log10(v))+1));
+  const F=(v,n)=>v.toFixed(n).replace('.',',').replace('-','−');
+  function r(){const d=dist(); if(auto) w=autoW(d);
+    const nd=dec(Math.min(d,w/2)), f=v=>F(v,nd), nw=dec(w/2);
     svgEl('vd6').textContent=f(d);
-    const P=plot(svgEl('p6'),{xr:[1-w,1+w],yr:[2-w,2+w],ticksX:[1],ticksY:[2],title:'f(x) perto de (1, 2), com zoom',xl:'x',yl:''});
-    P.draw({clip:P.curve(fx,1-w,1+w,GREEN,5)+P.seg(1,2-w,1,2,GRAY,2,'6 6'),
-      top:furo(P,1,2)+P.pt(1-d,2-d,ORANGE)+P.pt(1+d,2+d,RED)});
+    const P=plot(sv,{xr:[1-w,1+w],yr:[2-w,2+w],ticksX:[1],ticksY:[2],title:'f(x) perto de (1, 2)',xl:'x',yl:''});
+    const B=P.Y(2-w), L=P.X(1-w);
+    let tk='';[1-w/2,1+w/2].forEach(t=>tk+=`<line x1="${P.X(t)}" y1="${B-6}" x2="${P.X(t)}" y2="${B+6}" stroke="${GRAY}" stroke-width="2"/><text x="${P.X(t)}" y="${B+28}" font-size="18" fill="${GRAY}" text-anchor="middle">${F(t,nw)}</text>`);
+    [2-w/2,2+w/2].forEach(t=>tk+=`<line x1="${L-6}" y1="${P.Y(t)}" x2="${L+6}" y2="${P.Y(t)}" stroke="${GRAY}" stroke-width="2"/><text x="${L+12}" y="${P.Y(t)-8}" font-size="18" fill="${GRAY}">${F(t,nw)}</text>`);
+    const fora=d>w?`<text x="${P.X(1)}" y="${P.Y(2+w)+40}" font-size="22" font-weight="700" fill="${RED}" text-anchor="middle">pontos fora da janela: use − zoom</text>`:'';
+    P.draw({clip:P.curve(fx,1-w,1+w,GREEN,5)+P.seg(1,2-w,1,2,GRAY,2,'6 6')+P.pt(1-d,2-d,ORANGE)+P.pt(1+d,2+d,RED),
+      top:tk+furo(P,1,2)+fora});
     svgEl('l6x').textContent='x = '+f(1-d); svgEl('r6x').textContent='x = '+f(1+d);
-    svgEl('l6y').innerHTML='f(x) = <b>'+f(2-d)+'</b>'; svgEl('r6y').innerHTML='f(x) = <b>'+f(2+d)+'</b>';}
+    svgEl('l6y').innerHTML='f(x) = <b>'+f(2-d)+'</b>'; svgEl('r6y').innerHTML='f(x) = <b>'+f(2+d)+'</b>';
+    svgEl('w6').textContent='janela: x de '+F(1-w,nw)+' a '+F(1+w,nw);
+    svgEl('za6').classList.toggle('full',auto);}
+  const zoom=k=>{auto=false; w=Math.min(WMAX,Math.max(WMIN,w*k)); r();};
+  svgEl('zp6').onclick=()=>zoom(1/3); svgEl('zm6').onclick=()=>zoom(3);
+  svgEl('za6').onclick=()=>{auto=!auto; r();};
+  sv.addEventListener('wheel',e=>{e.preventDefault(); zoom(Math.pow(1.0015,e.deltaY));},{passive:false});
   s.oninput=r; r();})();
 // álgebra
 (()=>{const P=plot(svgEl('p7'),{xr:[-0.5,2.6],yr:[-0.2,3.8],ticksX:[1,2],ticksY:[1,2,3],title:'f(x) = x + 1, com x ≠ 1',xl:'x',yl:''});
