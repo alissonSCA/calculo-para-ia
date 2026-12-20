@@ -109,3 +109,5 @@ h1, h2, h3, .site-title { letter-spacing: -0.01em; }
 // ---------- Aulas com vídeo (marca discreta) ----------
 .vid { font-size: .78em; color: #8a99a6; font-style: italic; white-space: nowrap; margin-left: .3rem; }
 .vid.ok { color: #176c73; font-style: normal; font-weight: 600; }
+a.vid.ok { text-decoration: none; }
+a.vid.ok:hover { text-decoration: underline; }
