@@ -49,7 +49,7 @@ As aulas marcadas com <span class="vid ok">▶ vídeo</span> têm uma videoaula.
 | 22 | A definir | Derivadas de exponencial e logaritmo | [Apostila](materiais/apostila/aula-22.pdf) |
 | 23 | A definir | Produto, quociente e cadeia simples | [Apostila](materiais/apostila/aula-23.pdf) |
 | 24 | A definir | Derivada de funções de ativação | [Apostila](materiais/apostila/aula-24.pdf) |
-| 25 | A definir | Extremos e sinal da derivada | [Apostila](materiais/apostila/aula-25.pdf) · [Slide](materiais/slides/aula-25.html) · [Apêndice 1: pontos críticos (vídeo)](https://www.youtube.com/watch?v=4rCTNjeTUwM) · [Apêndice 2: testando os candidatos (vídeo)](https://www.youtube.com/watch?v=-To9rLraJE4) <span class="vid ok">▶ vídeo</span> |
+| 25 | A definir | Extremos e sinal da derivada | [Apostila](materiais/apostila/aula-25.pdf) · [Slide](materiais/slides/aula-25.html) · [Apêndice 1: pontos críticos (vídeo)](https://www.youtube.com/watch?v=4rCTNjeTUwM) · [Apêndice 2: testando os candidatos (vídeo)](https://www.youtube.com/watch?v=-To9rLraJE4) <a class="vid ok" href="https://drive.google.com/file/d/1cyugKX5FXbxT8UlF_AFYyArn-pbNsV5t/view" target="_blank" rel="noopener">▶ vídeo</a> |
 | 26 | A definir | Problemas de taxas e revisão do segundo terço | [Apostila](materiais/apostila/aula-26.pdf) |
 | 27 | A definir | Guia de estudo: limites e derivadas | [Apostila](materiais/apostila/aula-27.pdf) |
 
