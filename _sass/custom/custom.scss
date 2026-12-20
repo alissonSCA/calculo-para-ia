@@ -85,11 +85,10 @@ h1, h2, h3, .site-title { letter-spacing: -0.01em; }
 
 // larguras iguais nas três tabelas do cronograma
 .cronograma table { table-layout: fixed; width: 100%; min-width: 560px; }
-.cronograma th:nth-child(1) { width: 8%; }
-.cronograma th:nth-child(2) { width: 12%; }
-.cronograma th:nth-child(3) { width: 36%; }
-.cronograma th:nth-child(4) { width: 14%; }
-.cronograma th:nth-child(5) { width: 30%; }
+.cronograma th:nth-child(1) { width: 9%; }
+.cronograma th:nth-child(2) { width: 14%; }
+.cronograma th:nth-child(3) { width: 45%; }
+.cronograma th:nth-child(4) { width: 32%; }
 
 // realce nos títulos das unidades
 .main-content h2[id^="unidade-1"] { border-bottom-color: #176c73; }
@@ -100,24 +99,13 @@ h1, h2, h3, .site-title { letter-spacing: -0.01em; }
 @media (max-width: 600px) {
   .cronograma table { min-width: 0; }
   .cronograma th:nth-child(2), .cronograma td:nth-child(2) { display: none; }
-  .cronograma th:nth-child(1) { width: 12%; }
-  .cronograma th:nth-child(3) { width: 38%; }
-  .cronograma th:nth-child(4) { width: 22%; }
-  .cronograma th:nth-child(5) { width: 28%; }
-  .video-tag { font-size: .7rem; padding: .2rem .45rem; }
+  .cronograma th:nth-child(1) { width: 14%; }
+  .cronograma th:nth-child(3) { width: 50%; }
+  .cronograma th:nth-child(4) { width: 36%; }
   .hero { margin: 0 0 1.5rem; padding: 2rem 1.3rem; h1 { font-size: 1.8rem !important; } }
 }
 
 
-// ---------- Aulas com vídeo ----------
-.video-tag {
-  display: inline-block; padding: .25rem .7rem; border-radius: 999px;
-  font-size: .8rem; font-weight: 700; letter-spacing: .02em; white-space: nowrap; line-height: 1.3;
-}
-.video-tag.disp { background: #1f8a5b; color: #fff; border: 2px solid #1f8a5b; }
-.video-tag.plan { background: #fff4e0; color: #8a5a12; border: 2px solid #e0a44a; }
-// linha inteira destacada, com faixa colorida à esquerda
-.cronograma tr:has(.video-tag.disp) td { background: #e8f6ef !important; }
-.cronograma tr:has(.video-tag.disp) td:first-child { box-shadow: inset 5px 0 0 #1f8a5b; }
-.cronograma tr:has(.video-tag.plan) td { background: #fffaf0 !important; }
-.cronograma tr:has(.video-tag.plan) td:first-child { box-shadow: inset 5px 0 0 #e0a44a; }
+// ---------- Aulas com vídeo (marca discreta) ----------
+.vid { font-size: .78em; color: #8a99a6; font-style: italic; white-space: nowrap; margin-left: .3rem; }
+.vid.ok { color: #176c73; font-style: normal; font-weight: 600; }
