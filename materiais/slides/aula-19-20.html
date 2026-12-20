@@ -65,6 +65,20 @@
   .flow .sn{font-size:22px;font-weight:400;color:var(--gray);margin-top:6px;}
   .val{font-size:30px;font-weight:700;text-align:center;}
 </style>
+<style>
+  /* calculadora: botão no rodapé, abre um painel em qualquer slide */
+  #calc-bt{position:absolute;left:1430px;top:996px;z-index:72;font:700 22px Arimo,Arial,sans-serif;color:var(--green);background:#fff;
+    border:2px solid var(--green);border-radius:12px;padding:6px 14px;cursor:pointer;}
+  #calc-bt.on{background:var(--green);color:#fff;}
+  #calc{position:absolute;left:1240px;top:700px;width:620px;z-index:71;background:#fff;border:2px solid var(--green);border-radius:20px;
+    box-shadow:4px 8px 0 var(--shadow);padding:16px 20px;box-sizing:border-box;display:none;font-family:"DejaVu Sans",Arimo,Arial,sans-serif;}
+  #calc.on{display:block;}
+  #calc input{width:100%;box-sizing:border-box;font:28px "DejaVu Sans",Arial,sans-serif;padding:8px 12px;border:2px solid #cfd8d3;border-radius:10px;}
+  #calc .res{font-size:30px;font-weight:700;color:var(--navy);margin-top:8px;min-height:40px;}
+  #calc .hist{font-size:20px;color:var(--gray);line-height:1.4;min-height:56px;}
+  #calc .dica{font-size:16px;color:var(--gray);margin-top:4px;}
+  .slide.cover.on ~ #calc-bt{display:none;}
+</style>
 </head>
 <body>
 <div id="stage">
@@ -97,26 +111,17 @@
 
 <section class="slide" data-cap="Ideia 1: comparar com um vizinho">
   <h1>Ideia 1: comparar com um vizinho</h1>
-  <div class="card" style="left:122px;top:250px;width:760px;height:700px">
-    <p>Calcule o erro no ponto e num vizinho <b>próximo</b>:</p>
-    <table class="r math" style="font-size:34px;width:70%">
-      <tr><th>a</th><th>E(a)</th></tr>
-      <tr><td>1</td><td style="height:62px"></td></tr>
-      <tr><td>1,1</td><td style="height:62px"></td></tr>
+  <div class="card" style="left:122px;top:240px;width:780px;height:720px;padding:30px 40px">
+    <p class="math big" style="margin-bottom:8px"><b>E(a) = (3a − 4)²</b></p>
+    <p>Calcule o erro no ponto e num vizinho:</p>
+    <table class="r math" style="font-size:32px;width:100%">
+      <tr><th>a</th><th>E(a) = (3a − 4)²</th></tr>
+      <tr><td>1</td><td style="height:56px"></td></tr>
+      <tr><td>2</td><td style="height:56px"></td></tr>
     </table>
-    <p class="frag fq card keep mint math" data-with=".gv1" style="position:static;padding:18px 28px;margin-top:24px;font-size:32px">E(1) = (−1)² = <b>1</b> &nbsp;·&nbsp; E(1,1) = (−0,7)² = <b>0,49</b></p>
-    <p class="frag">O erro <b>caiu</b> ao andar para a direita: <b>aumentar o a</b> parece ajudar.</p>
-  </div>
-  <svg class="plot" id="p3" style="left:920px;top:250px" width="880" height="700"></svg>
-</section>
-
-<section class="slide" data-cap="E se o vizinho for outro?">
-  <h1>E se o vizinho fosse a = 2?</h1>
-  <div class="card" style="left:122px;top:250px;width:760px;height:700px">
-    <p class="math">E(2) = </p>
-    <p class="frag math" data-with=".gw1">E(2) = 2² = <b>4</b> &nbsp;&gt;&nbsp; E(1) = 1</p>
-    <p class="frag">Agora o erro <b>subiu</b>: a conclusão seria <span class="red b">diminuir o a</span>. O contrário!</p>
-    <p class="frag" data-with=".gw2">O vizinho estava <b>longe demais</b>: no caminho, o erro desce até o mínimo e depois sobe.</p>
+    <p class="frag fq card keep mint math" data-with=".gw1" style="position:static;padding:12px 24px;margin-top:14px;font-size:28px">E(1) = (3 − 4)² = <b>1</b> &nbsp;·&nbsp; E(2) = (6 − 4)² = <b>4</b></p>
+    <p class="frag">O erro <b>subiu</b>: a conclusão seria <span class="red b">diminuir o a</span>.</p>
+    <p class="frag" data-with=".gw2"><b>Errado!</b> O mínimo está no meio: o vizinho estava <b>longe demais</b>.</p>
     <p class="frag b" style="color:var(--navy)">Então… o que é “próximo”?</p>
   </div>
   <svg class="plot" id="p4" style="left:920px;top:250px" width="880" height="700"></svg>
@@ -126,7 +131,7 @@
   <h1>“Próximo” engana: uma função com ondulações</h1>
   <div class="ctl" style="left:122px;top:232px;width:760px;font-size:26px">
     <label>distância até o vizinho · <span class="math" id="vh5"></span></label>
-    <input type="range" id="h5" min="0.02" max="1.2" step="0.01" value="0.5">
+    <input type="range" id="h5" min="0" max="5" step="1" value="4">
   </div>
   <div class="card" style="left:122px;top:380px;width:760px;height:570px;padding:20px 36px">
     <p class="math" id="m5" style="font-size:31px;min-height:150px"></p>
@@ -140,12 +145,13 @@
 <section class="slide" data-cap="A reta secante">
   <h1>A reta secante: sobe ou desce, e quanto</h1>
   <div class="card" style="left:122px;top:240px;width:780px;height:560px;padding:30px 40px">
+    <p class="math" style="margin-bottom:8px"><b>E(a) = (3a − 4)²</b></p>
     <p>Reta por <b>dois pontos</b> do gráfico: <b>secante</b>.</p>
     <p class="frag">Inclinação (coeficiente angular) = taxa média:</p>
     <p class="frag math" style="font-size:32px">m<sub>h</sub> = <span class="fr"><span>E(1 + h) − E(1)</span><span>h</span></span> &nbsp;<span class="grayt" style="font-size:26px">h ≠ 0</span></p>
     <p class="frag"><b class="math">m &gt; 0</b> sobe · <b class="math">m &lt; 0</b> desce · <b class="math">|m|</b>: quanto</p>
     <table class="r math frag" style="font-size:30px;width:100%">
-      <tr><th>h</th><th>E(1 + h)</th><th>m<sub>h</sub></th></tr>
+      <tr><th>h</th><th>E(1 + h) = (3(1 + h) − 4)²</th><th>m<sub>h</sub></th></tr>
       <tr><td>1</td><td style="height:42px"></td><td></td></tr>
       <tr><td>0,5</td><td style="height:42px"></td><td></td></tr>
       <tr><td>0,1</td><td style="height:42px"></td><td></td></tr>
@@ -159,19 +165,21 @@
   <h1>Simulação: o segundo ponto chega perto</h1>
   <div class="ctl" style="left:122px;top:232px;width:760px;font-size:26px">
     <label>arraste o h · <span class="math" id="vh7"></span></label>
-    <input type="range" id="h7" min="-1" max="1.5" step="0.01" value="1">
+    <input type="range" id="h7" min="0" max="11" step="1" value="10">
   </div>
-  <div class="card" style="left:122px;top:380px;width:760px;height:570px;padding:20px 36px">
-    <p class="math" id="m7" style="font-size:32px;min-height:96px"></p>
+  <div class="card" style="left:122px;top:330px;width:760px;height:620px;padding:16px 36px">
+    <p class="math" style="font-size:28px;margin-bottom:6px"><b>E(a) = (3a − 4)²</b><br>reta secante: <b>y = E(1) + m<sub>h</sub> · (a − 1)</b></p>
+    <p class="math" id="m7" style="font-size:30px;min-height:132px"></p>
     <button class="btn full" id="rg7">registrar</button><button class="btn" id="lp7">limpar</button><button class="btn" id="tg7">mostrar tangente</button>
-    <table class="r math" style="font-size:26px;width:100%;margin-top:12px" id="tb7"><tr><th>h</th><th>Q</th><th>inclinação m<sub>h</sub></th></tr></table>
+    <table class="r math" style="font-size:24px;width:100%;margin-top:8px" id="tb7"><tr><th>h</th><th>Q</th><th>inclinação m<sub>h</sub></th></tr></table>
   </div>
   <svg class="plot" id="p7" style="left:920px;top:250px" width="880" height="700"></svg>
 </section>
 
 <section class="slide" data-cap="Suficientemente próximo: o limite">
   <h1>“Suficientemente próximo” tem nome: limite</h1>
-  <div class="card" style="left:122px;top:250px;width:820px;height:700px">
+  <div class="card" style="left:122px;top:240px;width:820px;height:720px;padding:30px 40px">
+    <p class="math" style="margin:0 0 6px;font-size:30px"><b>E(a) = (3a − 4)²</b> &nbsp; m<sub>h</sub> = <span class="fr"><span>E(1 + h) − 1</span><span>h</span></span></p>
     <table class="r math" style="font-size:30px;width:100%">
       <tr><th>h</th><th>−0,1</th><th>−0,01</th><th>0,01</th><th>0,1</th></tr>
       <tr><td>m<sub>h</sub></td><td style="height:58px"></td><td></td><td></td><td></td></tr>
@@ -249,6 +257,7 @@
 <section class="slide" data-cap="De volta ao mínimo">
   <h1>De volta ao erro: para que lado ir?</h1>
   <div class="card" style="left:122px;top:250px;width:760px;height:700px">
+    <p class="math"><b>E(a) = (3a − 4)²</b></p>
     <p class="frag" data-with=".gm1">Em <b class="math">a = 1</b>: <b class="math">E′(1) = −6 &lt; 0</b>, desce → <b>aumentar a</b></p>
     <p class="frag" data-with=".gm2">Em <b class="math">a = 2</b>: <b class="math">E′(2) = 12 &gt; 0</b>, sobe → <b>diminuir a</b></p>
     <p class="frag" data-with=".gm3">No mínimo, a tangente é <b>horizontal</b>: <b class="math">E′ = 0</b> (aula 25)</p>
@@ -305,6 +314,10 @@
 </section>
 
 
+<div id="calc" data-controle><div class="hist" id="calc-h"></div>
+  <input id="calc-in" type="text" placeholder="ex.: (3*1,1 − 4)^2" autocomplete="off" spellcheck="false">
+  <div class="res" id="calc-r"></div><div class="dica">use vírgula ou ponto · ^ ou ² para potência · Enter guarda a conta</div></div>
+<button id="calc-bt" data-controle>calculadora</button>
 </div>
 <div id="help">← → navegar · F tela cheia · escreva em qualquer lugar · H esconde a barra da lousa</div>
 
@@ -516,17 +529,14 @@ const optE={xr:[-0.2,3.2],yr:[-2,27],ticksX:[1,2,3],ticksY:[1,4,9,16,25],title:'
 // 2: só o ponto; a curva aparece no último item
 (()=>{const P=plot(svgEl('p2'),optE);
   P.draw({clip:`<g class="frag gc2">${P.curve(E,-0.2,3.2,BLUE,6,'2 12')}</g>`,top:P.pt(1,1,NAVY,'a = 1, E = 1',false,18,-14)});})();
-// 3: o ponto e o vizinho 1,1
-(()=>{const P=plot(svgEl('p3'),{...optE,xr:[0.5,1.7],yr:[-0.3,2],ticksX:[1,1.1,1.5],ticksY:[0.49,1],title:'E(a) perto de a = 1'});
-  P.draw({clip:'',top:P.pt(1,1,NAVY,'(1; 1)',false,18,-14)+`<g class="frag gv1">${P.pt(1.1,0.49,ORANGE,'(1,1; 0,49)',false,18,30)}</g>`});})();
 // 4: vizinho 2 e, depois, a curva com o mínimo no meio
 (()=>{const P=plot(svgEl('p4'),{...optE,xr:[0.3,2.4],yr:[-0.8,5],ticksX:[1,4/3,2],ticksY:[1,4],title:'E(a): vizinho em a = 2'});
   P.draw({clip:`<g class="frag gw2">${P.curve(E,0.3,2.4,BLUE,6)}</g>`,
-    top:P.pt(1,1,NAVY,'(1; 1)',false,-90,-14)+`<g class="frag gw1">${P.pt(2,4,ORANGE,'(2; 4)',false,-90,-10)}</g>`+
+    top:`<g class="frag gw1">${P.pt(1,1,NAVY,'(1; 1)',false,-90,-14)}${P.pt(2,4,ORANGE,'(2; 4)',false,-90,-10)}</g>`+
         `<g class="frag gw2">${P.pt(4/3,0,GREEN,'mínimo',false,16,40)}</g>`});})();
 // 5: função com ondulações, vizinho a distância h
 (()=>{const s=svgEl('h5'),sv=svgEl('p5'),bz=svgEl('zz5');let zoom=false;
-  function r(){const h=V(s),y0=W1,y1=W(1+h),m=(y1-y0)/h;
+  function r(){const h=[0.02,0.05,0.1,0.2,0.5,1][+s.value],y0=W1,y1=W(1+h),m=(y1-y0)/h;
     svgEl('vh5').textContent='h = '+F(h,2);
     const sobe=y1>y0;
     svgEl('m5').innerHTML=`f(1) = ${F(y0,2)} &nbsp;·&nbsp; f(${F(1+h,2)}) = ${F(y1,3)}<br>comparação: <b class="${sobe?'red':'green'}">${sobe?'SOBE':'DESCE'}</b>`+
@@ -544,18 +554,27 @@ const optE={xr:[-0.2,3.2],yr:[-2,27],ticksX:[1,2,3],ticksY:[1,4,9,16,25],title:'
     top:P.pt(1,1,NAVY,'P',false,-34,-10)+`<g class="frag gs1">${P.pt(2,4,ORANGE,'h = 1',false,-80,-14)}${P.pt(1.5,0.25,RED,'h = 0,5',false,14,36)}</g>`});})();
 // 7: simulação com E
 (()=>{const s=svgEl('h7'),sv=svgEl('p7');let tang=false;const reg=[];
-  function r(){let h=+s.value; if(Math.abs(h)<0.005){h=0;}
-    const P=plot(sv,{...optE,xr:[-0.1,2.7],yr:[-1.5,14],ticksX:[1,2],ticksY:[1,4,9],title:'E(a) = (3a − 4)², P = (1; 1)'});
+  const HS=[-1,-0.5,-0.2,-0.1,-0.01,0,0.01,0.1,0.2,0.5,1,1.5], hv=()=>HS[+s.value];
+  function r(){const h=hv();
+    const P=plot(sv,{...optE,xr:[-0.1,2.7],yr:[-3.2,14],ticksX:[1,2],ticksY:[1,4,9],title:'E(a) = (3a − 4)², P = (1; 1)'});
     let clip=P.curve(E,-0.1,2.7,BLUE,6), top=P.pt(1,1,NAVY,'P',false,-34,-10);
     if(tang) clip+=reta(P,1,1,-6,GREEN,4,'4 8');
     if(h===0){svgEl('vh7').textContent='h = 0';
       svgEl('m7').innerHTML='<span class="red">h = 0: Q = P. Sem secante (0/0).</span>';}
-    else{const m=(E(1+h)-1)/h; clip+=reta(P,1,1,m,ORANGE,4,'10 8'); top+=P.pt(1+h,E(1+h),ORANGE,'Q',false,h>0?16:-40,-12);
+    else{const m=(E(1+h)-1)/h, q=E(1+h); clip+=reta(P,1,1,m,ORANGE,4,'10 8'); top+=P.pt(1+h,q,ORANGE,'Q',false,h>0?16:-40,-12);
+      // h no eixo horizontal: guias verticais e a medida entre 1 e 1 + h
+      const yb=P.Y(0), ya=yb+56;
+      top+=P.seg(1,1,1,-1.6,GRAY,2,'5 6')+P.seg(1+h,q,1+h,-1.6,ORANGE,2,'5 6')+
+        `<line x1="${P.X(1)}" y1="${ya}" x2="${P.X(1+h)}" y2="${ya}" stroke="${RED}" stroke-width="4"/>`+
+        `<line x1="${P.X(1)}" y1="${ya-12}" x2="${P.X(1)}" y2="${ya+12}" stroke="${RED}" stroke-width="4"/>`+
+        `<line x1="${P.X(1+h)}" y1="${ya-12}" x2="${P.X(1+h)}" y2="${ya+12}" stroke="${RED}" stroke-width="4"/>`+
+        `<text x="${(P.X(1)+P.X(1+h))/2}" y="${ya+38}" font-size="26" font-weight="700" fill="${RED}" text-anchor="middle">h = ${F(h,2)}</text>`;
       svgEl('vh7').textContent='h = '+F(h,2)+(h<0?' (Q à esquerda)':' (Q à direita)');
-      svgEl('m7').innerHTML=`Q = (${F(1+h,2)}; ${F(E(1+h),4)})<br>m<sub>h</sub> = <b>${F(m,2)}</b> &nbsp;${m>0?'<span class="red">sobe</span>':'<span class="green">desce</span>'}`;}
+      const mm=F(m,2), mt=m<0?`(${mm})`:mm;
+      svgEl('m7').innerHTML=`E(${F(1+h,2)}) = (3 · ${F(1+h,2)} − 4)² = ${F(q,4)}<br>m<sub>h</sub> = <span class="fr"><span>${F(q,4)} − 1</span><span>${F(h,2)}</span></span> = <b>${mm}</b> &nbsp;${m>0?'<span class="red">sobe</span>':'<span class="green">desce</span>'}<br>secante: <b>y = 1 + ${mt}(a − 1)</b>`;}
     P.draw({clip,top});
     svgEl('tg7').classList.toggle('full',tang);}
-  svgEl('rg7').onclick=()=>{const h=+s.value; if(Math.abs(h)<0.005) return; reg.push(h); if(reg.length>6) reg.shift(); tb();};
+  svgEl('rg7').onclick=()=>{const h=hv(); if(h===0) return; reg.push(h); if(reg.length>3) reg.shift(); tb();};
   svgEl('lp7').onclick=()=>{reg.length=0; tb();};
   svgEl('tg7').onclick=()=>{tang=!tang; r();};
   function tb(){const t=svgEl('tb7');t.innerHTML='<tr><th>h</th><th>Q</th><th>inclinação m<sub>h</sub></th></tr>'+
@@ -583,6 +602,17 @@ const optE={xr:[-0.2,3.2],yr:[-2,27],ticksX:[1,2,3],ticksY:[1,4,9,16,25],title:'
         `<g class="frag gm2">${P.pt(2,4,ORANGE,'a = 2',false,18,24)}${seta(P,1.9,4.9,1.7,4.9,ORANGE)}</g>`+
         `<g class="frag gm3">${P.pt(4/3,0,GREEN,'mínimo',false,16,40)}</g>`});})();
 
+// ---------- calculadora ------------------------------------------------------
+(()=>{const bt=svgEl('calc-bt'),pn=svgEl('calc'),inp=svgEl('calc-in'),res=svgEl('calc-r'),hi=svgEl('calc-h');const H=[];
+  const ev=t=>{const e=t.replace(/−/g,'-').replace(/[×·]/g,'*').replace(/÷/g,'/').replace(/,/g,'.').replace(/²/g,'^2').replace(/\^/g,'**');
+    if(!/^[0-9+\-*/(). ]*$/.test(e)||!e.trim()) return null; try{const v=Function('"use strict";return ('+e+')')(); return isFinite(v)?v:null;}catch(_){return null;}};
+  const out=v=>F(Math.round(v*1e6)/1e6,6);
+  inp.oninput=()=>{const v=ev(inp.value); res.textContent=v===null?'':'= '+out(v);};
+  inp.onkeydown=e=>{e.stopPropagation(); if(e.key==='Enter'){const v=ev(inp.value); if(v===null) return;
+      H.push(inp.value+' = '+out(v)); if(H.length>2) H.shift(); hi.innerHTML=H.join('<br>'); inp.value=''; res.textContent='';}
+    else if(e.key==='Escape'){pn.classList.remove('on');bt.classList.remove('on');inp.blur();}};
+  bt.onclick=()=>{const on=pn.classList.toggle('on'); bt.classList.toggle('on',on); if(on) setTimeout(()=>inp.focus(),0); else inp.blur();};
+  setInterval(()=>{bt.style.display=cur===0?'none':''; if(cur===0) pn.classList.remove('on');},200);})();
 // ---------- navegação ------------------------------------------------------
 let cur=0;
 function show(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,k)=>s.classList.toggle('on',k===cur));
