@@ -44,7 +44,7 @@ As aulas marcadas com <span class="vid ok">▶ vídeo</span> têm uma videoaula.
 | 17 | A definir | Continuidade em modelos por partes | [Apostila](materiais/apostila/aula-17.pdf) |
 | 18 | A definir | Síntese de limites e taxa média de variação | [Apostila](materiais/apostila/aula-18.pdf) |
 | 19 | A definir | Derivada: inclinação e taxa instantânea | [Apostila](materiais/apostila/aula-19.pdf) |
-| 20 | A definir | Secantes, tangentes e simulação | [Apostila](materiais/apostila/aula-20.pdf) · [Slide](materiais/slides/aula-19-20.html) · [Apêndice 1: retas secantes e taxa média (vídeo)](https://www.youtube.com/watch?v=3sKIGhGE1KA) · [Apêndice 2: derivada e reta tangente (vídeo)](https://www.youtube.com/watch?v=tft-xgt_uUk) <span class="vid ok">▶ vídeo</span> |
+| 20 | A definir | Secantes, tangentes e simulação | [Apostila](materiais/apostila/aula-20.pdf) · [Slide](materiais/slides/aula-19-20.html) · [Apêndice 1: retas secantes e taxa média (vídeo)](https://www.youtube.com/watch?v=3sKIGhGE1KA) · [Apêndice 2: derivada e reta tangente (vídeo)](https://www.youtube.com/watch?v=tft-xgt_uUk) <a class="vid ok" href="https://drive.google.com/file/d/11iX0EloTP4LR-AC67LtxHbBr4rhMxTdY/view" target="_blank" rel="noopener">▶ vídeo</a> |
 | 21 | A definir | Derivar constantes, potências e somas | [Apostila](materiais/apostila/aula-21.pdf) |
 | 22 | A definir | Derivadas de exponencial e logaritmo | [Apostila](materiais/apostila/aula-22.pdf) |
 | 23 | A definir | Produto, quociente e cadeia simples | [Apostila](materiais/apostila/aula-23.pdf) |
