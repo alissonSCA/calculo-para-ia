@@ -213,6 +213,17 @@
   </div>
 </section>
 
+<section class="slide" data-cap="De perto, tudo é reta: a Terra">
+  <h1>De muito perto, tudo parece reta</h1>
+  <div class="card" style="left:122px;top:250px;width:740px;height:700px">
+    <p>A Terra é uma <b>esfera</b>. Mas, para quem está em pé no chão, ela parece <b>plana</b>.</p>
+    <p class="frag" data-with=".gt1">Motivo: vemos só um pedacinho minúsculo. De perto, a curva fica igual à sua <b>tangente</b>.</p>
+    <p class="frag">É o mesmo zoom do slide anterior: uma curva suave, vista de muito perto, é quase uma <b>reta</b>.</p>
+    <p class="frag grayt" style="font-size:28px">E reta a gente sabe ler: a inclinação diz se sobe ou desce. É isso que a derivada usa.</p>
+  </div>
+  <svg class="plot" id="p8b" style="left:900px;top:240px" width="900" height="720" viewBox="0 0 900 720"></svg>
+</section>
+
 <section class="slide" data-cap="A definição de derivada">
   <h1>A derivada</h1>
   <div class="card keep mint" style="left:122px;top:250px;width:1560px;height:250px;padding:40px 56px;text-align:center">
@@ -580,6 +591,35 @@ const optE={xr:[-0.2,3.2],yr:[-2,27],ticksX:[1,2,3],ticksY:[1,4,9,16,25],title:'
   function tb(){const t=svgEl('tb7');t.innerHTML='<tr><th>h</th><th>Q</th><th>inclinação m<sub>h</sub></th></tr>'+
     reg.map(h=>`<tr><td>${F(h,2)}</td><td>(${F(1+h,2)}; ${F(E(1+h),4)})</td><td><b>${F(9*h-6,2)}</b></td></tr>`).join('');}
   s.oninput=r; r();})();
+// 8b: a Terra parece plana de perto
+(()=>{const sv=svgEl('p8b');const cx=240,cy=430,R=200, ang=-50*Math.PI/180, px=cx+R*Math.cos(ang), py=cy+R*Math.sin(ang);
+  const tx=-Math.sin(ang), ty=Math.cos(ang);   // direção tangente no ponto
+  const nx=Math.cos(ang), ny=Math.sin(ang);     // normal (para fora)
+  // pessoa em pé no ponto, na direção normal
+  const pes=(x,y,sc,c)=>{const hx=x+nx*36*sc, hy=y+ny*36*sc;
+    return `<line x1="${x}" y1="${y}" x2="${x+nx*24*sc}" y2="${y+ny*24*sc}" stroke="${c}" stroke-width="${4*sc}" stroke-linecap="round"/>`+
+      `<circle cx="${hx}" cy="${hy}" r="${8*sc}" fill="${c}"/>`;};
+  let g=`<defs><radialGradient id="mar" cx="40%" cy="35%"><stop offset="0" stop-color="#8fd0ee"/><stop offset="1" stop-color="#2B78C2"/></radialGradient>
+    <clipPath id="lupa"><circle cx="655" cy="250" r="190"/></clipPath></defs>`;
+  g+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#mar)"/>`;
+  g+=`<path d="M${cx-120} ${cy-60} q40 -50 90 -20 q30 30 -10 60 q-50 20 -80 -40z M${cx+30} ${cy+40} q60 -20 90 20 q10 60 -50 80 q-40 -10 -40 -100z" fill="#3fa65a" opacity=".85"/>`;
+  g+=pes(px,py,1,NAVY);
+  // tangente no ponto (aparece com o 2º item)
+  g+=`<g class="frag gt1"><line x1="${px-tx*150}" y1="${py-ty*150}" x2="${px+tx*150}" y2="${py+ty*150}" stroke="${GREEN}" stroke-width="4" stroke-dasharray="12 8"/></g>`;
+  // lupa: arco enorme (raio 20 vezes maior) que parece reta
+  g+=`<line x1="${px+nx*48}" y1="${py+ny*48}" x2="${655-150}" y2="${250+110}" stroke="${GRAY}" stroke-width="3" stroke-dasharray="6 6"/>`;
+  g+=`<circle cx="655" cy="250" r="190" fill="#eaf6fd" stroke="${NAVY}" stroke-width="6"/>`;
+  const RR=4000, ccx=655, ccy=330+RR;   // círculo gigante: o chão visto de perto
+  g+=`<g clip-path="url(#lupa)"><circle cx="${ccx}" cy="${ccy}" r="${RR}" fill="#3fa65a"/>
+     <g class="frag gt1"><line x1="420" y1="330" x2="890" y2="330" stroke="${GREEN}" stroke-width="4" stroke-dasharray="12 8"/></g></g>`;
+  const fig=(x,y)=>`<line x1="${x}" y1="${y}" x2="${x}" y2="${y-55}" stroke="${NAVY}" stroke-width="8" stroke-linecap="round"/>`+
+    `<line x1="${x}" y1="${y-40}" x2="${x-18}" y2="${y-15}" stroke="${NAVY}" stroke-width="6" stroke-linecap="round"/><line x1="${x}" y1="${y-40}" x2="${x+18}" y2="${y-15}" stroke="${NAVY}" stroke-width="6" stroke-linecap="round"/>`+
+    `<circle cx="${x}" cy="${y-72}" r="16" fill="${NAVY}"/>`;
+  g+=`<g clip-path="url(#lupa)">${fig(655,330)}<path d="M520 180 q20 -14 40 0 q20 -14 40 0" fill="none" stroke="${GRAY}" stroke-width="3"/></g>`;
+  g+=`<line x1="${655+134}" y1="${250+134}" x2="${655+200}" y2="${250+200}" stroke="${NAVY}" stroke-width="16" stroke-linecap="round"/>`;
+  g+=txt(cx,cy+R+44,'de longe: uma esfera',26,NAVY);
+  g+=txt(700,490,'de perto: parece plano',26,NAVY);
+  sv.innerHTML=g;})();
 // 9: zoom na tangente (E ou a função com ondulações)
 (()=>{const sv=svgEl('p9');let w=1.5,ond=false;
   function r(){const f=ond?W:E,y0=ond?W1:1,m=ond?dW1:-6,k=ond?2:7;
