@@ -11,11 +11,11 @@ O site é um livro feito com o [Quarto](https://quarto.org/). Os textos ficam na
 - `livro/referencias.qmd`: a bibliografia.
 - `livro/_quarto.yml`: a ordem dos capítulos e as três unidades.
 - `livro/estilo.scss`: cores e aparência.
-- `materiais/`: PDFs das apostilas, slides, gráficos interativos e notebooks. Os capítulos apontam para esses arquivos.
+- `materiais/`: PDFs das apostilas, slides e gráficos interativos. Os capítulos apontam para esses arquivos.
 
 ## Como adicionar materiais
 
-- **Arquivo novo:** envie para `materiais/slides/`, `materiais/listas/`, `materiais/notebooks/` ou `materiais/interativos/` e acrescente um botão no bloco `::: {.materiais}` do capítulo da aula, seguindo o modelo dos botões que já estão lá.
+- **Arquivo novo:** envie para `materiais/slides/`, `materiais/listas/` ou `materiais/interativos/` e acrescente um botão no bloco `::: {.materiais}` do capítulo da aula, seguindo o modelo dos botões que já estão lá.
 - **Videoaula:** acrescente o botão `.mat-video` com o link do Drive e, se quiser o vídeo embutido, o bloco `::: {.video-wrap}` com o endereço terminado em `/preview` (veja a Aula 2).
 - **Vídeos sugeridos nos slides:** todo vídeo que um slide indica (os slides "Apêndice N") também entra no capítulo da aula como `Apêndice 1`, `Apêndice 2`, na mesma ordem dos slides. Só o número, sem o título do vídeo.
 - **Slide ou vídeo de mais de uma aula:** o link do slide, o vídeo e os apêndices ficam só na última dessas aulas. As aulas anteriores do grupo não ganham slide próprio: ficam só com a apostila. Exemplo: o slide das Aulas 30, 31 e 32 (`materiais/slides/aula-30-32.html`) está só no capítulo da Aula 32.

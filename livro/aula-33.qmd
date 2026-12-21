@@ -4,8 +4,6 @@ title: "Custo de um modelo com dois parâmetros"
 
 ::: {.materiais}
 [<i class="bi bi-file-earmark-pdf"></i> Apostila em PDF](materiais/apostila/aula-33.pdf){.mat .mat-pdf target="_blank"}
-[<i class="bi bi-box-arrow-up-right"></i> Notebook](materiais/notebooks/perda-regressao-linear.ipynb){.mat .mat-link target="_blank"}
-[<i class="bi bi-box-arrow-up-right"></i> Colab](https://colab.research.google.com/github/alissonSCA/calculo-para-ia/blob/main/materiais/notebooks/perda-regressao-linear.ipynb){.mat .mat-link target="_blank"}
 :::
 
 Uma previsão pode ficar perto ou longe do que foi observado. Como comparar duas escolhas de modelo usando **os mesmos registros**? Nesta aula, você vai calcular a diferença em cada registro, elevar cada diferença ao quadrado e tirar a média. Papel e calculadora comum bastam; não é preciso programar.
