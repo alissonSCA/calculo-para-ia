@@ -99,10 +99,31 @@
     <p>O que a gente escolhe são os <b>parâmetros</b> <b class="math orange">a</b> e <b class="math orange">b</b>.</p>
     <p class="frag" data-with=".gr1">Com um dia só, <b>infinitas retas</b> passam pelo ponto (3, 14). Falta informação.</p>
     <p class="frag" data-with=".gr2">Mais um dia: <b class="math">x = 0</b>, <b class="math">y = 10</b>.</p>
-    <p class="frag math" style="font-size:30px">E(a, b) = (b − 10)² + (3a + b − 14)²</p>
-    <p class="frag grayt" style="font-size:28px">Um quadrado por dia. O erro agora depende de <b>dois</b> números: a e b.</p>
+    <p class="frag">Pergunta: como medir o erro de uma reta olhando <b>os dois dias juntos</b>?</p>
   </div>
   <svg class="plot" id="r2" style="left:920px;top:250px" width="880" height="700"></svg>
+</section>
+<section class="slide" data-cap="O erro de cada dia">
+  <h1>Primeiro: o erro de cada dia</h1>
+  <p class="ro" style="position:absolute;left:122px;top:240px;width:1676px;margin:0;font-size:32px">Igual à aula 10, só que agora com <b class="math">ŷ = ax + b</b>, um dia de cada vez:</p>
+  <table class="r math" style="position:absolute;left:122px;top:300px;width:1676px;font-size:30px">
+    <tr><th>dia</th><th>dado (x, y)</th><th>previsão ŷ = ax + b</th><th>resíduo ŷ − y</th><th>erro do dia</th></tr>
+    <tr class="frag"><td>1</td><td>(0, 10)</td><td>a·0 + b = <b>b</b></td><td><b>b − 10</b></td><td><b>(b − 10)²</b></td></tr>
+    <tr class="frag"><td>2</td><td>(3, 14)</td><td>a·3 + b = <b>3a + b</b></td><td><b>3a + b − 14</b></td><td><b>(3a + b − 14)²</b></td></tr></table>
+  <p class="frag grayt" style="position:absolute;left:122px;top:520px;width:1676px;margin:0;font-size:28px">Cada dia usa o seu próprio x e y. Os mesmos a e b valem pros dois dias: é a mesma reta.</p>
+</section>
+<section class="slide" data-cap="Somar os erros dos dias">
+  <h1>Depois: somar os erros</h1>
+  <div class="card ice" style="left:122px;top:250px;width:760px;height:700px;padding:30px 40px">
+    <p>Erro total = erro do dia 1 + erro do dia 2</p>
+    <p class="frag math" style="font-size:30px"><b>E(a, b) = (b − 10)² + (3a + b − 14)²</b></p>
+    <p class="frag" data-with=".gs1">Teste com <b class="math">(a, b) = (2, 10)</b>, reta <b class="math">ŷ = 2x + 10</b>:</p>
+    <p class="frag math" style="font-size:28px" data-with=".gs2">dia 1: ŷ = 10, resíduo 0, erro 0<br>dia 2: ŷ = 16, resíduo 2, erro 4</p>
+    <p class="frag math" style="font-size:30px">E(2, 10) = 0 + 4 = <b>4</b></p>
+    <p class="frag" style="font-size:28px">Por que somar? Cada quadrado é ≥ 0, então <b class="math">E = 0</b> só se a reta acertar <b>os dois dias</b>. Errar muito em um dia já deixa E grande.</p>
+    <p class="frag grayt" style="font-size:24px">Na aula 33 vamos usar a média (soma ÷ número de dias). O fundo fica no mesmo lugar.</p>
+  </div>
+  <svg class="plot" id="r2b" style="left:920px;top:250px" width="880" height="700"></svg>
 </section>
 <section class="slide" data-cap="Um parâmetro × dois parâmetros">
   <h1>Um parâmetro × dois parâmetros</h1>
@@ -577,6 +598,11 @@ const vet=(P,x,y,v,k,c)=>seta(P,x,y,x+k*v[0],y+k*v[1],c,5);
   const fam=[[0,14],[1,11],[2,8],[3,5],[-1,17]].map(([a,b])=>ln(a,b,'#b9c3c6',3,'')).join('');
   P.draw({clip:`<g class="frag gr1">${fam}</g><g class="frag gr2">${ln(A0,10,GREEN,5,'')}</g>`,
     top:P.pt(3,14,ORANGE,'(3, 14)',false,16,-14)+`<g class="frag gr2">${P.pt(0,10,ORANGE,'(0, 10)',false,16,30)}${tx(P,0.1,18.2,'a = 4/3, b = 10: passa nos dois dias',GREEN,22)}</g>`});})();
+// resíduos de uma reta nos dois dias
+(()=>{const P=plot(svgEl('r2b'),{xr:[-0.5,4.6],yr:[0,22],ticksX:[1,2,3,4],ticksY:[5,10,15,20],title:'os dois dias e a reta testada',xl:'x',yl:'pedidos'});
+  P.draw({clip:`<g class="frag gs1">${P.curve(x=>2*x+10,-0.5,4.6,BLUE,5)}</g>`,
+    top:P.pt(0,10,ORANGE,'dia 1 (0, 10)',false,16,34)+P.pt(3,14,ORANGE,'dia 2 (3, 14)',false,16,30)+
+      `<g class="frag gs1">${tx(P,0.2,19.5,'ŷ = 2x + 10',BLUE,24)}</g><g class="frag gs2">${P.seg(3,14,3,16,RED,5,'')}${P.pt(3,16,BLUE,'',true)}${tx(P,3.12,15.3,'resíduo 2',RED,22)}${tx(P,0.15,11.4,'resíduo 0',RED,22)}</g>`});})();
 // 1D × 2D
 (()=>{const P=plot(svgEl('r3a'),{xr:[-0.2,3],yr:[-6,26],ticksX:[],ticksY:[],title:'b = 10: o erro E(a) = (3a − 4)²',xl:'a',yl:'E'});
   const a0=2.2,E1=a=>(3*a-4)**2;
