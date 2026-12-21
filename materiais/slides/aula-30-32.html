@@ -150,15 +150,16 @@
 </section>
 <section class="slide" data-passo="2" data-cap="Congelar um botão">
   <h1>Congelar um botão</h1>
-  <div class="cd ice" style="left:122px;top:250px;width:760px;height:480px"><b class="t">congela b = 10, mexe só no a</b>
-    <p class="math" style="font-size:29px;margin:10px 0">E(a, 10) = <b>a² + (3a − 4)²</b></p>
+  <div class="math" style="position:absolute;left:122px;top:236px;width:1676px;height:62px;box-sizing:border-box;padding:10px 26px;border-radius:16px;background:var(--pale);border:2px solid var(--mint);font-size:30px;color:var(--navy)"><b>E(a, b) = (a + b − 10)² + (3a + b − 14)²</b></div>
+  <div class="cd ice" style="left:122px;top:320px;width:760px;height:420px"><b class="t">congela b = 10, mexe só no a</b>
+    <p class="math" style="font-size:29px;margin:10px 0">E(a, 10) = (a + 10 − 10)² + (3a + 10 − 14)²<br>= <b>a² + (3a − 4)²</b></p>
     <p class="frag" style="margin:10px 0">Uma variável só: a gente já sabe derivar.</p>
     <p class="frag math" style="font-size:29px;margin:10px 0">derivada: <b>2a + 6(3a − 4)</b><br>em a = 2: 4 + 12 = <b class="red">16</b></p></div>
-  <div class="cd mint frag" style="left:922px;top:250px;width:760px;height:480px"><b class="t">congela a = 2, mexe só no b</b>
-    <p class="math" style="font-size:29px;margin:10px 0">E(2, b) = (b − 8)² + (b − 8)² = <b>2(b − 8)²</b></p>
+  <div class="cd mint frag" style="left:922px;top:320px;width:760px;height:420px"><b class="t">congela a = 2, mexe só no b</b>
+    <p class="math" style="font-size:29px;margin:10px 0">E(2, b) = (2 + b − 10)² + (6 + b − 14)²<br>= (b − 8)² + (b − 8)² = <b>2(b − 8)²</b></p>
     <p class="frag" style="margin:10px 0">Agora o <b>a</b> é que é um número fixo.</p>
     <p class="frag math" style="font-size:29px;margin:10px 0">derivada: <b>4(b − 8)</b><br>em b = 10: <b style="color:#2B78C2">8</b></p></div>
-  <div class="frag ro" style="position:absolute;left:122px;top:760px;width:1560px;font-size:28px;line-height:1.5">
+  <div class="frag ro" style="position:absolute;left:122px;top:770px;width:1560px;font-size:28px;line-height:1.5">
     Isso é a <b>derivada parcial</b>: <b class="math">∂E/∂a</b> (b parado) e <b class="math">∂E/∂b</b> (a parado). Em geral:<br>
     <b class="math">∂E/∂a = 2(a + b − 10) + 6(3a + b − 14)</b> &nbsp;·&nbsp; <b class="math">∂E/∂b = 2(a + b − 10) + 2(3a + b − 14)</b></div>
 </section>
@@ -176,11 +177,12 @@
 </section>
 <section class="slide" data-passo="2" data-cap="Sua vez">
   <h1>Sua vez</h1>
-  <div class="card ice" style="left:122px;top:250px;width:1676px;height:150px;padding:26px 40px">
+  <div class="card ice" style="left:122px;top:240px;width:1676px;height:250px;padding:22px 40px">
+    <p class="math" style="font-size:29px;margin-bottom:8px"><b>E(a, b) = (a + b − 10)² + (3a + b − 14)²</b><br><b>∂E/∂a = 2(a + b − 10) + 6(3a + b − 14)</b> · <b>∂E/∂b = 2(a + b − 10) + 2(3a + b − 14)</b></p>
     <p class="math" style="font-size:31px">Na escolha (a, b) = (1, 10): &nbsp;1) Erro E? &nbsp;2) ∂E/∂a? &nbsp;3) ∂E/∂b?<br>
     4) Mexendo só um pouco no a pra cima, o erro sobe ou desce? E mexendo só no b?</p>
   </div>
-  <div class="frag fq card keep mint" style="left:122px;top:420px;width:1676px;height:530px;padding:34px 46px">
+  <div class="frag fq card keep mint" style="left:122px;top:510px;width:1676px;height:440px;padding:30px 46px">
     <p class="math">1) E = (1 + 10 − 10)² + (3 + 10 − 14)² = 1 + 1 = <b>2</b></p>
     <p class="math">2) ∂E/∂a = 2·1 + 6·(−1) = <b>−4</b> &nbsp;&nbsp; 3) ∂E/∂b = 2·1 + 2·(−1) = <b>0</b></p>
     <p class="math">4) Aumentar um pouco o a: o erro <b>desce</b>. Só o b: quase não muda (taxa 0, mas o erro é 2).</p>
@@ -189,6 +191,7 @@
 <section class="slide" data-passo="3" data-cap="Duas inclinações, uma seta">
   <h1>Duas inclinações, uma seta</h1>
   <div class="card ice" style="left:122px;top:250px;width:760px;height:700px;padding:34px 40px">
+    <p class="math" style="font-size:24px;line-height:1.5"><b>∂E/∂a = 2(a + b − 10) + 6(3a + b − 14)</b><br><b>∂E/∂b = 2(a + b − 10) + 2(3a + b − 14)</b></p>
     <p>Junta as duas parciais num par:</p>
     <p class="math" style="font-size:36px">∇E = (∂E/∂a, ∂E/∂b)</p>
     <p class="frag">Lê-se “gradiente de E”. É uma <b>seta</b> no mapa (a, b), não o erro.</p>
@@ -221,6 +224,7 @@
 <section class="slide" data-passo="4" data-cap="Andar contra a seta">
   <h1>Andar contra a seta</h1>
   <div class="card ice" style="left:122px;top:250px;width:760px;height:700px;padding:30px 40px">
+    <p class="math" style="font-size:24px"><b>E(a, b) = (a + b − 10)² + (3a + b − 14)²</b></p>
     <p>Saindo de <b class="math">(2, 10)</b>, erro 8, no sentido de <b class="math orange">−∇E = (−16, −8)</b>:</p>
     <p class="frag math" style="font-size:30px" data-with=".gt1">passo 0,05: <b>(1,2; 9,6)</b> → erro <b class="green">1,28</b> &lt; 8 ✓</p>
     <p class="frag math" style="font-size:30px" data-with=".gt2">passo 0,1: <b>(0,4; 9,2)</b> → erro <b class="red">13,12</b> &gt; 8 ✗</p>
@@ -232,6 +236,7 @@
 <section class="slide" data-passo="4" data-cap="Quando a seta some">
   <h1>Quando a seta some</h1>
   <div class="card ice" style="left:122px;top:250px;width:760px;height:700px;padding:34px 40px">
+    <p class="math" style="font-size:24px"><b>E(a, b) = (a + b − 10)² + (3a + b − 14)²</b></p>
     <p>No fundo <b class="math">(2, 8)</b>: <b class="math">∇E = (0, 0)</b>. Sem seta: não há lado pra descer.</p>
     <p class="frag">Ali o erro é <b>0</b>, o menor possível (soma de quadrados). É a reta <b class="math">ŷ = 2x + 8</b>.</p>
     <p class="frag" data-with=".gs1">Cuidado: em <b class="math">g = x² − y²</b> a seta também some na origem, e ali <b>não</b> é mínimo (uma “sela”).</p>
@@ -241,11 +246,12 @@
 </section>
 <section class="slide" data-passo="4" data-cap="Pausa">
   <h1>Pausa: responda antes de seguir</h1>
-  <div class="card ice" style="left:122px;top:250px;width:1676px;height:150px;padding:26px 40px">
+  <div class="card ice" style="left:122px;top:240px;width:1676px;height:250px;padding:22px 40px">
+    <p class="math" style="font-size:29px;margin-bottom:8px"><b>E(a, b) = (a + b − 10)² + (3a + b − 14)²</b><br><b>∂E/∂a = 2(a + b − 10) + 6(3a + b − 14)</b> · <b>∂E/∂b = 2(a + b − 10) + 2(3a + b − 14)</b></p>
     <p class="math" style="font-size:31px">Na escolha (a, b) = (2, 6): &nbsp;1) Erro E? &nbsp;2) ∇E?<br>
     3) Pra que lado mexer em a e b pro erro descer mais rápido?</p>
   </div>
-  <div class="frag fq card keep mint" style="left:122px;top:420px;width:1676px;height:530px;padding:34px 46px">
+  <div class="frag fq card keep mint" style="left:122px;top:510px;width:1676px;height:440px;padding:30px 46px">
     <p class="math">1) E = (2 + 6 − 10)² + (6 + 6 − 14)² = 4 + 4 = <b>8</b></p>
     <p class="math">2) ∂E/∂a = 2(−2) + 6(−2) = −16 · ∂E/∂b = 2(−2) + 2(−2) = −8 → ∇E = <b>(−16, −8)</b></p>
     <p class="math">3) −∇E = <b>(16, 8)</b>: aumentar o a e o b (com passo pequeno), rumo ao fundo (2, 8).</p>
@@ -562,8 +568,8 @@ function tigela(svg,o){const W=+svg.getAttribute('width'),H=+svg.getAttribute('h
     svgEl('vp5').textContent=`(a, b) = (${F(a,2)}; ${F(b,2)}) · erro ${F(z,2)}`;
     const sl=mx?g[0]:g[1],c=mx?RED:BLUE,t0=mx?a:b,v=mx?'a':'b',o=mx?'b':'a';
     const cv=mx?(t=>E2(t,b)):(t=>E2(a,t));
-    svgEl('m5').innerHTML=mx?`b congelado em ${F(b,2)}: E(a, ${F(b,2)}) = ${sq('a',b-10)} + ${sq('3a',b-14)}<br>inclinação da fatia em a = ${F(a,2)}: ∂E/∂a = <b class="red">${F(sl,2)}</b>`
-      :`a congelado em ${F(a,2)}: E(${F(a,2)}, b) = ${sq('b',a-10)} + ${sq('b',3*a-14)}<br>inclinação da fatia em b = ${F(b,2)}: ∂E/∂b = <b style="color:${BLUE}">${F(sl,2)}</b>`;
+    svgEl('m5').innerHTML=`<b>E(a, b) = (a + b − 10)² + (3a + b − 14)²</b><br>`+(mx?`b congelado em ${F(b,2)}: E(a, ${F(b,2)}) = ${sq('a',b-10)} + ${sq('3a',b-14)}<br>inclinação da fatia em a = ${F(a,2)}: ∂E/∂a = <b class="red">${F(sl,2)}</b>`
+      :`a congelado em ${F(a,2)}: E(${F(a,2)}, b) = ${sq('b',a-10)} + ${sq('b',3*a-14)}<br>inclinação da fatia em b = ${F(b,2)}: ∂E/∂b = <b style="color:${BLUE}">${F(sl,2)}</b>`);
     const xr=mx?[0.4,3.6]:[5.4,10.6];
     const P=plot(svgEl('q5'),{xr,yr:[-3,30],ticksX:mx?[1,2,3]:[6,7,8,9,10],ticksY:[10,20,30],title:'a fatia vista de frente: erro × '+v,xl:v,yl:'E'});
     const L=mx?0.45:0.9;
