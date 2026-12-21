@@ -64,6 +64,15 @@
   .flow .sv{font-size:40px;margin-top:12px;color:var(--navy);}
   .flow .sn{font-size:22px;font-weight:400;color:var(--gray);margin-top:6px;}
   .val{font-size:30px;font-weight:700;text-align:center;}
+  /* slide 7 (agora 8): o mapa de trilha entra no lugar do gráfico quando a frase aparece */
+  #p7,.trail,.gcol{transition:opacity .35s;} .gcol{opacity:0;} .slide:has(.fcol.shown) .gcol{opacity:1;} .trail{opacity:0;pointer-events:none;}
+  .slide:has(.ftr.shown) .trail{opacity:1;} .slide:has(.ftr.shown) #p7{opacity:0;}
+  /* slide 10 (agora 11): casos 1D e 2D lado a lado */
+  .w1d,.w2d,.wh1,.wh2{transition:opacity .35s;}
+  .slide:not(:has(.fh1.shown)) .wh1,.slide:not(:has(.fh2.shown)) .wh2{opacity:0;pointer-events:none;}
+  .slide:not(:has(.f1d.shown)) .w1d,.slide:not(:has(.f2d.shown)) .w2d{opacity:0;pointer-events:none;}
+  .col{position:absolute;font-size:30px;line-height:1.35;color:var(--ink);}
+  .col p{margin:0 0 8px;}
 </style>
 </head>
 <body>
@@ -80,6 +89,9 @@
   <div style="position:absolute;left:122px;top:881px;font-size:29px;font-weight:700">Cálculo aplicado à Inteligência Artificial</div>
   <div style="position:absolute;left:122px;top:940px;font-size:23px;color:var(--gray)">IFCE Campus Maranguape · Tecnologia em Inteligência Artificial</div>
   <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHkAAABlCAYAAABp7kypAAAWfmNhQlgAABZ+anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFlhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOjg4NmMzZTE4LWVjOGItNGViOS04OGM2LWVjMjNjNmVjZjdmMwAAAAOTanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuGp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNolZis1WKXM/yD10fLBho//wAAAGxjYm9yo2lkYzpmb3JtYXRpaW1hZ2UvcG5namluc3RhbmNlSUR4LHhtcDppaWQ6MTZhN2M0OTUtNmM4ZC00ODhjLTlmMDctY2FkMjk0Y2YyYzUybHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaIexyJFKqHm4JNbiqf3PCjsAAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIL4vphMFmwolAelw+7Ay9EGb/bScLAn3cJV8tITtxCHspGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2gfHB3pIA03WWe798E3Xk/sAAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTQAAAAAAAAAAAAAAAABkaGFzaFggkGPrq9zsuNQ8FlvUGckiAzZRyrx7i5wdwdVhAtSwng5kbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQYIWZsZW5ndGgZFooAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYTo4ODZjM2UxOC1lYzhiLTRlYjktODhjNi1lYzIzYzZlY2Y3ZjMvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDplNTMxN2M1OC1jN2E2LTQwNGMtYTA2Yi1mNjZhY2RkOGI1MGZyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggvi+mEwWbCiUB6XD7sDL0QZv9tJwsCfdwlXy0hO3EIeyiY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIPKptZ6tFEHwL2vZSio33qkfAwIm8faa3Q5ZqN+7v1n1omN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYIAds/WNWy9mPgVKqZb3b8i1Gy9Mav9tpE3wUr/bBp/0idGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD2WEANHrUX2Eb5U7fkawzs6EHjQgfBvbbKq0X3KeGs3UtWtwmHt0tXJlQw0lAURH99RBwlOTrZesltQIwNkJkSgW26N0XIbAAAEM5JREFUeJztnHt8FtWZx7/PmZk3eZMQCAaI3KyKBBAEinQrFgqiIlQRd7staK3Vaq3ItlZAuctVYWsL4qXtbluFuna7arnYoraKlror2BbFlkUgisolEAlJgCS87ztznv7xJgEUL0Gmtsx8P5/88c71yfzmnPNczhlRVWJObswnbUBM+MQiR4BY5AgQixwBYpEjQCxyBIhFjgCxyBHA/SRvfqxEjIh84P53HxPz4YQqcn1dnf7x8V9ycMNG6FhCr5GX0fGMMwSgpqZG//+NTaAKAiAI0KFtBzp16CRvvv2mlleWI9ogqFFQaFVQRLezusUqNwMJK625d/duXTP6K3TY/DoZP0NGPA61zqd4wTz6X3653P3IQn2s7hnEHCA37eA7BqsZens9eeDaB+TrP7hOX0tsxbUeEgRY45PM5FOcLuahcUvE87xQ7D4ZCa0lvzBtJqds2YQT1CLGYMQhv7KW8ulz2TdggPo2TSK1n9rcKtS4SJBD4Ag2yACQ8X0OeSkcDXA0wyE3RZ2TwSX3fbvxmGMTiuNVV1ur3u9W43IAJ3DJTSfwHYvBp1VlBRtWP4exSsrJgOahCIGTwQSKigNAxglwrMFKGnWUZDqJ8V0C8/5jdcyxCaUlp1Mp8lLgZRzSjkEcBxNAIAbjO2TqD+EawVHByXi4CCnXB/Ex4gPgaUBuoGQcBQSDxRAAmTBMPqkJpSW3LCqS9JlnYmwOvgSkHZ9836AK1S0MHXr3IkWAGh8rAYEogbpkyCVofO/EwapLoDlkyMUXwUoGERt7180kFJFFhHaTbmVPURGuJkhkwMchkFyCkZfSrW9fwQiJjMHikpIETpAgLzBIQ1esGuCo4gWKZy1O4OIGLXCCnDBMPqkJzfHqM+wicR78kb59z0LcLWWYwlOQL17Bpf82TgCG9BxC/fpqfHFQAbGKCPQqOQeAizqPYHPla6CKoIDBiqEkv4TYs24eoYVQQRBQV1+nqopjHKxaAHISOZJIJADYf2C/ishRjlReMk9cN/vufViyJOajEYrIqsrtP5us61LrCFBcEQwZrE1SkmnNA1f+gMefeZTH9j5ORgxIgKOCBIZP5/blruvulFjME0do3XVt3X4kqMeKQ72xBM4hjDnEbsenPlXPvlQV1eYAaYEkFt+k8T2olr1hmRRZQhPZik8gAYEDiI9nE1gU1EEQLOAGghiysa9xUTIEYsMyKbKEKLIhMEIgAApiUckgmmn6jaRREcDHzSTIsS3IcXLDMimyhCaywWCswREHJUDU4GgCUQ8QUIMTeIgVfNcQGIs1hwhMnOw40YQmcgKXXJPAiIOKYjSbr/JsLsYIIoJxE6gIOaJYfDAB3idb/TwpCS2E2lS2STdv3wzaeCNQgRbJQoaed4GU79mtL21cl93d2KUDZ57ahV7den6gXbHn3TxCazbJ3CSFeS2yygIoqFHyc/IASHgeLfILyGammw4hLzcJwJY3tujOd3Y0nQ7ZIaCooIg+Z/eJVW4GoYisqixctZCN/iukjWKdQ4g1iHgkgxYs6fBTfeiZJaw68AQWwVhwNDttoKfXi8XX38/8p+fypnkT3/EJNMDBIWFzKE614eGuj8RZr2YQWktO2TQpSVPvWJAURgyQQZwEgQ2wavE1RYBBHYujgBpSDVWmDD51Jo1RP7vdyVBvDuHF9eRmE56XI2CtYlQAg6MOVmw2R60gVnACFzVg1aJYMo5gnWw9WYGMgYQFowYnEASDqhOL3EzCC6FUs6GwGpTsHxhEXZpGYZWsmmpAFFEL2COuAcZmjxUrOOriWicsk09awkuGGENgwDegCAYQLFZ8QFFRfBNgRRpCLMFVg2nQ2CC4QbYXAMU3PoEofhDE3nUzCU1kbYiNVC1qfFTBCRw8GrtjxViLisGgiHUQx4MGAQMFcPDVoo6CBVc9XIkdruYSisgiwmWlIyh5sxhwcNQiRrA5UOC1pM0pbWX4OZdoZn0q+zIIoBCg9G3fB4DLPzWKze+8hkq21TfG2yX5JTSWKmM+GqElQzKZDAfrDr7n4gkvQX5evqgq1fur37M/P5nfVG+O68knhtDqyZN/Mlk3pP5I2hgwqayHrC55QSE/vuo/+cUzv2Dl3sew6kDDzA+1Pn0T/Zh/w4K4nnwCCW1MPhDsp8Y9gNVsJUpEcXyXlBtwKFVPTbqGGuqzB5sAqw7GNRx06sMyKbKEtuAtwJI2aYQAo1kPWQ2knTSQbe2+gcBRfNPgXGmAjx+WSZElNJFVBCE7QcBYg2uFwPgYhGwCM7v2KZAARFGx2RSmCcIyKbKE1l0LAQbbEAuDqMU3FsdvmFJrBceC72WQwAVpWPIWJ7NOOKGJ7JFLTqYQsPjGwyFbqMjXXMQIxjjkaQ6OtTjWwwkcHDySxDNDTjShhVBbt23VN3Zu47CPLKhY8hN5fK7/QKl4p0I3bH6lIQaW7GQRlM7tTqN7l3hp6okkNJHhwxeRx4vM/zaEKnLM3wfxN0MiQCgiW2sJguATq/uqKul0+hO14e+Jj+RdXzlmtHbvVsr0O2bJpEm369q1L3LTTWP58pdHC8Cll47Q66//BqNGjZL5d92pTzyxkiAI6Fpayte+dh1z58xC1RJYi+e5tD7lFO5ZdB9XXjmaqVOnc9dd8wgCv6F0ZXDdBMtXLGfM6H9lxIhLGXvzOFFVrv/6ddqmTRsGDhrE9793N9ZarLW4nkfnTp346YNLZP369Tp37my2b9+O67oMGHA+s2fPoaCgILID/UcSuaq6iv379wNQU11FdVUl9y5eyPDhI7SwsFCq9u0ldaiejX/5i/7X0ocYO+5bdO/Rg+1vb+fss89mwoTb+P2a51n15K+YM3c+BQUFqCrvVOwmNzeH8eMnUla2hR/+4D4mTJhMyamnkkwmZd++Sq2tq2uyo6aqkvxkLn379GX8+Imsfva3/O7555g5ex4tW7akurpabx77DTp16szChYsoLy9nwYI7uWOG8r3vLwrlAf4j8KEiqyqoNnV7ijJkyAW8+OKLLF68iGnTZmT3iZDISRAEAeW7djHmqq8weMgFAjB8xAh27dqpBhg69EKSyaSUl5erquJ5HsOHD5c1a/JUBM7tfy69ep0jxpimex9pi6pyavv2cmr79mzZvFkdYxh2ySXiOA7Lly/Tqqoq7n/gR/Tt+2kREdav/6M+t/pZfN+ncbVk1Gj2mCwIIoavX38Dv/jvR3i9rKxp2OvS5Sy5ZcJEfrXqCS4ZNpTHH3s0O3VAJDsZQLOT6g+HSNnbH9529H4RQY9IgQUKKofPwQhWTNM5VVVVOI5Dhw4dMSa7vX37DtTW1nLw4HvLnlGh2SI3zvi45pprpWPHzixYMJ+CgsLs8iYRbrjhRnnyqWfo3efTzJw1k6qqqqaHK8e83QcPldbaphZsG3qMoz7odsSxrVoVYS2Ul5c3nbe7fDfJZH6kx+QPFbmpFTY82MZu1HVdbh0/kRde+D27d5cD8NJLL+mDDz6ou3fvpnPnTzV52Udd50j03bc/WsBOnTrz/HOrWbt2ra5csVK3bXuLrl1L33X84Yl9gwcPprCwkAXz7+QPf3hJly9frk8+9SQDBw6KbFcNH9Hxys9vQW4yH4DcZC7JZB7GGC666CIZOHCQbnj1VVzPRVV5+GdLWHzPQlq0aMF3vnMrxcXFApBIJCho2apJRGMMRUVFuE7WBNdxaVV0CsYcFm3enfOZdPvtjLv5JhzXZdiwi7nxxhub3oKcnAQtWuQ3Hd+6dWtZfO/9Om/ePG688Zt4nsegQYOZOWv2x35Q/8gcd8ar8TwRwVqLMdlWaa3l4MGDmpd37M9CfNC3M9/9aYnG3/X19ep5nnied9R9j2VLI7W1tZpIJMR13cinSY9L5MrKSp1820TEGCxKu3YlzJ07TyZPnqR7975D4wKnBQu+y7PPPsPTTz+FiNCysCXDhl3CRRdfLACrVv1aly37JQCOcbj3vvtl6ZIlum7dWlSVkpISvnL1VyktLW1S6baJE3Tv3r3cMXMWp512mqgq9927WKuqq5k+fUY8begYHFfGK5VK8X//+3tcx6Fbt+506XIWAK+88jIVe/ZQWlpKadduJBIJdu7Ywfo//YnS0m6kUiluvfUWFt+zSAF27tzJzh07KO1aSo/uPRARysq2smHDK5zV9SzWrVvLdddeQyqVAmDz5tf0N795mq1lW1m2bFmTPZs2beLVDa9+7IdxstJsb0SPiJmHf+ELXHrZSGnabgO6dOnO2JvHISIkk0kBVc9zGD9+ggBMmzZVlyx5iOtv+IYCdOzUmbE3j8MYI67rojagdatW3HbbJOnYoZPOnn0HVVVV2q5dO1m5cgWdO3diyJAL+O1vnuSWW24BwDasrYo5Ns2PkxtCGMVy3+KFfOlL/6J33/3dhk81wbp1L3Lt165m3M3fBBp67iPi3t69e1Nbe4Dy8l2oKhte+RPXfPUqpky6vSE4E/bsKedLXxylixZ9l299+zuUlJRIXV2dPrF8Gf37f4Z+/c5lx1tv8bvnn9PGf8LE3fT7ctwtWUQYO+7bXDbycjksIpx//kAW/PvdTU9cyDpjjee+8MIaWhUV0alTZzEiem7/z3D//T88KvBt26Ytc+bNZ8zoL5Kfn4+qsmLFCqr27eOXj/4Pyx9/DFVl6UMP8vnBQ7Kx84fE21Gm2SI3tWSTXbh2pKMjxvDnv/yZGTOmKggTJtyGoqTSaaZNm6Lbtr3Byy+vZ9KkqdlVECJs3ryZ6dOnaI6Xw6QpU0VM9npdu5bKtdfeoPfds4jBnx+sTz25itLuPVj68CMA/PQnP+bH//EjKioqVMRQvnsX02dMU0E477wBjBgxIla9gePKECSTSYYOvZhT27c/avt55w2gcl8lNTU10BBanXlmFwYPHkJtXS3de/Rg/PiJ9Ot3rgCcdtqnOPvsnuw/cADPzc637tGzJ8n8PESEb940Vnbt3Km//vUTtG3blvM/98/k5eWJqnLZZSO1rKyMsrKt9O7bFy/H48CB/ai11NXVftznclLxseLkY4Urx4qJjxXHHuuc5u4/0ob3i8Vj/sbTf97vxQjrvJgsf5PpP3v27NGHH35YH330UW2sBn3Ul6u6uloXLVoU2QrSiSB0kcvKynT69Ol07dqV4uJifD+7DGbHjh3a6HXX1NRoZWWlQnY1JEB5ebkCbNy4kSuuuCJsM09qQu+uZ86cqVdffTWnn366NHrm06ZN1TPOOJMNG15m1qw5LF26lIqKCgYNGkRNdTXrXlpHv379OP/8z7FyxQre3r6dUaNGMWDAgLjPPg5Cb8m1tbUUFxc3FfErKip027bXyWRSHKw9SHV1NW3atKFVq1Zse/110ukUQ4cOZfToMVJYWEjr1kW0alnI1q1bwjb1pCV0kUtLS1m9+tmmSXee59GhQ0fGjLmKRQsXs2bNGvr06cPAgQMJbLb2nJ+XTYDMmjmDf/rsZ+nf/zNNCZWY5hN6d+37PnPmzNG6ujocx2HKlCn8/Oc/56233sLzPC688EJWrVpFy5aFnHH6GSRyErRv34H+/fvL0qVLtGzrVnKTSXr1OoeRI0fG3fVx8ImGUO+Ocz8oTo5DqOMnXiYTAeJlMhEgFjkCxCJHgFjkCBCLHAFikSNALHIEiEWOALHIESAWOQLEIkeAWOQIEIscAWKRI0AscgSIRY4AscgRIBY5AsQiR4BY5AgQixwBYpEjQCxyBIhFjgCxyBEgFjkCxCJHgFjkCBCLHAFikSPAXwGI31XS4dLnXgAAAABJRU5ErkJggg==" style="position:absolute;left:1660px;top:714px;width:137px;height:121px;object-fit:contain">
+</section>
+<section class="slide" data-cap="Lousa: funções de várias variáveis">
+  <h1>Funções de várias variáveis</h1>
 </section>
 <section class="slide" data-cap="Duas entradas, uma saída">
   <h1>Duas entradas, uma saída</h1>
@@ -105,6 +117,24 @@
     <p class="frag grayt" style="font-size:28px">Arraste o desenho pra girar.</p>
   </div>
   <svg id="s3" style="position:absolute;left:920px;top:250px;cursor:grab;touch-action:none" width="880" height="700"></svg>
+</section>
+<section class="slide" data-cap="Mapa de calor">
+  <h1>Outro jeito de ver: mapa de calor</h1>
+  <div class="card ice" style="left:122px;top:250px;width:760px;height:700px;padding:34px 40px">
+    <p>Em vez de altura, a saída pode virar <b>cor</b>.</p>
+    <p class="frag fh1">Partida de futebol: <b class="math">(x, y)</b> é um ponto do <b>campo</b>.</p>
+    <p class="frag fh2"><b class="math">f(x, y)</b> = quanto tempo um jogador passou ali.</p>
+    <p class="frag">Cor quente: valor <b>alto</b>. Sem cor: valor <b>baixo</b>.</p>
+    <p class="frag grayt" style="font-size:28px">É a superfície vista de cima: a cor faz o papel da altura.</p>
+  </div>
+  <div class="wh1" style="position:absolute;left:920px;top:250px;width:880px;height:700px;background:#fff;border-radius:30px">
+    <div style="position:absolute;left:28px;top:18px;font-size:22px;font-weight:700;color:var(--green)">mapa de calor de um lateral-esquerdo (dados ilustrativos)</div>
+    <div style="position:absolute;right:44px;top:18px;font-size:22px;font-weight:700;color:var(--navy)">ataque →</div>
+    <canvas id="c4" width="880" height="560" style="position:absolute;left:0;top:60px"></canvas>
+    <div class="wh2" style="position:absolute;left:150px;top:640px;width:580px;font-size:20px;color:var(--gray)">
+      <div style="height:20px;border-radius:6px;background:linear-gradient(90deg,#2f8f46,#f2e14c,#f08c00,#e03131)"></div>
+      <div style="display:flex;justify-content:space-between;margin-top:4px"><span>pouco tempo</span><span>muito tempo</span></div></div>
+  </div>
 </section>
 <section class="slide" data-cap="Curva de nível">
   <h1>Curva de nível: mesma altura</h1>
@@ -149,9 +179,11 @@
     <p class="frag math" style="font-size:30px">raios: 1 · 1,41 · 1,73 · 2</p>
     <p class="frag">Os círculos ficam <b>mais juntos</b> longe do centro.</p>
     <p class="frag">Pouco deslocamento, muita subida: a tigela fica mais <b>íngreme</b> nas bordas.</p>
-    <p class="frag grayt" style="font-size:28px">Igual a um mapa de trilha: linhas juntas = morro inclinado.</p>
+    <p class="frag ftr grayt" style="font-size:28px">Igual a um mapa de trilha: linhas juntas = morro inclinado.</p>
+    <p class="frag fcol" style="font-size:30px">Pinte cada ponto pela altura: <b>mapa de calor</b> e curvas de nível juntos.</p>
   </div>
   <svg class="plot" id="p7" style="left:920px;top:250px" width="880" height="700"></svg>
+  <svg class="plot trail" id="p7t" style="left:920px;top:250px" width="880" height="700"></svg>
 </section>
 <section class="slide" data-cap="Outro centro, mesmos papéis">
   <h1>Com parâmetros: <span class="math">q(w, b)</span></h1>
@@ -178,13 +210,18 @@
 </section>
 <section class="slide" data-cap="Por que isso importa na IA">
   <h1>Por que isso importa na IA?</h1>
-  <div class="card ice" style="left:122px;top:250px;width:760px;height:700px;padding:34px 40px">
-    <p>Um modelo <b class="math">ŷ = wx + b</b> tem <b>dois</b> parâmetros.</p>
-    <p class="frag">O erro vira uma <b>superfície</b> em cima do plano (w, b).</p>
-    <p class="frag">Treinar = achar o <b>fundo</b> dessa tigela.</p>
-    <p class="frag grayt" style="font-size:28px">Inclinação em cada direção: aula 30. A seta que aponta a subida: aula 31. Descer passo a passo: aula 36.</p>
+  <div class="col" style="left:122px;top:240px;width:1676px;font-size:32px">Treinar = mexer nos parâmetros até achar o <b>menor erro</b>.</div>
+  <div class="col" style="left:122px;top:305px;width:820px">
+    <p class="frag f1d"><b>1 parâmetro</b> (<span class="math">ŷ = wx</span>): o erro é uma <b>curva</b>.</p>
+    <p class="w1d">Só dá pra andar pra <b class="green">esquerda</b> ou pra <b class="red">direita</b>.</p>
   </div>
-  <svg id="s10" style="position:absolute;left:920px;top:250px;cursor:grab;touch-action:none" width="880" height="700"></svg>
+  <svg class="plot w1d" id="p10a" style="left:122px;top:410px" width="820" height="470"></svg>
+  <div class="col" style="left:978px;top:305px;width:820px">
+    <p class="frag f2d"><b>2 parâmetros</b> (<span class="math">ŷ = wx + b</span>): o erro é uma <b>superfície</b>.</p>
+    <p class="w2d">No mapa de (w, b), dá pra sair em <b>qualquer direção</b>.</p>
+  </div>
+  <svg class="plot w2d" id="p10b" style="left:978px;top:410px" width="820" height="470"></svg>
+  <div class="col frag grayt" style="left:122px;top:895px;width:1676px;font-size:26px">Qual direção desce? Inclinação em cada direção: aula 30 · a seta que aponta a subida: aula 31 · descer passo a passo: aula 36.</div>
 </section>
 <section class="slide" data-cap="Despedida e Moodle">
   <h1>Até a próxima aula!</h1>
@@ -422,6 +459,9 @@ function seta(P,x0,y0,x1,y1,c=RED,w=5){const id='ah'+(_ah++);
 const tx=(P,x,y,t,c=NAVY,sz=22,anc='start',dx=0,dy=0)=>`<text x="${P.X(x)+dx}" y="${P.Y(y)+dy}" font-size="${sz}" font-weight="700" fill="${c}" text-anchor="${anc}">${t}</text>`;
 // ---------- aula 29 -----------------------------------------------------------
 const f2=(x,y)=>x*x+y*y;
+// morro do exemplo e do mapa de trilha: lado leste íngreme, lado oeste suave (altura em metros)
+const pk=[0.9,0.1],alt=(x,y)=>{const dx=x-pk[0],dy=y-pk[1],sx=dx>0?0.95:3.1,sy=1.75,t=Math.atan2(dy,dx);
+  const r=Math.hypot(dx/sx,dy/sy)*(1+0.05*Math.sin(3*t+0.6));return 900*(1-r);};
 // superfície em 3D (fio), com giro arrastando
 function surf(svg,o){const W=+svg.getAttribute('width'),H=+svg.getAttribute('height');
   const st={az:o.az??0.65,el:0.5,k:o.k??null};const R=o.R??2.2,c0=o.c??[0,0],zmax=o.zmax??4,zs=o.zs??0.5,s=o.s??(W*0.22);
@@ -489,7 +529,67 @@ surf(svgEl('s3'),{f:f2,pt:[1,1],ptl:'(1, 1, 2)',ptc:'(1, 1)',title:'z = x² + y�
 (()=>{const q=(w,b)=>(w-1)**2+(b-2)**2,P=mapa('p8',{c:[1,2],h:2.6,tx:[-1,1,2,3],ty:[1,2,3,4],xl:'w',yl:'b',title:'mapa de níveis de q(w, b)'});
   P.draw({clip:`<g class="frag gq1p">${contour(P,q,1,GREEN,5)}</g>`+contour(P,q,4,BLUE,3),
     top:`<g class="frag gq0p">${P.pt(1,2,RED,'(1, 2): q = 0',false,14,-14)}</g><g class="frag gq1p">${tx(P,1.72,2.72,'1',GREEN,24)}</g>`+tx(P,2.45,3.45,'4',BLUE,24)});})();
-surf(svgEl('s10'),{f:(w,b)=>(w-1)**2+(b-2)**2,c:[1,2],xl:'w',yl:'b',pt:[1,2],ptl:'fundo',title:'erro em cima do plano (w, b)'});
+// mapa de trilha: morro com um lado íngreme (leste) e um lado suave (oeste)
+(()=>{const sv=svgEl('p7t'),W=880,H=700,xr=[-3.3,3.3],yr=[-2.62,2.62];
+  const P={xr,yr,X:x=>(x-xr[0])/(xr[1]-xr[0])*W,Y:y=>H-(y-yr[0])/(yr[1]-yr[0])*H};
+
+  const BR='#9A6B3C';let g=`<rect width="${W}" height="${H}" rx="30" fill="#F7F1E1"/>`;
+  g+=`<clipPath id="tclip"><rect width="${W}" height="${H}" rx="30"/></clipPath><g clip-path="url(#tclip)">`;
+  // camada de cor (mapa de calor da altitude), revelada num passo à parte
+  {const nx=220,ny=175,cv=document.createElement('canvas');cv.width=nx;cv.height=ny;const c=cv.getContext('2d'),im=c.createImageData(nx,ny);
+   const st=[[0,[47,143,70]],[0.35,[242,225,76]],[0.65,[240,140,0]],[1,[224,49,49]]];
+   const col=v=>{for(let i=1;i<st.length;i++)if(v<=st[i][0]){const [a,ca]=st[i-1],[b,cb]=st[i],t=(v-a)/(b-a);return ca.map((q,j)=>q+(cb[j]-q)*t);}return st[3][1];};
+   for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const x=xr[0]+(i+0.5)/nx*(xr[1]-xr[0]),y=yr[1]-(j+0.5)/ny*(yr[1]-yr[0]),h=alt(x,y),k=4*(j*nx+i);
+     const c3=col(Math.max(0,h)/900);im.data[k]=c3[0];im.data[k+1]=c3[1];im.data[k+2]=c3[2];im.data[k+3]=h>0?235:Math.max(0,235+h*1.2);}
+   c.putImageData(im,0,0);g+=`<image class="gcol" href="${cv.toDataURL()}" x="0" y="0" width="${W}" height="${H}" preserveAspectRatio="none"/>`;}
+  for(let k=100;k<=800;k+=100) g+=contour(P,alt,k,BR,k%500==0?4:2.2,140);
+  // trilhas
+  const pl=pts=>pts.map((p,i)=>(i?'L':'M')+P.X(p[0]).toFixed(1)+' '+P.Y(p[1]).toFixed(1)).join('');
+  g+=`<path d="${pl([[2.75,-1.05],[2.05,-0.55],[1.35,-0.15],[0.95,0.08]])}" fill="none" stroke="${RED}" stroke-width="6" stroke-dasharray="14 9" stroke-linecap="round"/>`;
+  g+=`<path d="${pl([[-3.2,-1.6],[-2.6,-1.0],[-2.0,-0.9],[-1.4,-0.4],[-0.7,-0.3],[0.0,0.05],[0.85,0.1]])}" fill="none" stroke="${GREEN}" stroke-width="6" stroke-dasharray="14 9" stroke-linecap="round"/>`;
+  g+=`</g>`;
+  // cume e rótulos de altitude
+  g+=`<path d="M${P.X(pk[0])} ${P.Y(pk[1])-16}l14 24h-28z" fill="${NAVY}"/>`+tx(P,pk[0],pk[1],'900 m',NAVY,22,'middle',0,-26);
+  [100,300,500].forEach(k=>{const y=pk[1]+0.75;let a=-3.3,b=pk[0];for(let i=0;i<40;i++){const m=(a+b)/2;(alt(m,y)<k)?a=m:b=m;}
+    g+=`<text x="${P.X(a)}" y="${P.Y(y)+6}" font-size="17" font-weight="700" fill="${BR}" text-anchor="middle" stroke="#F7F1E1" stroke-width="6" paint-order="stroke">${k} m</text>`;});
+  const box=(x,y,w,c,l1,l2)=>`<rect x="${x}" y="${y}" width="${w}" height="74" rx="14" fill="#fff" stroke="${c}" stroke-width="3"/>`+
+    `<text x="${x+16}" y="${y+31}" font-size="22" font-weight="700" fill="${c}">${l1}</text><text x="${x+16}" y="${y+60}" font-size="20" fill="${INK}">${l2}</text>`;
+  g+=box(530,520,320,RED,'trilha curta e íngreme','linhas juntas: sobe rápido');
+  g+=box(30,560,350,GREEN,'trilha longa e suave','linhas separadas: sobe devagar');
+  g+=`<text x="28" y="44" font-size="22" font-weight="700" fill="${GREEN}">mapa de trilha: curvas de nível de um morro</text>`;
+  g+=`<g class="gcol"><defs><linearGradient id="tgr"><stop offset="0" stop-color="#2f8f46"/><stop offset=".35" stop-color="#f2e14c"/><stop offset=".65" stop-color="#f08c00"/><stop offset="1" stop-color="#e03131"/></linearGradient></defs>
+    <rect x="560" y="70" width="290" height="18" rx="6" fill="url(#tgr)"/><text x="560" y="112" font-size="18" fill="${INK}">0 m</text><text x="850" y="112" font-size="18" fill="${INK}" text-anchor="end">900 m</text></g>`;
+  sv.innerHTML=g;})();
+// slide 11: 1D (só esquerda ou direita) x 2D (qualquer direção)
+(()=>{const E=w=>(w-1)**2,P=plot(svgEl('p10a'),{xr:[-0.9,3.1],yr:[-1.5,4.3],ticksX:[],ticksY:[],title:'1D: o erro E(w)',xl:'w',yl:'E'});
+  const w0=2.2;
+  P.draw({clip:P.curve(E,-0.9,3.1,BLUE,5)+P.seg(w0,0,w0,E(w0),GRAY,2,'6 6'),
+    top:seta(P,w0-0.12,0,w0-0.95,0,GREEN,7)+seta(P,w0+0.12,0,w0+0.85,0,RED,7)+P.pt(w0,E(w0),NAVY)+P.pt(w0,0,NAVY)+
+      tx(P,w0-0.55,0,'esquerda: desce',GREEN,22,'middle',0,40)+tx(P,w0+0.5,0,'direita: sobe',RED,22,'middle',0,40)+
+      tx(P,w0,0,'só 2 opções',NAVY,26,'middle',0,84)});})();
+(()=>{const q=(w,b)=>(w-1)**2+(b-2)**2,sv=svgEl('p10b'),r=eqr(sv,1.5,2.2,2.1);
+  const P=plot(sv,{...r,ticksX:[-1,1,2,3,4],ticksY:[1,2,3,4],title:'2D: mapa de níveis do erro q(w, b)',xl:'w',yl:'b'});
+  const p0=[2.6,3.0];let ar='';for(let i=0;i<16;i++){const t=i/16*2*Math.PI;ar+=seta(P,p0[0]+0.12*Math.cos(t),p0[1]+0.12*Math.sin(t),p0[0]+0.72*Math.cos(t),p0[1]+0.72*Math.sin(t),GRAY,3.5);}
+  P.draw({clip:[0.5,1,2,4,6.5].map(k=>contour(P,q,k,GREEN,3)).join(''),
+    top:P.pt(1,2,RED,'fundo',false,14,-14)+ar+P.pt(p0[0],p0[1],NAVY)+tx(P,p0[0]+0.85,p0[1]+0.25,'infinitas',NAVY,24)+tx(P,p0[0]+0.85,p0[1]-0.05,'opções',NAVY,24)});})();
+// mapa de calor do futebol: campo 105 × 68 m
+(()=>{const cv=svgEl('c4'),ctx=cv.getContext('2d'),W=880,H=560,m=40,sc=(W-2*m)/105,oy=(H-68*sc)/2;
+  const X=x=>m+x*sc,Y=y=>oy+(68-y)*sc;
+  const blobs=[[30,58,9,6,0.7],[52,60,11,6,1],[72,61,9,5,0.85],[88,58,6,6,0.55],[40,48,8,8,0.45],[20,50,7,8,0.4],[92,44,4,4,0.25],[60,48,7,6,0.3]];
+  const f=(x,y)=>blobs.reduce((s,[a,b,sx,sy,h])=>s+h*Math.exp(-(((x-a)/sx)**2+((y-b)/sy)**2)/2),0);
+  const off=document.createElement('canvas'),nx=210,ny=136;off.width=nx;off.height=ny;const oc=off.getContext('2d'),img=oc.createImageData(nx,ny);
+  const st=[[0,[47,143,70]],[0.35,[242,225,76]],[0.65,[240,140,0]],[1,[224,49,49]]];
+  const col=v=>{for(let i=1;i<st.length;i++)if(v<=st[i][0]){const [a,ca]=st[i-1],[b,cb]=st[i],t=(v-a)/(b-a);return ca.map((c,j)=>c+(cb[j]-c)*t);}return st[st.length-1][1];};
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const v=Math.min(1,f((i+0.5)/nx*105,68-(j+0.5)/ny*68)/1.05),c=col(v),k=4*(j*nx+i);
+    img.data[k]=c[0];img.data[k+1]=c[1];img.data[k+2]=c[2];img.data[k+3]=255;}
+  oc.putImageData(img,0,0);ctx.imageSmoothingEnabled=true;ctx.drawImage(off,X(0),Y(68),105*sc,68*sc);
+  ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=3;
+  const rc=(x0,y0,x1,y1)=>ctx.strokeRect(X(x0),Y(y1),(x1-x0)*sc,(y1-y0)*sc);
+  rc(0,0,105,68);ctx.beginPath();ctx.moveTo(X(52.5),Y(0));ctx.lineTo(X(52.5),Y(68));ctx.stroke();
+  ctx.beginPath();ctx.arc(X(52.5),Y(34),9.15*sc,0,2*Math.PI);ctx.stroke();
+  rc(0,13.84,16.5,54.16);rc(88.5,13.84,105,54.16);rc(0,24.84,5.5,43.16);rc(99.5,24.84,105,43.16);
+  ctx.beginPath();ctx.arc(X(11),Y(34),9.15*sc,-0.93,0.93);ctx.stroke();ctx.beginPath();ctx.arc(X(94),Y(34),9.15*sc,Math.PI-0.93,Math.PI+0.93);ctx.stroke();
+})();
 
 // ---------- navegação ------------------------------------------------------
 let cur=0;
