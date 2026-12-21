@@ -143,7 +143,7 @@
     <p class="frag" style="margin:10px 0">Agora o <b>a</b> é que é um número fixo.</p>
     <p class="frag math" style="font-size:30px;margin:10px 0">derivada: <b>4b − 36</b> → em b = 10: <b style="color:#2B78C2">4</b></p>
     <p class="frag math" style="font-size:28px;margin:18px 0 0">Em geral: <b>∂E/∂b = 2(b − 10) + 2(3a + b − 14)</b></p></div>
-  <p class="frag ro" style="position:absolute;left:122px;top:780px;width:1560px;margin:0;font-size:30px">Lê-se “derivada parcial de E em a”. Também se escreve <b class="math">E<sub>a</sub></b> e <b class="math">E<sub>b</sub></b>. O 6 e o 2 vêm da regra da cadeia (aula 23).<br>As taxas 12 e 4 <b>não são</b> o erro 4.</p>
+  <p class="frag ro" style="position:absolute;left:122px;top:780px;width:1560px;margin:0;font-size:30px">Lê-se “derivada parcial de E em a”. Também se escreve <b class="math">E<sub>a</sub></b> e <b class="math">E<sub>b</sub></b>. O 6 vem da regra da cadeia (aula 23).<br>As taxas 12 e 4 <b>não são</b> o erro 4.</p>
 </section>
 <section class="slide" data-cap="Fatiar a tigela (interativo)">
   <h1>Fatiar a tigela do erro</h1>
@@ -154,7 +154,7 @@
       <span class="math">b</span><input type="range" id="sy5" min="8" max="12" step="0.05" value="10"></div>
     <p class="math" id="m5" style="font-size:24px;margin:8px 0 0;line-height:1.45"></p>
   </div>
-  <svg id="s5" style="position:absolute;left:100px;top:540px;cursor:grab;touch-action:none" width="800" height="420"></svg>
+  <svg id="s5" data-controle style="position:absolute;left:100px;top:540px;cursor:grab;touch-action:none" width="800" height="420"></svg>
   <svg class="plot" id="q5" style="left:920px;top:250px" width="880" height="700"></svg>
 </section>
 <section class="slide" data-cap="Conferindo com passos pequenos">
@@ -174,13 +174,13 @@
 </section>
 <section class="slide" data-cap="Quatro cuidados">
   <h1>Quatro cuidados</h1>
-  <div class="cd ice" style="left:122px;top:240px;width:1560px;height:160px"><b class="t">1 · o que fica parado é constante</b>
+  <div class="cd ice" style="left:122px;top:240px;width:1560px;height:145px"><b class="t">1 · o que fica parado é constante</b>
     Em <b class="math">∂E/∂a</b>, o termo <b class="math">(b − 10)²</b> não tem a: deriva <b>zero</b>.</div>
-  <div class="cd mint frag" style="left:122px;top:420px;width:1560px;height:160px"><b class="t">2 · a letra parada pode ficar na resposta</b>
+  <div class="cd mint frag" style="left:122px;top:405px;width:1560px;height:145px"><b class="t">2 · a letra parada pode ficar na resposta</b>
     <b class="math">∂E/∂a = 6(3a + b − 14)</b>: o b continua lá dentro, valendo como um número.</div>
-  <div class="cd ice frag" style="left:122px;top:600px;width:1560px;height:160px"><b class="t">3 · o x não é variável aqui</b>
+  <div class="cd ice frag" style="left:122px;top:570px;width:1560px;height:145px"><b class="t">3 · o x não é variável aqui</b>
     O 3 e o 14 são o dia observado (x e y): <b>dados fixos</b>. Quem varia são os parâmetros <b class="math">a</b> e <b class="math">b</b>.</div>
-  <div class="cd peach frag" style="left:122px;top:780px;width:1560px;height:160px"><b class="t">4 · taxa não é erro</b>
+  <div class="cd peach frag" style="left:122px;top:735px;width:1560px;height:145px"><b class="t">4 · taxa não é erro</b>
     Em <b class="math">(1, 11)</b>: erro <b class="math">E = 1</b>, mas <b class="math">∂E/∂a = 0</b> e <b class="math">∂E/∂b = 2</b>. Taxa zero não quer dizer erro zero.</div>
 </section>
 <section class="slide" data-cap="Pausa (aula 30)">
@@ -276,7 +276,7 @@
     <button class="btn" id="ng8">mostrar a seta ao contrário</button><button class="btn" id="tg8">mostrar o nível</button>
     <p class="grayt" style="font-size:26px;margin-top:16px">Seta vermelha: o gradiente (encolhido pra caber). Laranja: ao contrário.</p>
   </div>
-  <svg class="plot" id="p8" style="left:920px;top:250px;cursor:crosshair;touch-action:none" width="880" height="700"></svg>
+  <svg class="plot" id="p8" data-controle style="left:920px;top:250px;cursor:crosshair;touch-action:none" width="880" height="700"></svg>
 </section>
 <section class="slide" data-cap="Conferindo com números">
   <h1>Conferindo com números</h1>
@@ -331,7 +331,7 @@
        padding:34px 58px;box-sizing:border-box;font-size:32px;font-weight:700;line-height:55px">
     • ŷ = ax + b: o x vem dos dados; o que varia são a e b<br>
     • Parcial: congela um parâmetro e deriva no outro<br>
-    • Gradiente: ∇E = (E_a, E_b), uma seta no plano (a, b)<br>
+    • Gradiente: ∇E = (E<sub>a</sub>, E<sub>b</sub>), uma seta no plano (a, b)<br>
     • ∇E: o erro sobe mais rápido · −∇E: desce mais rápido (passos pequenos)<br>
     • A seta cruza o nível em ângulo reto<br>
     • Gradiente (0, 0): candidato, não garantia de mínimo</div>
@@ -359,7 +359,7 @@
 </section>
 
 </div>
-<div id="help">← → navegar · F tela cheia · escreva em qualquer lugar · H esconde a barra da lousa</div>
+<div id="help">← → navegar · F tela cheia · escreva em qualquer lugar · C cor · E borracha · H esconde a barra da lousa</div>
 
 <script>
 // ===================== LOUSA: o slide inteiro vira área de escrita =====================
