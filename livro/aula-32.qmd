@@ -4,7 +4,7 @@ title: "Interpretar o gradiente num gráfico"
 
 ::: {.materiais}
 [<i class="bi bi-file-earmark-pdf"></i> Apostila em PDF](materiais/apostila/aula-32.pdf){.mat .mat-pdf target="_blank"}
-[<i class="bi bi-easel"></i> Slides](materiais/slides/aula-31-32.html){.mat .mat-slides target="_blank"}
+[<i class="bi bi-easel"></i> Slides](materiais/slides/aula-30-32.html){.mat .mat-slides target="_blank"}
 [<i class="bi bi-youtube"></i> Apêndice 1](https://www.youtube.com/watch?v=Vn4ZuylKYQk){.mat .mat-apx target="_blank"}
 [<i class="bi bi-youtube"></i> Apêndice 2](https://www.youtube.com/watch?v=aqrIQvLf-Jc){.mat .mat-apx target="_blank"}
 :::
