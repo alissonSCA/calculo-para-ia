@@ -64,12 +64,12 @@ As aulas marcadas com <span class="vid ok">▶ vídeo</span> têm uma videoaula.
 | 28 | A definir | Extremos no intervalo e funções de duas entradas | [Apostila](materiais/apostila/aula-28.pdf) |
 | 29 | A definir | Superfícies e curvas de nível | [Apostila](materiais/apostila/aula-29.pdf) · [Slide](materiais/slides/aula-29.html) · [Apêndice 1](https://www.youtube.com/watch?v=wOKf90AVXCo) · [Apêndice 2](https://www.youtube.com/watch?v=GweenhnPM-M) <span class="vid ok">▶ vídeo</span> |
 | 30 | A definir | Derivadas parciais: uma variável por vez | [Apostila](materiais/apostila/aula-30.pdf) |
-| 31 | A definir | Gradiente: cálculo e direção | [Apostila](materiais/apostila/aula-31.pdf) · [Slide](materiais/slides/aula-31-32.html) <span class="vid ok">▶ vídeo</span> |
+| 31 | A definir | Gradiente: cálculo e direção | [Apostila](materiais/apostila/aula-31.pdf) |
 | 32 | A definir | Interpretar o gradiente num gráfico | [Apostila](materiais/apostila/aula-32.pdf) · [Slide](materiais/slides/aula-31-32.html) · [Apêndice 1](https://www.youtube.com/watch?v=Vn4ZuylKYQk) · [Apêndice 2](https://www.youtube.com/watch?v=aqrIQvLf-Jc) <span class="vid ok">▶ vídeo</span> |
 | 33 | A definir | Custo de um modelo com dois parâmetros | [Apostila](materiais/apostila/aula-33.pdf) [Notebook](materiais/notebooks/perda-regressao-linear.ipynb) [Colab](https://colab.research.google.com/github/alissonSCA/calculo-para-ia/blob/main/materiais/notebooks/perda-regressao-linear.ipynb) |
 | 34 | A definir | Oficina: gradiente e custo | [Apostila](materiais/apostila/aula-34.pdf) |
 | 35 | A definir | Síntese de superfícies e gradientes | [Apostila](materiais/apostila/aula-35.pdf) |
-| 36 | A definir | Descida do gradiente: um passo | [Apostila](materiais/apostila/aula-36.pdf) · [Slide](materiais/slides/aula-36-37.html) <span class="vid ok">▶ vídeo</span> |
+| 36 | A definir | Descida do gradiente: um passo | [Apostila](materiais/apostila/aula-36.pdf) |
 | 37 | A definir | Taxa de aprendizado e convergência | [Apostila](materiais/apostila/aula-37.pdf) · [Slide](materiais/slides/aula-36-37.html) <span class="vid ok">▶ vídeo</span> |
 | 38 | A definir | Regra da cadeia e retropropagação: uma primeira ideia | [Apostila](materiais/apostila/aula-38.pdf) · [Slide](materiais/slides/aula-38.html) · [Apêndice 1](https://www.youtube.com/watch?v=g6utIOckGw4) <span class="vid ok">▶ vídeo</span> |
 | 39 | A definir | Integração e revisão final | [Apostila](materiais/apostila/aula-39.pdf) |
