@@ -1,0 +1,45 @@
+---
+toc: false
+---
+
+# Apresentação {.unnumbered}
+
+::: {.hero}
+As ideias do Cálculo que sustentam os modelos de Inteligência Artificial: de funções e gráficos a limites e derivadas, e daí a gradientes e à descida do gradiente, o método usado para treinar modelos.
+
+[Começar pela Aula 1](aula-01.qmd){.btn .btn-primary .btn-lg}
+:::
+
+Material da disciplina do Curso Superior em Inteligência Artificial do IFCE, oferecido em parceria com a Universidade Aberta do Brasil (UAB). Os temas de IA aparecem desde o início: modelos que fazem previsões, ajuste de uma reta a observações, funções de ativação (ReLU, sigmoide e tanh), softmax, custo de um modelo, taxa de aprendizado e uma primeira ideia de retropropagação. Cada aula traz exemplos resolvidos e exercícios de fixação para fazer no caderno, sem necessidade de programar.
+
+## As três unidades
+
+::: {.unidades}
+::: {.unidade .u1}
+[Unidade 1 · Aulas 1 a 13]{.tag}
+
+[Funções e modelos](aula-01.qmd){.card-title}
+
+Funções lineares, quadráticas, exponenciais e logaritmos, ativações e softmax.
+:::
+
+::: {.unidade .u2}
+[Unidade 2 · Aulas 14 a 27]{.tag}
+
+[Limites e derivadas](aula-14.qmd){.card-title}
+
+Limites, continuidade, derivada, regras de derivação e extremos.
+:::
+
+::: {.unidade .u3}
+[Unidade 3 · Aulas 28 a 40]{.tag}
+
+[Várias variáveis e otimização](aula-28.qmd){.card-title}
+
+Derivadas parciais, gradiente, descida do gradiente e retropropagação.
+:::
+:::
+
+## Como usar este livro
+
+Cada aula é um capítulo. No topo de cada um ficam os materiais da aula: a apostila em PDF, os slides, a videoaula e os vídeos extras (apêndices), quando houver. Logo abaixo vem o texto da aula, com exemplos resolvidos e exercícios de fixação. A busca, no alto da barra lateral, encontra qualquer termo no livro inteiro.

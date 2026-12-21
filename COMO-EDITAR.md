@@ -2,22 +2,33 @@
 
 Site da disciplina: https://alissonSCA.github.io/calculo-para-ia/
 
+O site é um livro feito com o [Quarto](https://quarto.org/). Os textos ficam na pasta `livro/`, e o site gerado fica na raiz do repositório, que é a pasta publicada pelo GitHub Pages.
+
+## Onde fica cada coisa
+
+- `livro/aula-NN.qmd`: um capítulo por aula. No topo ficam os botões de materiais (apostila em PDF, slides, videoaula e apêndices) e, quando houver videoaula, o vídeo embutido. Depois vem o texto da apostila.
+- `livro/index.qmd`: a página de apresentação.
+- `livro/referencias.qmd`: a bibliografia.
+- `livro/_quarto.yml`: a ordem dos capítulos e as três unidades.
+- `livro/estilo.scss`: cores e aparência.
+- `materiais/`: PDFs das apostilas, slides, gráficos interativos e notebooks. Os capítulos apontam para esses arquivos.
+
 ## Como adicionar materiais
 
-Tudo é organizado pelo `cronograma.md`: uma tabela por unidade, uma linha por aula.
+- **Arquivo novo:** envie para `materiais/slides/`, `materiais/listas/`, `materiais/notebooks/` ou `materiais/interativos/` e acrescente um botão no bloco `::: {.materiais}` do capítulo da aula, seguindo o modelo dos botões que já estão lá.
+- **Videoaula:** acrescente o botão `.mat-video` com o link do Drive e, se quiser o vídeo embutido, o bloco `::: {.video-wrap}` com o endereço terminado em `/preview` (veja a Aula 2).
+- **Vídeos sugeridos nos slides:** todo vídeo que um slide indica (os slides "Apêndice N") também entra no capítulo da aula como `Apêndice 1`, `Apêndice 2`, na mesma ordem dos slides. Só o número, sem o título do vídeo.
+- **Slide ou vídeo de mais de uma aula:** o link do slide, o vídeo e os apêndices ficam só na última dessas aulas.
+- **Texto da aula:** edite o `.qmd` direto. Fórmulas entre `$...$`; destaques com `::: {.callout-tip title="Exemplo resolvido"}`, `.callout-warning` (Atenção) e `.callout-note` (Pratique).
 
-- **Apostila:** `materiais/apostila/aula-NN.pdf`, já linkada em cada aula.
-- **Outros materiais:** envie o arquivo para `materiais/slides/`, `materiais/listas/`, `materiais/notebooks/` ou `materiais/interativos/` (páginas HTML) e acrescente o link na coluna "Materiais" da aula, separado por um espaço. Ex.: `[Slides](materiais/slides/aula-05.pdf)`.
-- **Vídeos sugeridos nos slides:** todo vídeo que um slide indica (os slides "Apêndice N") também entra no cronograma, na linha da aula, como `[Apêndice 1](link)`, `[Apêndice 2](link)`, na mesma ordem dos slides. Só o número, sem o título do vídeo.
-- **Slide ou vídeo de mais de uma aula:** o link do slide, o vídeo e os apêndices ficam só na última dessas aulas. As anteriores ficam só com a apostila.
-- **Datas:** troque "A definir" pela data na coluna "Data".
-- **Avisos:** edite `index.md`.
+## Como o site é atualizado
 
-Dá para fazer tudo pela própria interface do GitHub ("Add file" → "Upload files" ou o lápis de edição). O site atualiza sozinho em 1 ou 2 minutos após cada commit.
+Ao fazer commit de qualquer mudança em `livro/` na `main`, a ação "Gerar o livro" (em `.github/workflows/livro.yml`) roda o Quarto e faz o commit do site gerado na raiz. O site atualiza 1 ou 2 minutos depois. Dá para fazer tudo pela própria interface do GitHub.
 
-## Rodar localmente (opcional)
+Para gerar no seu computador, instale o Quarto e rode, na raiz do repositório:
 
 ```bash
-bundle install
-bundle exec jekyll serve
+bash livro/publicar.sh
 ```
+
+Para só ver o livro enquanto edita: `cd livro && quarto preview`.

@@ -8,7 +8,7 @@ Bem-vindo(a) ao repositório da disciplina **Cálculo aplicado à Inteligência 
 
 **https://alissonsca.github.io/calculo-para-ia/**
 
-No site você encontra o cronograma das 40 aulas, a apostila de cada aula em PDF e os materiais extras (gráficos interativos, slides, listas e notebooks), além dos critérios de avaliação.
+O site é um livro-texto on-line: cada uma das 40 aulas é um capítulo, com o texto da apostila, a apostila em PDF, os slides, a videoaula e os vídeos extras (apêndices), quando houver.
 
 ## Sobre a disciplina
 
@@ -24,7 +24,7 @@ Cada aula traz exemplos resolvidos e exercícios de fixação para fazer no cade
 
 ## Como estudar
 
-1. Antes de cada aula, abra o [cronograma](https://alissonsca.github.io/calculo-para-ia/cronograma.html) e baixe o PDF da aula.
+1. Abra o [livro](https://alissonsca.github.io/calculo-para-ia/) e vá ao capítulo da aula (ou baixe o PDF dela).
 2. Leia o texto, refaça os exemplos resolvidos e tente os exercícios de fixação.
 3. Use os materiais extras da aula (como os gráficos interativos) para explorar as ideias.
 4. As aulas 13, 27 e 40 são guias de estudo para as avaliações.
