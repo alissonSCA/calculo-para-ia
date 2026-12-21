@@ -35,6 +35,5 @@ Se preferir baixar direto daqui do GitHub:
 
 - `materiais/apostila/`: a apostila, um PDF por aula
 - `materiais/interativos/`: gráficos interativos (abra pelo site para usar no navegador)
-- `materiais/notebooks/`: notebooks em Python, que podem ser abertos no Google Colab
 
 Bons estudos!
