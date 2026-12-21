@@ -1,0 +1,50 @@
+/*-- scss:defaults --*/
+// Paleta da disciplina (mesmas cores da apostila e dos slides)
+$navy: #183047;
+$teal: #176c73;
+$amber: #b57929;
+$green: #289E4B;
+$primary: $teal;
+$body-color: #263646;
+$headings-color: $navy;
+$link-color: $teal;
+$font-family-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+$sidebar-bg: #f3f7f8;
+$toc-color: $teal;
+
+/*-- scss:rules --*/
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+body { font-size: 1.05rem; line-height: 1.65; }
+h1.title, .quarto-title .title { color: $navy; font-weight: 700; }
+.chapter-number { color: $teal; }
+h2 { border-bottom: 2px solid #e3ecef; padding-bottom: .25rem; margin-top: 2rem; }
+.sidebar-title { color: $navy; font-weight: 700; }
+.sidebar-item-section > .sidebar-item-container .sidebar-item-text { font-weight: 600; color: $navy; }
+
+// botões de materiais no topo de cada aula
+.materiais { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0 1.25rem; }
+.materiais p { display: contents; }
+a.mat { display: inline-flex; align-items: center; gap: .4rem; padding: .45rem .9rem; border-radius: 999px;
+  border: 1.5px solid #cfe0e3; background: #fff; color: $navy; text-decoration: none; font-weight: 600; font-size: .92rem; }
+a.mat:hover { border-color: $teal; background: #eef6f7; }
+a.mat-video { background: $teal; border-color: $teal; color: #fff; }
+a.mat-video:hover { background: darken($teal, 6%); color: #fff; }
+a.mat-apx i { color: #e50012; }
+.video-wrap { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; margin-bottom: 1.5rem;
+  box-shadow: 0 6px 18px rgba(24,48,71,.12); }
+.video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+// página inicial
+.hero { background: linear-gradient(135deg, $navy, $teal); color: #fff; border-radius: 18px; padding: 1.75rem 2rem; margin-bottom: 1.5rem; font-size: 1.12rem; }
+.hero p { margin-bottom: 1rem; }
+.hero .btn-primary { background: #fff; color: $navy; border: 0; font-weight: 700; }
+.unidades { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin: 1rem 0 1.5rem; }
+.unidade { border-radius: 16px; padding: 1.1rem 1.2rem; border: 1px solid #e3ecef; border-top: 6px solid $teal; background: #fff; }
+.unidade.u2 { border-top-color: $amber; } .unidade.u3 { border-top-color: $green; }
+.unidade p { margin-bottom: .4rem; font-size: .95rem; }
+.unidade .tag { font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: #5c6f7d; font-weight: 600; }
+.unidade a.card-title { font-size: 1.2rem; font-weight: 700; color: $navy; text-decoration: none; }
+
+// tabelas e destaques
+table { font-size: .95rem; }
+.callout { border-radius: 10px; }

@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.26">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>18&nbsp; Síntese de limites e taxa média de variação – Cálculo aplicado à Inteligência Artificial</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./aula-19.html" rel="next">
+<link href="./aula-17.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-daf68b3c617ac0ae5b1a295e555a32f8.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./aula-14.html">Unidade 2: Limites e derivadas</a></li><li class="breadcrumb-item"><a href="./aula-18.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Síntese de limites e taxa média de variação</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Cálculo aplicado à Inteligência Artificial</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/alissonSCA/calculo-para-ia" title="Código fonte" class="quarto-navigation-tool px-1" aria-label="Código fonte"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Procurar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Apresentação</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Unidade 1: Funções e modelos</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Números, plano cartesiano e ideia de função</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Função linear: tabelas, gráficos e previsões</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Ajustando uma reta a observações</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Quadráticas e leitura do vértice</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Funções exponenciais e crescimento</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Logaritmos: domínio e escala</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Composição e ordem das operações</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Funções de ativação (ReLU, sigmoide e tanh) e o neurônio artificial</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Softmax: saídas que somam 1</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Comparando modelos e gráficos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Aproximação e limites pelo gráfico</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Limites laterais e revisão do primeiro terço</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Guia de estudo: revisão para a Prova 1</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Unidade 2: Limites e derivadas</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Quando um limite existe</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Continuidade e gráficos com saltos</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Assíntotas e comportamento distante</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Continuidade em modelos por partes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-18.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Síntese de limites e taxa média de variação</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-19.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Derivada: inclinação e taxa instantânea</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Secantes, tangentes e simulação</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-21.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Derivar constantes, potências e somas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-22.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">22</span>&nbsp; <span class="chapter-title">Derivadas de exponencial e logaritmo</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-23.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">23</span>&nbsp; <span class="chapter-title">Produto, quociente e cadeia simples</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-24.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">24</span>&nbsp; <span class="chapter-title">Derivada de funções de ativação</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-25.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">25</span>&nbsp; <span class="chapter-title">Extremos e sinal da derivada</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-26.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">26</span>&nbsp; <span class="chapter-title">Problemas de taxas e revisão do segundo terço</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-27.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">27</span>&nbsp; <span class="chapter-title">Guia de estudo: limites e derivadas</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Unidade 3: Várias variáveis e otimização</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-28.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">28</span>&nbsp; <span class="chapter-title">Extremos no intervalo e funções de duas entradas</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-29.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">29</span>&nbsp; <span class="chapter-title">Superfícies e curvas de nível</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-30.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">30</span>&nbsp; <span class="chapter-title">Derivadas parciais: uma variável por vez</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-31.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">31</span>&nbsp; <span class="chapter-title">Gradiente: cálculo e direção</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-32.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">32</span>&nbsp; <span class="chapter-title">Interpretar o gradiente num gráfico</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-33.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">33</span>&nbsp; <span class="chapter-title">Custo de um modelo com dois parâmetros</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-34.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">34</span>&nbsp; <span class="chapter-title">Oficina: gradiente e custo</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-35.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">35</span>&nbsp; <span class="chapter-title">Síntese de superfícies e gradientes</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-36.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">36</span>&nbsp; <span class="chapter-title">Descida do gradiente: um passo</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-37.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">37</span>&nbsp; <span class="chapter-title">Taxa de aprendizado e convergência</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-38.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">38</span>&nbsp; <span class="chapter-title">Regra da cadeia e retropropagação: uma primeira ideia</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-39.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">39</span>&nbsp; <span class="chapter-title">Integração e revisão final</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./aula-40.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">40</span>&nbsp; <span class="chapter-title">Guia final de estudo: gradientes e otimização</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./referencias.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Referências</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Nesta aula</h2>
+   
+  <ul class="collapse">
+  <li><a href="#ponto-chegada-e-continuidade" id="toc-ponto-chegada-e-continuidade" class="nav-link active" data-scroll-target="#ponto-chegada-e-continuidade">1. Ponto, chegada e continuidade</a></li>
+  <li><a href="#perto-de-um-número-ou-longe-no-eixo" id="toc-perto-de-um-número-ou-longe-no-eixo" class="nav-link" data-scroll-target="#perto-de-um-número-ou-longe-no-eixo">2. Perto de um número ou longe no eixo</a></li>
+  <li><a href="#duas-entradas-e-uma-taxa-média" id="toc-duas-entradas-e-uma-taxa-média" class="nav-link" data-scroll-target="#duas-entradas-e-uma-taxa-média">3. Duas entradas e uma taxa média</a></li>
+  <li><a href="#o-sinal-depende-dos-extremos" id="toc-o-sinal-depende-dos-extremos" class="nav-link" data-scroll-target="#o-sinal-depende-dos-extremos">4. O sinal depende dos extremos</a></li>
+  <li><a href="#fixação-resolva-no-caderno" id="toc-fixação-resolva-no-caderno" class="nav-link" data-scroll-target="#fixação-resolva-no-caderno">Fixação — resolva no caderno</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./aula-14.html">Unidade 2: Limites e derivadas</a></li><li class="breadcrumb-item"><a href="./aula-18.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Síntese de limites e taxa média de variação</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Síntese de limites e taxa média de variação</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="materiais">
+<p><a href="materiais/apostila/aula-18.pdf" class="mat mat-pdf" target="_blank"><i class="bi bi-file-earmark-pdf"></i> Apostila em PDF</a></p>
+</div>
+<p>Na primeira metade, vamos reunir as perguntas que um gráfico responde sobre limites, continuidade e assíntotas. Na segunda, escolheremos <strong>duas entradas</strong> para medir quanto a saída mudou entre elas. Faça os esboços no caderno, com eixos identificados; calculadora comum é opcional.</p>
+<section id="ponto-chegada-e-continuidade" class="level2">
+<h2 class="anchored" data-anchor-id="ponto-chegada-e-continuidade">1. Ponto, chegada e continuidade</h2>
+<p>O <strong>valor no ponto</strong> <span class="math inline">\(f(c)\)</span> é a saída atribuída à entrada <span class="math inline">\(c\)</span>, se ela pertence ao domínio. O <strong>limite em <span class="math inline">\(c\)</span></strong> descreve a altura de chegada quando usamos entradas permitidas cada vez mais próximas de <span class="math inline">\(c\)</span>, mas diferentes de <span class="math inline">\(c\)</span>. No desenho, um ponto cheio pode indicar o valor; um círculo vazio pode marcar uma altura à qual o traço chega sem assumi-la naquele ponto.</p>
+<p>Considere <span class="math inline">\(u(x)=x+1\)</span> para <span class="math inline">\(x\ne1\)</span>, mas <span class="math inline">\(u(1)=7\)</span>, com domínio <span class="math inline">\(\mathbb R\)</span>. Perto de <span class="math inline">\(1\)</span>, os dois lados do traço chegam à altura <span class="math inline">\(2\)</span>, embora o ponto cheio seja <span class="math inline">\((1,7)\)</span>; há um círculo vazio em <span class="math inline">\((1,2)\)</span>. Assim, o limite bilateral é <span class="math inline">\(2\)</span> e o valor <span class="math inline">\(u(1)\)</span> é <span class="math inline">\(7\)</span>. Para haver <strong>continuidade</strong> num ponto com aproximação pelos dois lados, precisamos de valor definido, limite bilateral real e finito (laterais iguais) e igualdade entre esse limite e o valor. Aqui a última condição falha.</p>
+<p>Uma troca de fórmula não indica, por si só, um salto. Para <span class="math inline">\(s(x)=0\)</span> se <span class="math inline">\(x&lt;0\)</span> e <span class="math inline">\(s(x)=1\)</span> se <span class="math inline">\(x\geq0\)</span>, a chegada pela esquerda é <span class="math inline">\(0\)</span> e pela direita é <span class="math inline">\(1\)</span>: não há limite bilateral real em zero. Já para <span class="math inline">\(R(x)=0\)</span> se <span class="math inline">\(x\leq0\)</span> e <span class="math inline">\(R(x)=x\)</span> se <span class="math inline">\(x&gt;0\)</span>, as duas chegadas e <span class="math inline">\(R(0)\)</span> valem <span class="math inline">\(0\)</span>; a função é contínua em zero. Em uma borda do domínio, como <span class="math inline">\(0\)</span> em <span class="math inline">\([0,2]\)</span>, compare o valor com a chegada pelo <strong>lado disponível</strong>: não existe lado esquerdo nesse domínio.</p>
+</section>
+<section id="perto-de-um-número-ou-longe-no-eixo" class="level2">
+<h2 class="anchored" data-anchor-id="perto-de-um-número-ou-longe-no-eixo">2. Perto de um número ou longe no eixo</h2>
+<p>Para <span class="math inline">\(v(x)=1/x\)</span>, com domínio <span class="math inline">\(\mathbb R\setminus\{0\}\)</span>, as saídas crescem sem limite positivo ao chegar a zero pela direita e diminuem sem limite negativo ao chegar pela esquerda. A reta <span class="math inline">\(x=0\)</span> é uma <strong>assíntota vertical</strong>: pelo menos de um lado, as alturas se afastam sem limite quando a entrada se aproxima de um número. Não existe limite bilateral real e finito em zero.</p>
+<p>Quando <span class="math inline">\(x\)</span> se afasta para a direita ou para a esquerda sem limite, <span class="math inline">\(1/x\)</span> se aproxima de <span class="math inline">\(0\)</span>. A reta <span class="math inline">\(y=0\)</span> é uma <strong>assíntota horizontal</strong> nos dois sentidos. A vertical fala de entradas <strong>perto</strong> de um número; a horizontal, de entradas <strong>muito distantes</strong>. Uma assíntota horizontal não impede que o gráfico a cruze em algum lugar.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Pratique">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Pratique
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Antes de decidir se há continuidade, anote domínio, valor no ponto e chegadas pelos lados disponíveis. Para assíntotas, diga se a entrada se aproxima de um número ou se se afasta sem limite.</p>
+</div>
+</div>
+</section>
+<section id="duas-entradas-e-uma-taxa-média" class="level2">
+<h2 class="anchored" data-anchor-id="duas-entradas-e-uma-taxa-média">3. Duas entradas e uma taxa média</h2>
+<p>Agora escolhemos duas entradas <span class="math inline">\(x_1\)</span> e <span class="math inline">\(x_2\)</span> do domínio, com <span class="math inline">\(x_1\ne x_2\)</span>. Chamamos <span class="math inline">\(\Delta x=x_2-x_1\)</span> de variação da entrada e <span class="math inline">\(\Delta y=f(x_2)-f(x_1)\)</span> de variação da saída. A <strong>taxa média de variação</strong> é</p>
+<p><span class="math display">\[
+\frac{\Delta y}{\Delta x}=\frac{f(x_2)-f(x_1)}{x_2-x_1},\qquad x_1\ne x_2.
+\]</span></p>
+<p>Subtraia <strong>na mesma ordem</strong> no numerador e no denominador. Se as entradas forem iguais, o denominador será zero e o quociente não estará definido. No gráfico, marque <span class="math inline">\((x_1,f(x_1))\)</span> e <span class="math inline">\((x_2,f(x_2))\)</span> e trace a <strong>reta secante</strong> que passa pelos dois pontos. Sua inclinação é a taxa média: subida vertical dividida pelo deslocamento horizontal. A unidade é a da saída <strong>por</strong> unidade da entrada. Com <span class="math inline">\(x_2&gt;x_1\)</span>, taxa positiva indica saída maior no segundo extremo; negativa, saída menor. O sinal descreve o intervalo escolhido, não todos os intervalos da função.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Exemplo resolvido">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Dica</span>Exemplo resolvido
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Uma distância acumulada ilustrativa <span class="math inline">\(D(t)\)</span>, em quilômetros, tem <span class="math inline">\(t\)</span> em horas no intervalo <span class="math inline">\([0,3]\)</span> e registros <span class="math inline">\(D(0)=0\)</span>, <span class="math inline">\(D(1)=6\)</span>, <span class="math inline">\(D(2)=10\)</span> e <span class="math inline">\(D(3)=15\)</span>. De <span class="math inline">\(t=1\)</span> a <span class="math inline">\(t=3\)</span>, temos <span class="math inline">\(\Delta t=3-1=2\)</span> h e <span class="math inline">\(\Delta D=15-6=9\)</span> km. A taxa média é <span class="math inline">\(9/2=4{,}5\)</span> km/h, positiva. Em eixos <span class="math inline">\(t\)</span> (h) e <span class="math inline">\(D\)</span> (km), a secante liga <span class="math inline">\((1,6)\)</span> a <span class="math inline">\((3,15)\)</span>: sobe <span class="math inline">\(9\)</span> km para um avanço de <span class="math inline">\(2\)</span> h. Os registros não informam como a distância mudou entre esses horários nem a velocidade em um instante.</p>
+</div>
+</div>
+</section>
+<section id="o-sinal-depende-dos-extremos" class="level2">
+<h2 class="anchored" data-anchor-id="o-sinal-depende-dos-extremos">4. O sinal depende dos extremos</h2>
+<p>Retomemos a loja ilustrativa. Em um dia <strong>fixo</strong>, o gasto observado foi <span class="math inline">\(x=3\)</span> centenas de reais e houve <span class="math inline">\(y=14\)</span> pedidos. A previsão do modelo é <span class="math inline">\(\hat y_a(3)=3a+10\)</span> pedidos, com <span class="math inline">\(a\in[0,3]\)</span> medido em pedidos previstos por centena de reais. O erro quadrático desse dia é <span class="math inline">\(E(a)=(3a-4)^2\)</span>, medido em pedidos². Variar <span class="math inline">\(a\)</span> não muda o dia observado.</p>
+<div class="callout callout-style-default callout-tip callout-titled" title="Exemplo resolvido">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Dica</span>Exemplo resolvido
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Entre <span class="math inline">\(a_1=1\)</span> e <span class="math inline">\(a_2=2\)</span>, <span class="math inline">\(E(1)=(3-4)^2=1\)</span> e <span class="math inline">\(E(2)=(6-4)^2=4\)</span>. Logo, <span class="math inline">\(\Delta E=4-1=3\)</span>, <span class="math inline">\(\Delta a=2-1=1\)</span> e a taxa média é <span class="math inline">\(3\)</span> pedidos² por unidade de <span class="math inline">\(a\)</span> (pedidos² por pedido previsto por centena de reais). Ela é positiva <strong>nesse intervalo</strong>. Já entre <span class="math inline">\(0\)</span> e <span class="math inline">\(1\)</span>, <span class="math inline">\(E(0)=16\)</span> e <span class="math inline">\(E(1)=1\)</span>: a taxa é <span class="math inline">\((1-16)/(1-0)=-15\)</span> na mesma unidade, negativa. As duas secantes têm inclinações diferentes; nenhum dos sinais vale automaticamente para todos os outros pares.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled" title="Atenção">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Aviso</span>Atenção
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A taxa média usa dois extremos distintos e descreve o intervalo inteiro. A pergunta sobre taxa <strong>em um instante</strong> fica para a Aula 19.</p>
+</div>
+</div>
+</section>
+<section id="fixação-resolva-no-caderno" class="level2">
+<h2 class="anchored" data-anchor-id="fixação-resolva-no-caderno">Fixação — resolva no caderno</h2>
+<p>Reserve cerca de 30 minutos para os cinco itens. Mostre suas contas e rotule eixos e unidades quando fizer desenhos. Os modelos e dados são ilustrativos.</p>
+<ol type="1">
+<li>Seja <span class="math inline">\(h(x)=x+2\)</span> se <span class="math inline">\(x\ne0\)</span> e <span class="math inline">\(h(0)=5\)</span>, com domínio <span class="math inline">\(\mathbb R\)</span>. Desenhe círculo vazio e ponto cheio; indique as duas alturas de chegada, o limite bilateral e o valor no ponto. Há continuidade em zero? Que valor somente em zero a tornaria contínua?</li>
+<li>Para <span class="math inline">\(j(x)=-1\)</span> se <span class="math inline">\(x&lt;0\)</span> e <span class="math inline">\(j(x)=x+2\)</span> se <span class="math inline">\(x\geq0\)</span>, com domínio <span class="math inline">\(\mathbb R\)</span>, esboce os trechos perto de zero. Compare <span class="math inline">\(j(0)\)</span> e as chegadas pela esquerda e direita. Há limite bilateral real e continuidade? Mudar apenas <span class="math inline">\(j(0)\)</span> eliminaria a diferença entre os lados?</li>
+<li>Para <span class="math inline">\(q(x)=1+1/x\)</span>, com <span class="math inline">\(x\ne0\)</span>, calcule <span class="math inline">\(q(-10)\)</span>, <span class="math inline">\(q(-0{,}1)\)</span>, <span class="math inline">\(q(0{,}1)\)</span> e <span class="math inline">\(q(10)\)</span>. Esboce os dois ramos e indique as assíntotas vertical e horizontal. Descreva as chegadas a zero pelos dois lados e o comportamento quando a entrada se afasta sem limite em cada direção.</li>
+<li>Use apenas os registros <span class="math inline">\(D(0)=0\)</span>, <span class="math inline">\(D(1)=6\)</span>, <span class="math inline">\(D(2)=10\)</span> e <span class="math inline">\(D(3)=15\)</span>, com <span class="math inline">\(t\)</span> em horas e <span class="math inline">\(D\)</span> em quilômetros. Calcule <span class="math inline">\(\Delta t\)</span>, <span class="math inline">\(\Delta D\)</span> e a taxa média nos intervalos de <span class="math inline">\(1\)</span> a <span class="math inline">\(2\)</span> e de <span class="math inline">\(1\)</span> a <span class="math inline">\(3\)</span> horas. Diga o sinal e a unidade; desenhe a secante entre <span class="math inline">\((1,6)\)</span> e <span class="math inline">\((3,15)\)</span>. Os registros revelam a velocidade exatamente em <span class="math inline">\(t=2\)</span>?</li>
+<li>Na mesma loja, use <span class="math inline">\(E(a)=(3a-4)^2\)</span>, <span class="math inline">\(a\in[0,3]\)</span>. Calcule <span class="math inline">\(E(0)\)</span>, <span class="math inline">\(E(1)\)</span>, <span class="math inline">\(E(2)\)</span> e <span class="math inline">\(E(3)\)</span> e a taxa média nos intervalos <span class="math inline">\([0,1]\)</span>, <span class="math inline">\([1,2]\)</span> e <span class="math inline">\([2,3]\)</span>. Indique sinal e unidade em cada intervalo, compare as inclinações das duas primeiras secantes e explique por que o par <span class="math inline">\(a_1=a_2=2\)</span> não dá uma taxa média.</li>
+</ol>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiada");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiada");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/alissonsca\.github\.io\/calculo-para-ia\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./aula-17.html" class="pagination-link" aria-label="Continuidade em modelos por partes">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Continuidade em modelos por partes</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./aula-19.html" class="pagination-link" aria-label="Derivada: inclinação e taxa instantânea">
+        <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Derivada: inclinação e taxa instantânea</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Cálculo aplicado à IA · Prof.&nbsp;Alisson Sampaio de C. Alencar · IFCE / UAB</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
