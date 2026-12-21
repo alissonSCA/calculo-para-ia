@@ -64,6 +64,15 @@
   .flow .sv{font-size:40px;margin-top:12px;color:var(--navy);}
   .flow .sn{font-size:22px;font-weight:400;color:var(--gray);margin-top:6px;}
   .val{font-size:30px;font-weight:700;text-align:center;}
+  /* slide 7 (agora 8): o mapa de trilha entra no lugar do gráfico quando a frase aparece */
+  #p7,.trail{transition:opacity .35s;} .trail{opacity:0;pointer-events:none;}
+  .slide:has(.ftr.shown) .trail{opacity:1;} .slide:has(.ftr.shown) #p7{opacity:0;}
+  /* slide 10 (agora 11): casos 1D e 2D lado a lado */
+  .w1d,.w2d,.wh1,.wh2{transition:opacity .35s;}
+  .slide:not(:has(.fh1.shown)) .wh1,.slide:not(:has(.fh2.shown)) .wh2{opacity:0;pointer-events:none;}
+  .slide:not(:has(.f1d.shown)) .w1d,.slide:not(:has(.f2d.shown)) .w2d{opacity:0;pointer-events:none;}
+  .col{position:absolute;font-size:30px;line-height:1.35;color:var(--ink);}
+  .col p{margin:0 0 8px;}
 </style>
 </head>
 <body>
@@ -105,6 +114,24 @@
     <p class="frag grayt" style="font-size:28px">Arraste o desenho pra girar.</p>
   </div>
   <svg id="s3" style="position:absolute;left:920px;top:250px;cursor:grab;touch-action:none" width="880" height="700"></svg>
+</section>
+<section class="slide" data-cap="Mapa de calor">
+  <h1>Outro jeito de ver: mapa de calor</h1>
+  <div class="card ice" style="left:122px;top:250px;width:760px;height:700px;padding:34px 40px">
+    <p>Em vez de altura, a saída pode virar <b>cor</b>.</p>
+    <p class="frag fh1">Partida de futebol: <b class="math">(x, y)</b> é um ponto do <b>campo</b>.</p>
+    <p class="frag fh2"><b class="math">f(x, y)</b> = quanto tempo um jogador passou ali.</p>
+    <p class="frag">Cor quente: valor <b>alto</b>. Sem cor: valor <b>baixo</b>.</p>
+    <p class="frag grayt" style="font-size:28px">É a superfície vista de cima: a cor faz o papel da altura.</p>
+  </div>
+  <div class="wh1" style="position:absolute;left:920px;top:250px;width:880px;height:700px;background:#fff;border-radius:30px">
+    <div style="position:absolute;left:28px;top:18px;font-size:22px;font-weight:700;color:var(--green)">mapa de calor de um lateral-esquerdo (dados ilustrativos)</div>
+    <div style="position:absolute;right:44px;top:18px;font-size:22px;font-weight:700;color:var(--navy)">ataque →</div>
+    <canvas id="c4" width="880" height="560" style="position:absolute;left:0;top:60px"></canvas>
+    <div class="wh2" style="position:absolute;left:150px;top:640px;width:580px;font-size:20px;color:var(--gray)">
+      <div style="height:20px;border-radius:6px;background:linear-gradient(90deg,#2f8f46,#f2e14c,#f08c00,#e03131)"></div>
+      <div style="display:flex;justify-content:space-between;margin-top:4px"><span>pouco tempo</span><span>muito tempo</span></div></div>
+  </div>
 </section>
 <section class="slide" data-cap="Curva de nível">
   <h1>Curva de nível: mesma altura</h1>
@@ -149,9 +176,10 @@
     <p class="frag math" style="font-size:30px">raios: 1 · 1,41 · 1,73 · 2</p>
     <p class="frag">Os círculos ficam <b>mais juntos</b> longe do centro.</p>
     <p class="frag">Pouco deslocamento, muita subida: a tigela fica mais <b>íngreme</b> nas bordas.</p>
-    <p class="frag grayt" style="font-size:28px">Igual a um mapa de trilha: linhas juntas = morro inclinado.</p>
+    <p class="frag ftr grayt" style="font-size:28px">Igual a um mapa de trilha: linhas juntas = morro inclinado.</p>
   </div>
   <svg class="plot" id="p7" style="left:920px;top:250px" width="880" height="700"></svg>
+  <svg class="plot trail" id="p7t" style="left:920px;top:250px" width="880" height="700"></svg>
 </section>
 <section class="slide" data-cap="Outro centro, mesmos papéis">
   <h1>Com parâmetros: <span class="math">q(w, b)</span></h1>
@@ -178,13 +206,18 @@
 </section>
 <section class="slide" data-cap="Por que isso importa na IA">
   <h1>Por que isso importa na IA?</h1>
-  <div class="card ice" style="left:122px;top:250px;width:760px;height:700px;padding:34px 40px">
-    <p>Um modelo <b class="math">ŷ = wx + b</b> tem <b>dois</b> parâmetros.</p>
-    <p class="frag">O erro vira uma <b>superfície</b> em cima do plano (w, b).</p>
-    <p class="frag">Treinar = achar o <b>fundo</b> dessa tigela.</p>
-    <p class="frag grayt" style="font-size:28px">Inclinação em cada direção: aula 30. A seta que aponta a subida: aula 31. Descer passo a passo: aula 36.</p>
+  <div class="col" style="left:122px;top:240px;width:1676px;font-size:32px">Treinar = mexer nos parâmetros até achar o <b>menor erro</b>.</div>
+  <div class="col" style="left:122px;top:305px;width:820px">
+    <p class="frag f1d"><b>1 parâmetro</b> (<span class="math">ŷ = wx</span>): o erro é uma <b>curva</b>.</p>
+    <p class="w1d">Só dá pra andar pra <b class="green">esquerda</b> ou pra <b class="red">direita</b>.</p>
   </div>
-  <svg id="s10" style="position:absolute;left:920px;top:250px;cursor:grab;touch-action:none" width="880" height="700"></svg>
+  <svg class="plot w1d" id="p10a" style="left:122px;top:410px" width="820" height="470"></svg>
+  <div class="col" style="left:978px;top:305px;width:820px">
+    <p class="frag f2d"><b>2 parâmetros</b> (<span class="math">ŷ = wx + b</span>): o erro é uma <b>superfície</b>.</p>
+    <p class="w2d">No mapa de (w, b), dá pra sair em <b>qualquer direção</b>.</p>
+  </div>
+  <svg class="plot w2d" id="p10b" style="left:978px;top:410px" width="820" height="470"></svg>
+  <div class="col frag grayt" style="left:122px;top:895px;width:1676px;font-size:26px">Qual direção desce? Inclinação em cada direção: aula 30 · a seta que aponta a subida: aula 31 · descer passo a passo: aula 36.</div>
 </section>
 <section class="slide" data-cap="Despedida e Moodle">
   <h1>Até a próxima aula!</h1>
@@ -489,7 +522,59 @@ surf(svgEl('s3'),{f:f2,pt:[1,1],ptl:'(1, 1, 2)',ptc:'(1, 1)',title:'z = x² + y�
 (()=>{const q=(w,b)=>(w-1)**2+(b-2)**2,P=mapa('p8',{c:[1,2],h:2.6,tx:[-1,1,2,3],ty:[1,2,3,4],xl:'w',yl:'b',title:'mapa de níveis de q(w, b)'});
   P.draw({clip:`<g class="frag gq1p">${contour(P,q,1,GREEN,5)}</g>`+contour(P,q,4,BLUE,3),
     top:`<g class="frag gq0p">${P.pt(1,2,RED,'(1, 2): q = 0',false,14,-14)}</g><g class="frag gq1p">${tx(P,1.72,2.72,'1',GREEN,24)}</g>`+tx(P,2.45,3.45,'4',BLUE,24)});})();
-surf(svgEl('s10'),{f:(w,b)=>(w-1)**2+(b-2)**2,c:[1,2],xl:'w',yl:'b',pt:[1,2],ptl:'fundo',title:'erro em cima do plano (w, b)'});
+// mapa de trilha: morro com um lado íngreme (leste) e um lado suave (oeste)
+(()=>{const sv=svgEl('p7t'),W=880,H=700,xr=[-3.3,3.3],yr=[-2.62,2.62];
+  const P={xr,yr,X:x=>(x-xr[0])/(xr[1]-xr[0])*W,Y:y=>H-(y-yr[0])/(yr[1]-yr[0])*H};
+  const pk=[0.9,0.1],alt=(x,y)=>{const dx=x-pk[0],dy=y-pk[1],sx=dx>0?0.95:3.1,sy=1.75,t=Math.atan2(dy,dx);
+    const r=Math.hypot(dx/sx,dy/sy)*(1+0.05*Math.sin(3*t+0.6));return 900*(1-r);};
+  const BR='#9A6B3C';let g=`<rect width="${W}" height="${H}" rx="30" fill="#F7F1E1"/>`;
+  g+=`<clipPath id="tclip"><rect width="${W}" height="${H}" rx="30"/></clipPath><g clip-path="url(#tclip)">`;
+  for(let k=100;k<=800;k+=100) g+=contour(P,alt,k,BR,k%500==0?4:2.2,140);
+  // trilhas
+  const pl=pts=>pts.map((p,i)=>(i?'L':'M')+P.X(p[0]).toFixed(1)+' '+P.Y(p[1]).toFixed(1)).join('');
+  g+=`<path d="${pl([[2.75,-1.05],[2.05,-0.55],[1.35,-0.15],[0.95,0.08]])}" fill="none" stroke="${RED}" stroke-width="6" stroke-dasharray="14 9" stroke-linecap="round"/>`;
+  g+=`<path d="${pl([[-3.2,-1.6],[-2.6,-1.0],[-2.0,-0.9],[-1.4,-0.4],[-0.7,-0.3],[0.0,0.05],[0.85,0.1]])}" fill="none" stroke="${GREEN}" stroke-width="6" stroke-dasharray="14 9" stroke-linecap="round"/>`;
+  g+=`</g>`;
+  // cume e rótulos de altitude
+  g+=`<path d="M${P.X(pk[0])} ${P.Y(pk[1])-16}l14 24h-28z" fill="${NAVY}"/>`+tx(P,pk[0],pk[1],'900 m',NAVY,22,'middle',0,-26);
+  [100,300,500].forEach(k=>{const y=pk[1]+0.75;let a=-3.3,b=pk[0];for(let i=0;i<40;i++){const m=(a+b)/2;(alt(m,y)<k)?a=m:b=m;}
+    g+=`<text x="${P.X(a)}" y="${P.Y(y)+6}" font-size="17" font-weight="700" fill="${BR}" text-anchor="middle" stroke="#F7F1E1" stroke-width="6" paint-order="stroke">${k} m</text>`;});
+  const box=(x,y,w,c,l1,l2)=>`<rect x="${x}" y="${y}" width="${w}" height="74" rx="14" fill="#fff" stroke="${c}" stroke-width="3"/>`+
+    `<text x="${x+16}" y="${y+31}" font-size="22" font-weight="700" fill="${c}">${l1}</text><text x="${x+16}" y="${y+60}" font-size="20" fill="${INK}">${l2}</text>`;
+  g+=box(530,520,320,RED,'trilha curta e íngreme','linhas juntas: sobe rápido');
+  g+=box(30,560,350,GREEN,'trilha longa e suave','linhas separadas: sobe devagar');
+  g+=`<text x="28" y="44" font-size="22" font-weight="700" fill="${GREEN}">mapa de trilha: curvas de nível de um morro</text>`;
+  sv.innerHTML=g;})();
+// slide 11: 1D (só esquerda ou direita) x 2D (qualquer direção)
+(()=>{const E=w=>(w-1)**2,P=plot(svgEl('p10a'),{xr:[-0.9,3.1],yr:[-1.5,4.3],ticksX:[],ticksY:[],title:'1D: o erro E(w)',xl:'w',yl:'E'});
+  const w0=2.2;
+  P.draw({clip:P.curve(E,-0.9,3.1,BLUE,5)+P.seg(w0,0,w0,E(w0),GRAY,2,'6 6'),
+    top:seta(P,w0-0.12,0,w0-0.95,0,GREEN,7)+seta(P,w0+0.12,0,w0+0.85,0,RED,7)+P.pt(w0,E(w0),NAVY)+P.pt(w0,0,NAVY)+
+      tx(P,w0-0.55,0,'esquerda: desce',GREEN,22,'middle',0,40)+tx(P,w0+0.5,0,'direita: sobe',RED,22,'middle',0,40)+
+      tx(P,w0,0,'só 2 opções',NAVY,26,'middle',0,84)});})();
+(()=>{const q=(w,b)=>(w-1)**2+(b-2)**2,sv=svgEl('p10b'),r=eqr(sv,1.5,2.2,2.1);
+  const P=plot(sv,{...r,ticksX:[-1,1,2,3,4],ticksY:[1,2,3,4],title:'2D: mapa de níveis do erro q(w, b)',xl:'w',yl:'b'});
+  const p0=[2.6,3.0];let ar='';for(let i=0;i<16;i++){const t=i/16*2*Math.PI;ar+=seta(P,p0[0]+0.12*Math.cos(t),p0[1]+0.12*Math.sin(t),p0[0]+0.72*Math.cos(t),p0[1]+0.72*Math.sin(t),GRAY,3.5);}
+  P.draw({clip:[0.5,1,2,4,6.5].map(k=>contour(P,q,k,GREEN,3)).join(''),
+    top:P.pt(1,2,RED,'fundo',false,14,-14)+ar+P.pt(p0[0],p0[1],NAVY)+tx(P,p0[0]+0.85,p0[1]+0.25,'infinitas',NAVY,24)+tx(P,p0[0]+0.85,p0[1]-0.05,'opções',NAVY,24)});})();
+// mapa de calor do futebol: campo 105 × 68 m
+(()=>{const cv=svgEl('c4'),ctx=cv.getContext('2d'),W=880,H=560,m=40,sc=(W-2*m)/105,oy=(H-68*sc)/2;
+  const X=x=>m+x*sc,Y=y=>oy+(68-y)*sc;
+  const blobs=[[30,58,9,6,0.7],[52,60,11,6,1],[72,61,9,5,0.85],[88,58,6,6,0.55],[40,48,8,8,0.45],[20,50,7,8,0.4],[92,44,4,4,0.25],[60,48,7,6,0.3]];
+  const f=(x,y)=>blobs.reduce((s,[a,b,sx,sy,h])=>s+h*Math.exp(-(((x-a)/sx)**2+((y-b)/sy)**2)/2),0);
+  const off=document.createElement('canvas'),nx=210,ny=136;off.width=nx;off.height=ny;const oc=off.getContext('2d'),img=oc.createImageData(nx,ny);
+  const st=[[0,[47,143,70]],[0.35,[242,225,76]],[0.65,[240,140,0]],[1,[224,49,49]]];
+  const col=v=>{for(let i=1;i<st.length;i++)if(v<=st[i][0]){const [a,ca]=st[i-1],[b,cb]=st[i],t=(v-a)/(b-a);return ca.map((c,j)=>c+(cb[j]-c)*t);}return st[st.length-1][1];};
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const v=Math.min(1,f((i+0.5)/nx*105,68-(j+0.5)/ny*68)/1.05),c=col(v),k=4*(j*nx+i);
+    img.data[k]=c[0];img.data[k+1]=c[1];img.data[k+2]=c[2];img.data[k+3]=255;}
+  oc.putImageData(img,0,0);ctx.imageSmoothingEnabled=true;ctx.drawImage(off,X(0),Y(68),105*sc,68*sc);
+  ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=3;
+  const rc=(x0,y0,x1,y1)=>ctx.strokeRect(X(x0),Y(y1),(x1-x0)*sc,(y1-y0)*sc);
+  rc(0,0,105,68);ctx.beginPath();ctx.moveTo(X(52.5),Y(0));ctx.lineTo(X(52.5),Y(68));ctx.stroke();
+  ctx.beginPath();ctx.arc(X(52.5),Y(34),9.15*sc,0,2*Math.PI);ctx.stroke();
+  rc(0,13.84,16.5,54.16);rc(88.5,13.84,105,54.16);rc(0,24.84,5.5,43.16);rc(99.5,24.84,105,43.16);
+  ctx.beginPath();ctx.arc(X(11),Y(34),9.15*sc,-0.93,0.93);ctx.stroke();ctx.beginPath();ctx.arc(X(94),Y(34),9.15*sc,Math.PI-0.93,Math.PI+0.93);ctx.stroke();
+})();
 
 // ---------- navegação ------------------------------------------------------
 let cur=0;
