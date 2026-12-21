@@ -3,10 +3,15 @@ title: "Superfícies e curvas de nível"
 ---
 
 ::: {.materiais}
+[<i class="bi bi-play-circle"></i> Videoaula](https://drive.google.com/file/d/1bNu5u8JguuPFQsvnP-kzq7FjcfeB0Wxu/view){.mat .mat-video target="_blank"}
 [<i class="bi bi-file-earmark-pdf"></i> Apostila em PDF](materiais/apostila/aula-29.pdf){.mat .mat-pdf target="_blank"}
 [<i class="bi bi-easel"></i> Slides](materiais/slides/aula-29.html){.mat .mat-slides target="_blank"}
 [<i class="bi bi-youtube"></i> Apêndice 1](https://www.youtube.com/watch?v=wOKf90AVXCo){.mat .mat-apx target="_blank"}
 [<i class="bi bi-youtube"></i> Apêndice 2](https://www.youtube.com/watch?v=GweenhnPM-M){.mat .mat-apx target="_blank"}
+:::
+
+::: {.video-wrap}
+<iframe src="https://drive.google.com/file/d/1bNu5u8JguuPFQsvnP-kzq7FjcfeB0Wxu/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="Videoaula da aula 29"></iframe>
 :::
 
 Na aula anterior, a entrada passou a ser um **par**. Agora vamos representar o que acontece quando cada par produz uma altura. Você vai calcular alturas, desenhar um mapa de alturas iguais e reconhecer como esse mapa muda quando o centro da regra se desloca. Papel quadriculado e lápis bastam; não é preciso programar.
