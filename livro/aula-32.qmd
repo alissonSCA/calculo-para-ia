@@ -3,10 +3,15 @@ title: "Interpretar o gradiente num gráfico"
 ---
 
 ::: {.materiais}
+[<i class="bi bi-play-circle"></i> Videoaula](https://drive.google.com/file/d/1eslJScTDmcU_ZXB1VWCn9tj4ElHiJEDp/view){.mat .mat-video target="_blank"}
 [<i class="bi bi-file-earmark-pdf"></i> Apostila em PDF](materiais/apostila/aula-32.pdf){.mat .mat-pdf target="_blank"}
 [<i class="bi bi-easel"></i> Slides](materiais/slides/aula-30-32.html){.mat .mat-slides target="_blank"}
 [<i class="bi bi-youtube"></i> Apêndice 1](https://www.youtube.com/watch?v=Vn4ZuylKYQk){.mat .mat-apx target="_blank"}
 [<i class="bi bi-youtube"></i> Apêndice 2](https://www.youtube.com/watch?v=aqrIQvLf-Jc){.mat .mat-apx target="_blank"}
+:::
+
+::: {.video-wrap}
+<iframe src="https://drive.google.com/file/d/1eslJScTDmcU_ZXB1VWCn9tj4ElHiJEDp/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="Videoaula das aulas 30, 31 e 32"></iframe>
 :::
 
 Na Aula 29, os níveis mostravam posições de mesma altura. Agora vamos colocar **setas sobre esse mapa** para indicar o sentido de maior aumento perto de cada posição. Você vai calcular o gradiente, desenhar as setas e conferir suas previsões com passos pequenos. Papel quadriculado e lápis bastam; calculadora e ferramenta gráfica são opcionais.
