@@ -8,6 +8,7 @@ Tudo é organizado pelo `cronograma.md`: uma tabela por unidade, uma linha por a
 
 - **Apostila:** `materiais/apostila/aula-NN.pdf`, já linkada em cada aula.
 - **Outros materiais:** envie o arquivo para `materiais/slides/`, `materiais/listas/`, `materiais/notebooks/` ou `materiais/interativos/` (páginas HTML) e acrescente o link na coluna "Materiais" da aula, separado por um espaço. Ex.: `[Slides](materiais/slides/aula-05.pdf)`.
+- **Vídeos sugeridos nos slides:** todo vídeo que um slide indica (os slides "Apêndice N") também entra no cronograma, na linha da aula, como `[Apêndice 1](link)`, `[Apêndice 2](link)`, na mesma ordem dos slides. Só o número, sem o título do vídeo. Quando um slide serve a duas aulas, os apêndices ficam na última delas.
 - **Datas:** troque "A definir" pela data na coluna "Data".
 - **Avisos:** edite `index.md`.
 
